@@ -29,12 +29,10 @@ export default function Navbar() {
             alt="Redbird Robotics Team 1807 Official Logo"
             className="h-9 w-auto shrink-0 object-contain transition-opacity group-hover:opacity-85 sm:h-10"
           />
-          <div className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-wordmark text-base tracking-wider text-white sm:text-lg">
-              REDBIRD <span className="text-[#FB0102]">ROBOTICS</span>
-            </span>
-            <span className="mt-1 truncate text-[10px] font-semibold tracking-[0.2em] text-zinc-400 uppercase">
-              FRC Team 1807
+          <div className="flex min-w-0 items-center leading-none">
+            <span className="truncate font-wordmark text-sm tracking-wider text-white sm:text-base lg:text-lg">
+              FRC 1807 <span className="text-white">REDBIRD</span>{' '}
+              <span className="text-[#FB0102]">ROBOTICS</span>
             </span>
           </div>
         </Link>
