@@ -114,8 +114,40 @@ export interface MemberRecord {
   blogEntries?: MemberBlogEntry[];
 }
 
+export interface MemberSeasonEntry {
+  year: number;
+  seasonLabel: string;
+  game: string;
+  category: 'mentor' | 'leadership' | 'member';
+  role: string;
+  subteam: string;
+}
+
+export interface MemberFileFrontmatter {
+  name: string;
+  type: 'student' | 'mentor';
+  gradYear?: string;
+  since?: string;
+  headshot?: string;
+  bio?: string;
+  links?: MemberLink[];
+  projects?: MemberProject[];
+  blogEntries?: MemberBlogEntry[];
+  seasons: MemberSeasonEntry[];
+}
+
+export interface MemberFileDoc {
+  slug: string;
+  filePath: string;
+  raw: string;
+  data: MemberFileFrontmatter;
+  body: string;
+  html: string;
+}
+
 export interface AggregatedMemberProfile {
   slug: string;
+  filePath?: string;
   name: string;
   latestCategory: 'mentor' | 'leadership' | 'member';
   latestRole: string;
@@ -127,14 +159,7 @@ export interface AggregatedMemberProfile {
   links: MemberLink[];
   projects: MemberProject[];
   blogEntries: MemberBlogEntry[];
-  seasons: Array<{
-    year: number;
-    seasonLabel: string;
-    game: string;
-    category: 'mentor' | 'leadership' | 'member';
-    role: string;
-    subteam: string;
-  }>;
+  seasons: MemberSeasonEntry[];
 }
 
 export function slugifyMemberName(name: string): string {
@@ -321,131 +346,150 @@ export function loadInitialTeamFile(filename: 'subteams.md' | 'leadership.md'): 
   };
 }
 
-// Automatically import yearly membership Markdown files from /content/membership/*.md
-const membershipModules = import.meta.glob('/content/membership/*.md', {
+// Automatically import per-person membership Markdown files from /content/membership/**/*.md
+const memberModules = import.meta.glob('/content/membership/**/*.md', {
   query: '?raw',
   import: 'default',
   eager: true,
 }) as Record<string, string>;
 
-export function parseMembershipDoc(
+export function parseMemberFileDoc(
   slug: string,
   filePath: string,
   raw: string
-): MembershipSeasonDoc {
-  const parsed = parseFrontmatterMarkdown<MembershipSeasonFrontmatter>(raw);
+): MemberFileDoc {
+  const parsed = parseFrontmatterMarkdown<MemberFileFrontmatter>(raw);
+  const seasons = Array.isArray(parsed.data.seasons)
+    ? [...parsed.data.seasons]
+        .map((s) => ({
+          year: Number(s.year) || 2027,
+          seasonLabel: s.seasonLabel || `${(Number(s.year) || 2027) - 1}–${Number(s.year) || 2027} Season`,
+          game: s.game || '',
+          category: (s.category || (parsed.data.type === 'mentor' ? 'mentor' : 'member')) as
+            | 'mentor'
+            | 'leadership'
+            | 'member',
+          role: s.role || (parsed.data.type === 'mentor' ? 'Mentor' : 'Member'),
+          subteam: s.subteam || 'Team 1807',
+        }))
+        .sort((a, b) => b.year - a.year)
+    : [];
+
   return {
     slug,
     filePath,
     raw,
     data: {
-      year: Number(parsed.data.year) || 2026,
-      seasonLabel: parsed.data.seasonLabel || `${parsed.data.year || 2026} Season`,
-      game: parsed.data.game || '',
-      summary: parsed.data.summary || '',
-      members: Array.isArray(parsed.data.members)
-        ? parsed.data.members.map((m) => ({ ...m, headshot: assetUrl(m.headshot) }))
-        : [],
+      name: parsed.data.name || slug,
+      type: parsed.data.type === 'mentor' ? 'mentor' : 'student',
+      gradYear: parsed.data.gradYear || '',
+      since: parsed.data.since || '',
+      headshot: assetUrl(parsed.data.headshot || ''),
+      bio: parsed.data.bio || '',
+      links: Array.isArray(parsed.data.links) ? parsed.data.links : [],
+      projects: Array.isArray(parsed.data.projects) ? parsed.data.projects : [],
+      blogEntries: Array.isArray(parsed.data.blogEntries) ? parsed.data.blogEntries : [],
+      seasons,
     },
     body: parsed.body,
     html: parsed.html,
   };
 }
 
-export function loadInitialMembershipSeasons(): MembershipSeasonDoc[] {
-  return Object.entries(membershipModules)
+export function loadAllMemberFileDocs(): MemberFileDoc[] {
+  return Object.entries(memberModules)
     .map(([path, raw]) => {
-      const slug = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
-      return parseMembershipDoc(slug, path.replace(/^\//, ''), raw);
+      const filenameSlug = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
+      const doc = parseMemberFileDoc(filenameSlug, path.replace(/^\//, ''), raw);
+      const canonicalSlug = slugifyMemberName(doc.data.name) || filenameSlug;
+      return { ...doc, slug: canonicalSlug };
     })
-    .sort((a, b) => b.data.year - a.data.year);
+    .sort((a, b) => a.data.name.localeCompare(b.data.name));
 }
 
 export function loadAllMemberProfiles(): AggregatedMemberProfile[] {
-  const seasons = loadInitialMembershipSeasons();
-  const bySlug = new Map<string, AggregatedMemberProfile>();
+  return loadAllMemberFileDocs().map((doc) => {
+    const latest = doc.data.seasons[0];
+    return {
+      slug: doc.slug,
+      filePath: doc.filePath,
+      name: doc.data.name,
+      latestCategory:
+        latest?.category ?? (doc.data.type === 'mentor' ? 'mentor' : 'member'),
+      latestRole:
+        latest?.role ?? (doc.data.type === 'mentor' ? 'Mentor' : 'Member'),
+      latestSubteam: latest?.subteam ?? 'Team 1807',
+      gradYear: doc.data.gradYear || undefined,
+      since: doc.data.since || undefined,
+      headshot: doc.data.headshot || undefined,
+      bio: doc.data.bio || undefined,
+      links: doc.data.links ?? [],
+      projects: doc.data.projects ?? [],
+      blogEntries: doc.data.blogEntries ?? [],
+      seasons: doc.data.seasons,
+    };
+  });
+}
 
-  for (const season of seasons) {
-    for (const member of season.data.members) {
-      const slug = slugifyMemberName(member.name);
-      if (!slug) continue;
+export function buildMembershipSeasonsFromDocs(docs: MemberFileDoc[]): MembershipSeasonDoc[] {
+  const byYear = new Map<
+    number,
+    { seasonLabel: string; game: string; members: MemberRecord[] }
+  >();
 
-      let profile = bySlug.get(slug);
-      if (!profile) {
-        profile = {
-          slug,
-          name: member.name,
-          latestCategory: member.category,
-          latestRole: member.role,
-          latestSubteam: member.subteam,
-          gradYear: member.gradYear || undefined,
-          since: member.since || undefined,
-          headshot: member.headshot || undefined,
-          bio: member.bio || undefined,
-          links: [],
-          projects: [],
-          blogEntries: [],
-          seasons: [],
+  for (const doc of docs) {
+    for (const s of doc.data.seasons) {
+      let bucket = byYear.get(s.year);
+      if (!bucket) {
+        bucket = {
+          seasonLabel: s.seasonLabel || `${s.year - 1}–${s.year} Season`,
+          game: s.game || '',
+          members: [],
         };
-        bySlug.set(slug, profile);
+        byYear.set(s.year, bucket);
       } else {
-        if (!profile.gradYear && member.gradYear) profile.gradYear = member.gradYear;
-        if (!profile.since && member.since) profile.since = member.since;
-        if (!profile.headshot && member.headshot) profile.headshot = member.headshot;
-        if (!profile.bio && member.bio) profile.bio = member.bio;
+        if (!bucket.game && s.game) bucket.game = s.game;
       }
 
-      // Deduplicate links by url
-      for (const link of member.links ?? []) {
-        if (link.url && !profile.links.some((l) => l.url === link.url)) {
-          profile.links.push(link);
-        }
-      }
-
-      // Deduplicate projects by robotSlug or label
-      for (const project of member.projects ?? []) {
-        const exists = profile.projects.some((p) =>
-          project.robotSlug
-            ? p.robotSlug === project.robotSlug
-            : p.label === project.label && p.url === project.url
-        );
-        if (!exists) {
-          profile.projects.push(project);
-        }
-      }
-
-      // Deduplicate blogEntries by title + date
-      for (const entry of member.blogEntries ?? []) {
-        const exists = profile.blogEntries.some(
-          (b) => b.title === entry.title && b.date === entry.date
-        );
-        if (!exists) {
-          profile.blogEntries.push(entry);
-        }
-      }
-
-      // Record season participation
-      const hasSeason = profile.seasons.some(
-        (s) => s.year === season.data.year && s.role === member.role && s.subteam === member.subteam
-      );
-      if (!hasSeason) {
-        profile.seasons.push({
-          year: season.data.year,
-          seasonLabel: season.data.seasonLabel,
-          game: season.data.game,
-          category: member.category,
-          role: member.role,
-          subteam: member.subteam,
-        });
-      }
+      bucket.members.push({
+        name: doc.data.name,
+        category: s.category,
+        role: s.role,
+        subteam: s.subteam,
+        gradYear: doc.data.gradYear || undefined,
+        since: doc.data.since || undefined,
+        headshot: doc.data.headshot || undefined,
+        bio: doc.data.bio || undefined,
+        links: doc.data.links ?? [],
+        projects: doc.data.projects ?? [],
+        blogEntries: doc.data.blogEntries ?? [],
+      });
     }
   }
 
-  for (const profile of bySlug.values()) {
-    profile.seasons.sort((a, b) => b.year - a.year);
-  }
+  return Array.from(byYear.entries())
+    .sort((a, b) => b[0] - a[0])
+    .map(([year, bucket]) => {
+      const slug = `${year - 1}-${year}`;
+      return {
+        slug,
+        filePath: `content/membership/ (${bucket.members.length} member files)`,
+        raw: '',
+        data: {
+          year,
+          seasonLabel: bucket.seasonLabel,
+          game: bucket.game,
+          summary: '',
+          members: bucket.members,
+        },
+        body: '',
+        html: '',
+      };
+    });
+}
 
-  return Array.from(bySlug.values());
+export function loadInitialMembershipSeasons(): MembershipSeasonDoc[] {
+  return buildMembershipSeasonsFromDocs(loadAllMemberFileDocs());
 }
 
 export function findMemberProfileBySlug(slug: string): AggregatedMemberProfile | undefined {
