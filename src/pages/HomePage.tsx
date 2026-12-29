@@ -163,9 +163,9 @@ export default function HomePage() {
       {/* 1. FULL-BLEED TEAM PHOTO HERO */}
       <PageHero
         tall
-        image="/images/team1807/wp_01.png"
+        image="/images/team1807/home-hero.jpg"
         imageAlt="Redbird Robotics Team 1807 Students and Mentors with Competition Awards"
-        imagePosition="object-[center_35%]"
+        imagePosition="object-[center_42%]"
         title={
           <>
             SIMPLE. ROBUST. <span className="text-[#FB0102]">RELIABLE.</span>
