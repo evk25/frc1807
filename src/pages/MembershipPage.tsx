@@ -162,9 +162,9 @@ export default function MembershipPage() {
   return (
     <div className="bg-white text-[#1f1f1f]">
       <PageHero
-        image="/images/media/media_06.jpg"
-        imageAlt="Redbird Robotics Team 1807 students, mentors, and supporters in the competition stands"
-        imagePosition="object-[center_35%]"
+        image="/images/team1807/membership-hero.jpg"
+        imageAlt="Redbird Robotics Team 1807 students and mentors cheering in the stands at Allentown High School"
+        imagePosition="object-[center_68%]"
         title="MEMBERSHIP"
         subtitle="Student captains, general members, and mentors representing Allentown High School in the FIRST Robotics Competition. Select any member to view their profile."
       />
