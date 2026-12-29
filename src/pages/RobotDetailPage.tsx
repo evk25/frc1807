@@ -41,6 +41,10 @@ const robotGalleries: Record<string, string[]> = {
     '/images/houston2023/houston-arm-pose.jpg',
     '/images/houston2023/houston-programming.jpg',
   ],
+  '2023-charged-up-1812': [
+    '/images/robots/robot-2023-1812.jpeg',
+    '/images/team1807/hero-2023-1812.jpg',
+  ],
 };
 
 export default function RobotDetailPage() {

@@ -167,6 +167,9 @@ export default function RobotsPage() {
 
                     <div className="absolute top-0 left-0 bg-[#111111]/90 px-3 py-1 font-display text-sm tracking-wider text-white">
                       {robot.data.year}
+                      {robot.data.teamNumber && robot.data.teamNumber !== 1807
+                        ? ` · ${robot.data.teamNumber}`
+                        : ''}
                     </div>
 
                     {hasBanner && (

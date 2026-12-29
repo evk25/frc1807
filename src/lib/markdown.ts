@@ -9,6 +9,7 @@ export interface RobotBanner {
 
 export interface RobotFrontmatter {
   year: number;
+  teamNumber?: number;
   game: string;
   name: string;
   era?: string;
@@ -257,6 +258,7 @@ export function parseRobotDoc(slug: string, filePath: string, raw: string): Robo
     raw,
     data: {
       year: Number(parsed.data.year) || 2026,
+      teamNumber: parsed.data.teamNumber ? Number(parsed.data.teamNumber) : 1807,
       game: parsed.data.game || 'FRC Season',
       name: parsed.data.name ?? '',
       era: parsed.data.era || '',
@@ -295,7 +297,10 @@ export function loadInitialRobots(): RobotDoc[] {
       const slug = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
       return parseRobotDoc(slug, path.replace(/^\//, ''), raw);
     })
-    .sort((a, b) => b.data.year - a.data.year);
+    .sort((a, b) => {
+      if (b.data.year !== a.data.year) return b.data.year - a.data.year;
+      return (a.data.teamNumber ?? 1807) - (b.data.teamNumber ?? 1807);
+    });
 }
 
 // Automatically import team Markdown files from /content/team/*.md
