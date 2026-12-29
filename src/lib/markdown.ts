@@ -121,11 +121,12 @@ export interface MemberSeasonEntry {
   category: 'mentor' | 'leadership' | 'member';
   role: string;
   subteam: string;
+  robotSlug?: string;
 }
 
 export interface MemberFileFrontmatter {
   name: string;
-  type: 'student' | 'mentor';
+  type?: 'student' | 'mentor' | string;
   gradYear?: string;
   since?: string;
   headshot?: string;
@@ -353,27 +354,91 @@ const memberModules = import.meta.glob('/content/membership/**/*.md', {
   eager: true,
 }) as Record<string, string>;
 
+function normalizeMemberCategory(
+  rawCategory: string | undefined,
+  role: string,
+  isMentor: boolean
+): 'mentor' | 'leadership' | 'member' {
+  const c = (rawCategory ?? '').trim().toLowerCase();
+  if (c === 'mentor' || c.includes('mentor')) return 'mentor';
+  if (c === 'leadership' || c === 'lead' || c === 'captain') return 'leadership';
+  if (c === 'member') return 'member';
+  if (c === 'student') {
+    return /captain|lead/i.test(role) ? 'leadership' : 'member';
+  }
+  return isMentor ? 'mentor' : /captain|lead/i.test(role) ? 'leadership' : 'member';
+}
+
+let cachedRobotsByYear: Map<number, RobotDoc> | null = null;
+function getPrimaryRobotByYear(): Map<number, RobotDoc> {
+  if (!cachedRobotsByYear) {
+    cachedRobotsByYear = new Map();
+    for (const r of loadInitialRobots()) {
+      if ((r.data.teamNumber ?? 1807) === 1807 && !cachedRobotsByYear.has(r.data.year)) {
+        cachedRobotsByYear.set(r.data.year, r);
+      }
+    }
+  }
+  return cachedRobotsByYear;
+}
+
 export function parseMemberFileDoc(
   slug: string,
   filePath: string,
   raw: string
 ): MemberFileDoc {
   const parsed = parseFrontmatterMarkdown<MemberFileFrontmatter>(raw);
-  const seasons = Array.isArray(parsed.data.seasons)
+  const robotsByYear = getPrimaryRobotByYear();
+  const isMentor =
+    filePath.includes('/mentors/') ||
+    String(parsed.data.type ?? '')
+      .toLowerCase()
+      .includes('mentor');
+
+  const classMatch = filePath.match(/class-of-(\d{4})/);
+  const inferredGradYear = classMatch ? `Class of ${classMatch[1]}` : '';
+
+  const seasons: MemberSeasonEntry[] = Array.isArray(parsed.data.seasons)
     ? [...parsed.data.seasons]
-        .map((s) => ({
-          year: Number(s.year) || 2027,
-          seasonLabel: s.seasonLabel || `${(Number(s.year) || 2027) - 1}–${Number(s.year) || 2027} Season`,
-          game: s.game || '',
-          category: (s.category || (parsed.data.type === 'mentor' ? 'mentor' : 'member')) as
-            | 'mentor'
-            | 'leadership'
-            | 'member',
-          role: s.role || (parsed.data.type === 'mentor' ? 'Mentor' : 'Member'),
-          subteam: s.subteam || 'Team 1807',
-        }))
+        .map((s) => {
+          const year = Number(s.year) || 2027;
+          const matchedRobot = robotsByYear.get(year);
+          const role = s.role || (isMentor ? 'Mentor' : 'Member');
+          const category = normalizeMemberCategory(s.category, role, isMentor);
+          return {
+            year,
+            seasonLabel: s.seasonLabel || `${year - 1}–${year} Season`,
+            game: s.game || matchedRobot?.data.game || '',
+            category,
+            role,
+            subteam: s.subteam || 'Team 1807',
+            robotSlug: s.robotSlug || matchedRobot?.slug,
+          };
+        })
         .sort((a, b) => b.year - a.year)
     : [];
+
+  // Merge explicit projects with auto-derived season robots (deduplicated)
+  const mergedProjects: MemberProject[] = [];
+  for (const proj of parsed.data.projects ?? []) {
+    if (!proj) continue;
+    const exists = mergedProjects.some((p) =>
+      proj.robotSlug ? p.robotSlug === proj.robotSlug : p.label === proj.label && p.url === proj.url
+    );
+    if (!exists) mergedProjects.push(proj);
+  }
+  for (const s of seasons) {
+    if (!s.robotSlug) continue;
+    if (!mergedProjects.some((p) => p.robotSlug === s.robotSlug)) {
+      const matchedRobot = robotsByYear.get(s.year);
+      mergedProjects.push({
+        label: matchedRobot
+          ? `${matchedRobot.data.year} ${matchedRobot.data.game}`
+          : `${s.year} ${s.game}`.trim(),
+        robotSlug: s.robotSlug,
+      });
+    }
+  }
 
   return {
     slug,
@@ -381,13 +446,13 @@ export function parseMemberFileDoc(
     raw,
     data: {
       name: parsed.data.name || slug,
-      type: parsed.data.type === 'mentor' ? 'mentor' : 'student',
-      gradYear: parsed.data.gradYear || '',
+      type: isMentor ? 'mentor' : 'student',
+      gradYear: parsed.data.gradYear || inferredGradYear,
       since: parsed.data.since || '',
       headshot: assetUrl(parsed.data.headshot || ''),
       bio: parsed.data.bio || '',
       links: Array.isArray(parsed.data.links) ? parsed.data.links : [],
-      projects: Array.isArray(parsed.data.projects) ? parsed.data.projects : [],
+      projects: mergedProjects,
       blogEntries: Array.isArray(parsed.data.blogEntries) ? parsed.data.blogEntries : [],
       seasons,
     },

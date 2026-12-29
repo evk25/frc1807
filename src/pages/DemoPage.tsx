@@ -17,20 +17,16 @@ const defaultDemoMember =
 
 const newStudentDemoRaw = `---
 name: Jordan Rivera
-type: student
-gradYear: Class of 2030
 headshot: ""
 bio: Incoming freshman joining the Programming and Build subteams for the 2027–2028 season.
-links: []
-projects:
-- label: 2026 REBUILT
-  robotSlug: 2026-rebuilt
 seasons:
 - year: 2028
-  seasonLabel: 2027–2028 Season (Simulated)
-  game: 2028 FRC Season
   category: leadership
   role: Rookie Programming Lead
+  subteam: Programming
+- year: 2026
+  category: member
+  role: Member
   subteam: Programming
 ---
 `;

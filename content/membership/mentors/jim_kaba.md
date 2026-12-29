@@ -1,8 +1,6 @@
 ---
 name: Jim Kaba
-type: mentor
 since: Mentor since 2021
-headshot: ''
 bio: Primarily mentors Programming and Electrical while encouraging methodical design and systematic troubleshooting across the team.
 links:
 - label: Email
@@ -14,8 +12,6 @@ projects:
   robotSlug: 2023-charged-up
 seasons:
 - year: 2027
-  seasonLabel: 2026–2027 Season
-  game: REBUILT / 2027
   category: mentor
   role: Software & Electrical Mentor
   subteam: Programming, Electrical & Machining
