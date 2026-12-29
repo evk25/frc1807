@@ -1,10 +1,18 @@
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { assetUrl } from '../lib/assets';
+
+export interface HeroSlide {
+  image: string;
+  imageAlt: string;
+  imagePosition?: string;
+}
 
 interface PageHeroProps {
   image: string;
   imageAlt: string;
   imagePosition?: string;
+  slides?: HeroSlide[];
+  cycleMs?: number;
   title: ReactNode;
   subtitle?: ReactNode;
   actions?: ReactNode;
@@ -13,17 +21,38 @@ interface PageHeroProps {
 
 /**
  * Full-bleed photographic page hero with editorial left-bar title framing
- * and clean multi-stop scrim for crisp legibility on mobile and desktop.
+ * and optional smooth crossfading background slides.
  */
 export default function PageHero({
   image,
   imageAlt,
   imagePosition = 'object-center',
+  slides,
+  cycleMs = 11000,
   title,
   subtitle,
   actions,
   tall = false,
 }: PageHeroProps) {
+  const allSlides: HeroSlide[] =
+    slides && slides.length > 0 ? slides : [{ image, imageAlt, imagePosition }];
+
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  useEffect(() => {
+    if (allSlides.length <= 1) return;
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % allSlides.length);
+    }, cycleMs);
+
+    return () => window.clearInterval(timer);
+  }, [allSlides.length, cycleMs]);
+
   return (
     <section
       className={`relative flex w-full items-end overflow-hidden bg-[#111111] text-white ${
@@ -32,11 +61,18 @@ export default function PageHero({
           : 'min-h-[300px] sm:min-h-[360px] lg:min-h-[400px]'
       }`}
     >
-      <img
-        src={assetUrl(image)}
-        alt={imageAlt}
-        className={`absolute inset-0 h-full w-full object-cover ${imagePosition}`}
-      />
+      {/* Crossfading Background Photographs */}
+      {allSlides.map((slide, idx) => (
+        <img
+          key={slide.image}
+          src={assetUrl(slide.image)}
+          alt={slide.imageAlt}
+          aria-hidden={idx !== activeIndex}
+          className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ease-in-out ${
+            slide.imagePosition ?? 'object-center'
+          } ${idx === activeIndex ? 'opacity-100' : 'opacity-0'}`}
+        />
+      ))}
 
       {/* Clean Editorial Scrim */}
       <div
@@ -53,7 +89,7 @@ export default function PageHero({
       />
 
       {/* Foreground Copy anchored bottom-left with Team 254–inspired left accent bar */}
-      <div className="container-editorial relative z-10 pt-24 pb-10 sm:pb-14 lg:pb-16">
+      <div className="container-editorial relative z-10 flex flex-col justify-between gap-6 pt-24 pb-10 sm:pb-14 lg:flex-row lg:items-end lg:pb-16">
         <div className="max-w-3xl border-l-4 border-[#FB0102] pl-5 sm:pl-6">
           <h1 className="font-display text-3xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
             {title}
@@ -65,6 +101,31 @@ export default function PageHero({
           )}
           {actions && <div className="mt-6">{actions}</div>}
         </div>
+
+        {/* Minimal Architectural Slide Indicators */}
+        {allSlides.length > 1 && (
+          <div
+            className="flex items-center gap-2 self-start lg:self-end"
+            role="tablist"
+            aria-label="Hero background slides"
+          >
+            {allSlides.map((slide, idx) => (
+              <button
+                key={slide.image}
+                type="button"
+                role="tab"
+                aria-selected={idx === activeIndex}
+                aria-label={`Show photo ${idx + 1} of ${allSlides.length}`}
+                onClick={() => setActiveIndex(idx)}
+                className={`h-1 transition-all duration-300 ${
+                  idx === activeIndex
+                    ? 'w-8 bg-[#FB0102]'
+                    : 'w-4 bg-white/40 hover:bg-white/75'
+                }`}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   );

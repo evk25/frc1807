@@ -160,12 +160,49 @@ export default function HomePage() {
 
   return (
     <div className="bg-white text-[#1f1f1f]">
-      {/* 1. FULL-BLEED TEAM PHOTO HERO */}
+      {/* 1. FULL-BLEED CYCLING TEAM PHOTO HERO */}
       <PageHero
         tall
         image="/images/team1807/home-hero.jpg"
         imageAlt="Redbird Robotics Team 1807 Students and Mentors with Competition Awards"
-        imagePosition="object-[center_42%]"
+        imagePosition="object-center"
+        slides={[
+          {
+            image: '/images/team1807/home-hero.jpg',
+            imageAlt: 'Redbird Robotics Team 1807 — 2026 REBUILT Season',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-celebration.jpg',
+            imageAlt: 'Redbird Robotics celebrating a district victory with alliance partners',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-2025.jpg',
+            imageAlt: 'Redbird Robotics Team 1807 — 2025 REEFSCAPE Awards',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-2024.jpg',
+            imageAlt: 'Redbird Robotics Team 1807 — 2024 CRESCENDO at Allentown High School',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-2023.jpg',
+            imageAlt: 'Redbird Robotics Team 1807 — 2023 CHARGED UP Medalists',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-2023-1812.jpg',
+            imageAlt: 'Blackbird Robotics Team 1812 — 2023 CHARGED UP',
+            imagePosition: 'object-center',
+          },
+          {
+            image: '/images/team1807/hero-2022.jpg',
+            imageAlt: 'Redbird Robotics Team 1807 — 2022 RAPID REACT Finalists',
+            imagePosition: 'object-center',
+          },
+        ]}
         title={
           <>
             SIMPLE. ROBUST. <span className="text-[#FB0102]">RELIABLE.</span>
