@@ -213,8 +213,8 @@ export default function AboutPage() {
           {/* Real Student Mentoring & Teamwork Photos */}
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
-              { src: '/images/media/media_00.jpg', caption: 'Pit teamwork & mechanical integration' },
-              { src: '/images/media/media_04.jpg', caption: 'Mentor-guided software troubleshooting' },
+              { src: '/images/houston2023/houston-field-setup.jpg', caption: 'Mentor-guided field prep at FIRST Championship' },
+              { src: '/images/houston2023/houston-alliance.jpg', caption: 'Coopertition & alliance teamwork in Houston' },
               { src: '/images/media/media_11.jpg', caption: 'Student-led design & strategy briefings' },
             ].map((photo) => (
               <figure

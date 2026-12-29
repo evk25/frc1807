@@ -457,11 +457,11 @@ export default function HomePage() {
               { src: '/images/media/media_00.jpg', caption: 'Pit Crew & Mechanical Prep' },
               { src: '/images/media/media_04.jpg', caption: 'Mentor & Student Debugging' },
               { src: '/images/team1807/wp_08.jpg', caption: 'FMA District Winners' },
-              { src: '/images/media/media_07.jpg', caption: 'Drive Team Behind the Glass' },
-              { src: '/images/media/media_03.jpg', caption: 'Rapid Pit Maintenance' },
+              { src: '/images/houston2023/houston-team-robot.jpg', caption: 'FIRST World Championship in Houston' },
+              { src: '/images/houston2023/houston-field-setup.jpg', caption: 'Hopper Division Field Prep' },
               { src: '/images/media/media_06.jpg', caption: 'Team 1807 in the Stands' },
               { src: '/images/media/media_09.jpg', caption: 'Community Robot Demos' },
-              { src: '/images/media/media_10.jpg', caption: 'Presenting to Our Community' },
+              { src: '/images/media/media_07.jpg', caption: 'Drive Team Behind the Glass' },
             ].map((photo) => (
               <figure
                 key={photo.src}

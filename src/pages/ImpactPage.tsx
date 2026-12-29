@@ -179,10 +179,10 @@ export default function ImpactPage() {
 
             <div className="grid grid-cols-2 gap-4 lg:col-span-7">
               {[
-                { src: '/images/media/media_00.jpg', caption: 'Pit Crew & Mechanical Teamwork' },
+                { src: '/images/houston2023/houston-programming.jpg', caption: 'Field-Side Software Debugging' },
                 { src: '/images/media/media_04.jpg', caption: 'Mentor & Student Code Debugging' },
-                { src: '/images/media/media_11.jpg', caption: 'Student-Led Design Briefings' },
-                { src: '/images/media/media_06.jpg', caption: 'Team Spirit & Community Support' },
+                { src: '/images/houston2023/houston-alliance.jpg', caption: 'Global Alliance Collaboration at Worlds' },
+                { src: '/images/houston2023/houston-school-sign.jpg', caption: 'Upper Freehold Community Support' },
               ].map((img) => (
                 <figure
                   key={img.src}

@@ -44,6 +44,16 @@ const robotGalleries: Record<string, string[]> = {
     '/images/media/media_10.jpg',
     '/images/media/media_01.jpg',
   ],
+  '2023-charged-up': [
+    '/images/houston2023/houston-team-robot.jpg',
+    '/images/houston2023/houston-field-setup.jpg',
+    '/images/houston2023/houston-alliance.jpg',
+    '/images/houston2023/houston-hopper-banner.jpg',
+    '/images/houston2023/houston-inspection.jpg',
+    '/images/houston2023/houston-queue.jpg',
+    '/images/houston2023/houston-arm-pose.jpg',
+    '/images/houston2023/houston-programming.jpg',
+  ],
 };
 
 export default function RobotDetailPage() {
