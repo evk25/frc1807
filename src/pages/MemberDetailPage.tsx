@@ -100,156 +100,138 @@ export default function MemberDetailPage() {
 
       {/* Main Profile Body */}
       <div className="container-editorial space-y-16 py-14 sm:py-16">
-        {/* Season & Subteam History */}
-        <section>
-          <span className="eyebrow">Tenure</span>
-          <h2 className="section-heading mt-1.5">Season &amp; Subteam History</h2>
-
-          {/* Mobile stacked cards */}
-          <div className="mt-6 space-y-3 sm:hidden">
-            {profile.seasons.map((s) => (
-              <div
-                key={`mobile-${s.year}-${s.role}-${s.subteam}`}
-                className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-4"
-              >
-                <div className="flex items-center justify-between gap-2 text-xs">
-                  <span className="font-bold text-[#FB0102]">{s.year}</span>
-                  <span className="font-medium text-[#525252]">{s.subteam}</span>
-                </div>
-                <div className="mt-1 text-sm font-bold text-[#1f1f1f]">{s.seasonLabel}</div>
-                <div className="mt-0.5 text-xs text-[#525252]">
-                  {s.role}
-                  {s.game ? ` · ${s.game}` : ''}
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Desktop table */}
-          <div className="mt-6 hidden overflow-x-auto border border-[#e4e4e4] bg-white sm:block">
-            <table className="w-full text-left text-sm">
-              <thead>
-                <tr className="border-b border-[#e4e4e4] bg-[#f7f7f7] text-xs font-bold tracking-wider text-[#525252] uppercase">
-                  <th className="px-5 py-3.5">Year</th>
-                  <th className="px-5 py-3.5">Season</th>
-                  <th className="px-5 py-3.5">Role</th>
-                  <th className="px-5 py-3.5">Subteam</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#e4e4e4]">
-                {profile.seasons.map((s) => (
-                  <tr
-                    key={`${s.year}-${s.role}-${s.subteam}`}
-                    className="transition hover:bg-[#f7f7f7]"
-                  >
-                    <td className="px-5 py-4 text-xs font-bold text-[#FB0102]">{s.year}</td>
-                    <td className="px-5 py-4">
-                      <div className="font-semibold text-[#1f1f1f]">{s.seasonLabel}</div>
-                      {s.game && <div className="text-xs text-[#525252]">{s.game}</div>}
-                    </td>
-                    <td className="px-5 py-4 text-[#434343]">{s.role}</td>
-                    <td className="px-5 py-4 text-xs font-medium text-[#1f1f1f]">{s.subteam}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Participated Robots */}
-        {profile.projects.length > 0 && (
+        {/* Unified Seasons, Roles & Participated Robots */}
+        {profile.seasons.length > 0 && (
           <section>
-            <span className="eyebrow">Engineering Portfolio</span>
-            <h2 className="section-heading mt-1.5">Participated Robots</h2>
+            <span className="eyebrow">Tenure &amp; Robots</span>
+            <h2 className="section-heading mt-1.5">Seasons &amp; Participated Robots</h2>
 
             <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {profile.projects.map((proj) => {
-                const matchedRobot = proj.robotSlug
-                  ? robotsBySlug.get(proj.robotSlug)
-                  : undefined;
+              {profile.seasons.map((s) => {
+                const matchedRobot = s.robotSlug ? robotsBySlug.get(s.robotSlug) : undefined;
+                const cardTitle = matchedRobot
+                  ? matchedRobot.data.name
+                    ? `${matchedRobot.data.name} — ${matchedRobot.data.game}`
+                    : matchedRobot.data.game
+                  : s.game || s.seasonLabel;
 
-                if (proj.robotSlug) {
-                  return (
-                    <Link
-                      key={proj.robotSlug}
-                      to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
-                      className="group flex flex-col border border-[#e4e4e4] bg-white transition hover:border-[#1f1f1f]"
-                    >
-                      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
-                        {matchedRobot?.data.image ? (
-                          <img
-                            src={matchedRobot.data.image}
-                            alt={`${matchedRobot.data.year} ${matchedRobot.data.game}`}
-                            className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                          />
-                        ) : (
-                          <div className="flex h-full w-full flex-col items-center justify-center bg-engineering-grid p-4 text-center">
-                            <span className="font-display text-2xl text-white">
-                              {matchedRobot ? matchedRobot.data.year : proj.label}
-                            </span>
-                            {matchedRobot && (
-                              <span className="mt-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-                                {matchedRobot.data.game}
-                              </span>
-                            )}
-                          </div>
-                        )}
+                const cardInner = (
+                  <>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+                      {matchedRobot?.data.image ? (
+                        <img
+                          src={matchedRobot.data.image}
+                          alt={`${matchedRobot.data.year} ${matchedRobot.data.game}`}
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                        />
+                      ) : (
+                        <div className="flex h-full w-full flex-col items-center justify-center bg-engineering-grid p-4 text-center">
+                          <span className="font-display text-3xl text-white">{s.year}</span>
+                          <span className="mt-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+                            {matchedRobot?.data.game || s.seasonLabel}
+                          </span>
+                        </div>
+                      )}
+
+                      <div className="absolute top-0 left-0 bg-[#111111]/90 px-3 py-1 font-display text-xs tracking-wider text-white">
+                        {s.year}
                       </div>
+                    </div>
 
-                      <div className="flex flex-1 flex-col justify-between p-5">
-                        <div>
-                          <div className="flex items-center justify-between gap-2">
-                            <span className="text-xs font-bold text-[#FB0102]">
-                              {matchedRobot ? matchedRobot.data.year : 'Robot'}
-                            </span>
-                            <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
-                          </div>
-                          <h3 className="mt-1 text-base font-bold text-[#1f1f1f]">
-                            {matchedRobot
-                              ? matchedRobot.data.name
-                                ? `${matchedRobot.data.name} — ${matchedRobot.data.game}`
-                                : matchedRobot.data.game
-                              : proj.label}
-                          </h3>
-                          {matchedRobot?.data.tagline && (
-                            <p className="mt-1.5 line-clamp-2 text-xs text-[#525252]">
-                              {matchedRobot.data.tagline}
-                            </p>
+                    <div className="flex flex-1 flex-col justify-between p-5">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold tracking-wider text-[#FB0102] uppercase">
+                            {s.seasonLabel}
+                          </span>
+                          {matchedRobot && (
+                            <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
                           )}
                         </div>
 
-                        {matchedRobot && (
-                          <div className="mt-4 flex items-center justify-between border-t border-[#e4e4e4] pt-3 text-xs text-[#525252]">
-                            <span>Record: {matchedRobot.data.record}</span>
-                            <span className="font-medium text-[#1f1f1f]">
-                              {matchedRobot.data.districtRank}
-                            </span>
-                          </div>
-                        )}
+                        <h3 className="mt-1 text-base font-bold text-[#1f1f1f]">{cardTitle}</h3>
+
+                        <p className="mt-2.5 text-sm font-semibold text-[#1f1f1f]">{s.role}</p>
                       </div>
+
+                      <div className="mt-4 flex items-center justify-between border-t border-[#e4e4e4] pt-3 text-xs">
+                        <span className="font-semibold tracking-wider text-zinc-500 uppercase">
+                          Subteam
+                        </span>
+                        <span className="font-semibold text-[#1f1f1f]">{s.subteam}</span>
+                      </div>
+                    </div>
+                  </>
+                );
+
+                if (matchedRobot) {
+                  return (
+                    <Link
+                      key={`${s.year}-${s.role}-${s.subteam}`}
+                      to={`/robots/${encodeURIComponent(matchedRobot.slug)}`}
+                      className="group flex flex-col border border-[#e4e4e4] bg-white transition hover:border-[#1f1f1f]"
+                    >
+                      {cardInner}
                     </Link>
                   );
                 }
 
                 return (
-                  <a
-                    key={proj.label}
-                    href={proj.url || '#'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group flex flex-col justify-between border border-[#e4e4e4] bg-white p-5 transition hover:border-[#1f1f1f]"
+                  <article
+                    key={`${s.year}-${s.role}-${s.subteam}`}
+                    className="flex flex-col border border-[#e4e4e4] bg-white"
                   >
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[#B54B4B] uppercase">Project</span>
-                      <ExternalLink className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
-                    </div>
-                    <h3 className="mt-2 text-base font-bold text-[#1f1f1f]">{proj.label}</h3>
-                  </a>
+                    {cardInner}
+                  </article>
                 );
               })}
             </div>
           </section>
         )}
+
+        {/* Optional Additional / Non-Season Projects */}
+        {(() => {
+          const seasonRobotSlugs = new Set(
+            profile.seasons.map((s) => s.robotSlug).filter(Boolean)
+          );
+          const extraProjects = profile.projects.filter(
+            (p) => !p.robotSlug || !seasonRobotSlugs.has(p.robotSlug)
+          );
+          if (extraProjects.length === 0) return null;
+
+          return (
+            <section>
+              <span className="eyebrow">Additional Work</span>
+              <h2 className="section-heading mt-1.5">Other Projects</h2>
+
+              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                {extraProjects.map((proj) =>
+                  proj.robotSlug ? (
+                    <Link
+                      key={proj.robotSlug}
+                      to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
+                      className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
+                    >
+                      <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
+                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
+                    </Link>
+                  ) : (
+                    <a
+                      key={proj.label}
+                      href={proj.url || '#'}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
+                    >
+                      <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
+                      <ExternalLink className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
+                    </a>
+                  )
+                )}
+              </div>
+            </section>
+          );
+        })()}
 
         {/* Blog Entries & Technical Notes */}
         {profile.blogEntries.length > 0 && (
