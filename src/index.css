@@ -15,23 +15,199 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+:root {
+  --ink: #1f1f1f;
+  --ink-muted: #525252;
+  --surface: #ffffff;
+  --surface-alt: #f7f7f7;
+  --hairline: #e4e4e4;
+}
+
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #ffffff;
-    color: #111111;
+    background-color: var(--surface);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
   }
 
   body {
     overflow-x: hidden;
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
   }
 }
 
-/* Subtle architectural grid for dark hero bands */
+/* Editorial container matching Team 254's 1170px measure */
+.container-editorial {
+  width: 100%;
+  max-width: 1170px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 640px) {
+  .container-editorial {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .container-editorial {
+    padding-inline: 2rem;
+  }
+}
+
+/* Clean Editorial Buttons (0px radius, 44px min-height, crisp hover inversion) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  background-color: #fb0102;
+  border: 1px solid #fb0102;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary:hover {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.btn-dark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  background-color: #111111;
+  border: 1px solid #111111;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-dark:hover {
+  background-color: #fb0102;
+  border-color: #fb0102;
+  color: #ffffff;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  background-color: transparent;
+  border: 1px solid #1f1f1f;
+  color: #1f1f1f;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-outline:hover {
+  background-color: #1f1f1f;
+  border-color: #1f1f1f;
+  color: #ffffff;
+}
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0.65rem 1.4rem;
+  background-color: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-outline-light:hover {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #111111;
+}
+
+/* Signature Editorial Section Heading & Eyebrow */
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #b54b4b;
+}
+
+.section-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #1f1f1f;
+}
+
+.section-heading-light {
+  font-family: var(--font-sans);
+  font-size: clamp(1.625rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: #ffffff;
+}
+
+/* Subtle architectural grid for dark placeholder panels */
 .bg-engineering-grid {
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
 }
 
@@ -42,7 +218,7 @@
   letter-spacing: 0.03em;
 }
 
-/* Smooth horizontal sponsor marquee animation */
+/* Smooth horizontal sponsor marquee animation (used only for 4+ sponsor tiers) */
 @keyframes sponsor-scroll {
   0% {
     transform: translateX(0);
@@ -55,50 +231,61 @@
 .animate-sponsor-marquee {
   display: flex;
   width: max-content;
-  animation: sponsor-scroll 28s linear infinite;
+  animation: sponsor-scroll 32s linear infinite;
 }
 
 .animate-sponsor-marquee:hover {
   animation-play-state: paused;
 }
 
-/* Rendered Markdown prose styling (Light surface default — Team 254 / Citrus Circuits clarity) */
+/* Rendered Markdown prose styling — calm editorial measure & rhythm */
 .md-prose h2 {
-  font-family: var(--font-display);
-  font-size: 1.35rem;
-  letter-spacing: 0.015em;
-  color: #111111;
-  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1f1f1f;
+  margin-top: 1.75rem;
   margin-bottom: 0.75rem;
-  padding-bottom: 0.4rem;
+  padding-bottom: 0.45rem;
   border-bottom: 1px solid #e4e4e4;
 }
 
 .md-prose h3 {
-  font-size: 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
   font-weight: 700;
-  color: #434343;
-  margin-top: 1.25rem;
+  color: #1f1f1f;
+  margin-top: 1.4rem;
   margin-bottom: 0.5rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 .md-prose p {
-  color: #3f3f46;
-  line-height: 1.75;
-  margin-bottom: 0.9rem;
+  color: #3a3a3a;
+  font-size: 1.0125rem;
+  line-height: 1.72;
+  margin-bottom: 1rem;
 }
 
 .md-prose strong {
-  color: #000000;
+  color: #111111;
   font-weight: 700;
+}
+
+.md-prose a {
+  color: #fb0102;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.md-prose a:hover {
+  color: #111111;
 }
 
 .md-prose ul {
   list-style: none;
   padding-left: 0;
-  margin-bottom: 1rem;
+  margin-bottom: 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
@@ -106,8 +293,9 @@
 
 .md-prose ul li {
   position: relative;
-  padding-left: 1.25rem;
-  color: #3f3f46;
+  padding-left: 1.15rem;
+  color: #3a3a3a;
+  font-size: 0.98rem;
   line-height: 1.65;
 }
 
@@ -115,10 +303,18 @@
   content: "";
   position: absolute;
   left: 0;
-  top: 0.6rem;
-  width: 6px;
-  height: 6px;
-  background-color: #FB0102;
+  top: 0.62rem;
+  width: 5px;
+  height: 5px;
+  background-color: #fb0102;
+}
+
+.md-prose blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 4px solid #fb0102;
+  background-color: #f7f7f7;
+  color: #2e2e2e;
 }
 
 /* Dark surface override when prose is placed on dark panels */

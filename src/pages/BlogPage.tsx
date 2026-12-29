@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { Calendar, User, ArrowRight, Tag, Cpu, ArrowLeft } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { loadAllBlogPosts, slugifyCategory } from '../lib/markdown';
 import PageHero from '../components/PageHero';
 
@@ -65,7 +65,7 @@ export default function BlogPage() {
   }, [categorySlug, selectedYear]);
 
   return (
-    <div className="bg-white text-zinc-900">
+    <div className="bg-white text-[#1f1f1f]">
       <PageHero
         image="/images/media/media_11.jpg"
         imageAlt="Redbird Robotics students reviewing strategy and build season updates"
@@ -74,15 +74,15 @@ export default function BlogPage() {
         subtitle="Build season journals, robot reveals, competition recaps, and community outreach updates from Redbird Robotics Team 1807."
       />
 
-      <section className="bg-zinc-50 py-14 sm:py-16">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#f7f7f7] py-14 sm:py-16">
+        <div className="container-editorial">
           <div className="grid gap-10 lg:grid-cols-12">
-            {/* Main Editorial Feed (Team 254 Blog Style) */}
+            {/* Main Editorial Feed */}
             <div className="space-y-8 lg:col-span-8">
               {(categorySlug || selectedYear !== 'all') && (
-                <div className="flex flex-wrap items-center justify-between gap-3 border border-zinc-200 bg-white px-5 py-3.5 text-xs">
-                  <span className="font-mono text-zinc-600">
-                    Showing <strong className="text-black">{filteredPosts.length}</strong>{' '}
+                <div className="flex flex-wrap items-center justify-between gap-3 border border-[#e4e4e4] bg-white px-5 py-3.5 text-xs">
+                  <span className="text-[#525252]">
+                    Showing <strong className="text-[#1f1f1f]">{filteredPosts.length}</strong>{' '}
                     {filteredPosts.length === 1 ? 'entry' : 'entries'}
                     {activeCategoryName ? ` in ${activeCategoryName}` : ''}
                     {selectedYear !== 'all' ? ` (${selectedYear})` : ''}
@@ -90,7 +90,7 @@ export default function BlogPage() {
                   <Link
                     to="/blog"
                     onClick={() => setSelectedYear('all')}
-                    className="inline-flex items-center gap-1.5 font-mono font-semibold text-[#FB0102] hover:underline"
+                    className="inline-flex items-center gap-1.5 font-bold tracking-wider text-[#FB0102] uppercase hover:underline"
                   >
                     <ArrowLeft className="h-3.5 w-3.5" />
                     All Posts
@@ -101,10 +101,10 @@ export default function BlogPage() {
               {filteredPosts.map((post) => (
                 <article
                   key={post.slug}
-                  className="overflow-hidden border border-zinc-200 bg-white transition hover:border-zinc-400"
+                  className="border border-[#e4e4e4] bg-white transition hover:border-[#1f1f1f]"
                 >
                   {post.data.coverImage && (
-                    <Link to={`/blog/${post.slug}`} className="block bg-black">
+                    <Link to={`/blog/${post.slug}`} className="block bg-[#111111]">
                       <img
                         src={post.data.coverImage}
                         alt={post.data.title}
@@ -114,24 +114,21 @@ export default function BlogPage() {
                   )}
 
                   <div className="p-6 sm:p-8">
-                    {/* Categories */}
                     {post.data.categories.length > 0 && (
                       <div className="flex flex-wrap gap-2">
                         {post.data.categories.map((cat) => (
                           <Link
                             key={cat}
                             to={`/blog/category/${slugifyCategory(cat)}`}
-                            className="inline-flex items-center gap-1 rounded-sm bg-zinc-100 px-2.5 py-1 font-mono text-[10px] font-semibold tracking-wider text-zinc-700 uppercase transition hover:bg-[#FB0102] hover:text-white"
+                            className="border border-[#e4e4e4] bg-[#f7f7f7] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#525252] uppercase transition hover:border-[#FB0102] hover:bg-[#FB0102] hover:text-white"
                           >
-                            <Tag className="h-2.5 w-2.5" />
                             {cat}
                           </Link>
                         ))}
                       </div>
                     )}
 
-                    {/* Title */}
-                    <h2 className="mt-3 font-display text-2xl leading-snug text-black sm:text-3xl">
+                    <h2 className="mt-3 text-2xl font-bold leading-snug text-[#1f1f1f] sm:text-3xl">
                       <Link
                         to={`/blog/${post.slug}`}
                         className="transition hover:text-[#FB0102]"
@@ -140,41 +137,35 @@ export default function BlogPage() {
                       </Link>
                     </h2>
 
-                    {/* Metadata */}
-                    <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-xs text-zinc-500">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Calendar className="h-3.5 w-3.5 text-[#FB0102]" />
-                        {formatDisplayDate(post.data.date)}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5">
-                        <User className="h-3.5 w-3.5 text-zinc-400" />
-                        {post.data.author}
-                      </span>
+                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#525252]">
+                      <span>{formatDisplayDate(post.data.date)}</span>
+                      <span className="text-zinc-300">·</span>
+                      <span>By {post.data.author}</span>
                       {post.data.robotSlug && (
-                        <Link
-                          to={`/robots/${post.data.robotSlug}`}
-                          className="inline-flex items-center gap-1 text-[#B54B4B] hover:text-[#FB0102] hover:underline"
-                        >
-                          <Cpu className="h-3.5 w-3.5" />
-                          View Season Robot
-                        </Link>
+                        <>
+                          <span className="text-zinc-300">·</span>
+                          <Link
+                            to={`/robots/${post.data.robotSlug}`}
+                            className="font-semibold text-[#B54B4B] hover:text-[#FB0102] hover:underline"
+                          >
+                            View Season Robot
+                          </Link>
+                        </>
                       )}
                     </div>
 
-                    {/* Summary */}
                     {post.data.summary && (
-                      <p className="mt-4 text-sm leading-relaxed text-zinc-600">
+                      <p className="mt-4 text-[15px] leading-relaxed text-[#434343]">
                         {post.data.summary}
                       </p>
                     )}
 
-                    <div className="mt-6 border-t border-zinc-100 pt-4">
+                    <div className="mt-6 border-t border-[#e4e4e4] pt-4">
                       <Link
                         to={`/blog/${post.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-black uppercase transition hover:text-[#FB0102]"
+                        className="text-xs font-bold tracking-[0.1em] text-[#1f1f1f] uppercase underline decoration-[#FB0102] decoration-2 underline-offset-4 transition hover:text-[#FB0102]"
                       >
                         Continue Reading
-                        <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     </div>
                   </div>
@@ -182,14 +173,13 @@ export default function BlogPage() {
               ))}
             </div>
 
-            {/* Right Sidebar (Team 254 Style Categories, Archives & Recent Posts) */}
+            {/* Right Sidebar */}
             <aside className="space-y-6 lg:col-span-4">
-              {/* Categories */}
-              <div className="border border-zinc-200 bg-white p-6">
-                <h3 className="border-b border-zinc-200 pb-3 font-display text-sm tracking-widest text-black uppercase">
+              <div className="border border-[#e4e4e4] bg-white p-6">
+                <h3 className="border-b border-[#e4e4e4] pb-3 text-xs font-bold tracking-[0.14em] text-[#1f1f1f] uppercase">
                   Categories
                 </h3>
-                <ul className="mt-3 divide-y divide-zinc-100 text-sm">
+                <ul className="mt-3 divide-y divide-[#e4e4e4] text-sm">
                   <li>
                     <Link
                       to="/blog"
@@ -197,11 +187,11 @@ export default function BlogPage() {
                       className={`flex items-center justify-between py-2.5 transition ${
                         !categorySlug
                           ? 'font-bold text-[#FB0102]'
-                          : 'text-zinc-700 hover:text-black'
+                          : 'text-[#434343] hover:text-[#1f1f1f]'
                       }`}
                     >
                       <span>All Entries</span>
-                      <span className="font-mono text-xs text-zinc-400">{allPosts.length}</span>
+                      <span className="text-xs text-zinc-400">{allPosts.length}</span>
                     </Link>
                   </li>
                   {categories.map((cat) => (
@@ -212,23 +202,22 @@ export default function BlogPage() {
                         className={`flex items-center justify-between py-2.5 transition ${
                           categorySlug === cat.slug
                             ? 'font-bold text-[#FB0102]'
-                            : 'text-zinc-700 hover:text-black'
+                            : 'text-[#434343] hover:text-[#1f1f1f]'
                         }`}
                       >
                         <span>{cat.name}</span>
-                        <span className="font-mono text-xs text-zinc-400">{cat.count}</span>
+                        <span className="text-xs text-zinc-400">{cat.count}</span>
                       </Link>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Archives by Year */}
-              <div className="border border-zinc-200 bg-white p-6">
-                <h3 className="border-b border-zinc-200 pb-3 font-display text-sm tracking-widest text-black uppercase">
+              <div className="border border-[#e4e4e4] bg-white p-6">
+                <h3 className="border-b border-[#e4e4e4] pb-3 text-xs font-bold tracking-[0.14em] text-[#1f1f1f] uppercase">
                   Archives
                 </h3>
-                <ul className="mt-3 divide-y divide-zinc-100 text-sm">
+                <ul className="mt-3 divide-y divide-[#e4e4e4] text-sm">
                   <li>
                     <button
                       type="button"
@@ -236,11 +225,11 @@ export default function BlogPage() {
                       className={`flex w-full items-center justify-between py-2.5 text-left transition ${
                         selectedYear === 'all'
                           ? 'font-bold text-[#FB0102]'
-                          : 'text-zinc-700 hover:text-black'
+                          : 'text-[#434343] hover:text-[#1f1f1f]'
                       }`}
                     >
                       <span>All Years</span>
-                      <span className="font-mono text-xs text-zinc-400">{allPosts.length}</span>
+                      <span className="text-xs text-zinc-400">{allPosts.length}</span>
                     </button>
                   </li>
                   {years.map(([yr, count]) => (
@@ -251,20 +240,19 @@ export default function BlogPage() {
                         className={`flex w-full items-center justify-between py-2.5 text-left transition ${
                           selectedYear === yr
                             ? 'font-bold text-[#FB0102]'
-                            : 'text-zinc-700 hover:text-black'
+                            : 'text-[#434343] hover:text-[#1f1f1f]'
                         }`}
                       >
                         <span>{yr}</span>
-                        <span className="font-mono text-xs text-zinc-400">{count}</span>
+                        <span className="text-xs text-zinc-400">{count}</span>
                       </button>
                     </li>
                   ))}
                 </ul>
               </div>
 
-              {/* Recent Entries */}
-              <div className="border border-zinc-200 bg-white p-6">
-                <h3 className="border-b border-zinc-200 pb-3 font-display text-sm tracking-widest text-black uppercase">
+              <div className="border border-[#e4e4e4] bg-white p-6">
+                <h3 className="border-b border-[#e4e4e4] pb-3 text-xs font-bold tracking-[0.14em] text-[#1f1f1f] uppercase">
                   Recent Posts
                 </h3>
                 <ul className="mt-3 space-y-3 text-xs">
@@ -272,11 +260,11 @@ export default function BlogPage() {
                     <li key={p.slug}>
                       <Link
                         to={`/blog/${p.slug}`}
-                        className="font-semibold text-zinc-800 transition hover:text-[#FB0102]"
+                        className="font-semibold text-[#1f1f1f] transition hover:text-[#FB0102]"
                       >
                         {p.data.title}
                       </Link>
-                      <div className="mt-0.5 font-mono text-[10px] text-zinc-400">
+                      <div className="mt-0.5 text-[11px] text-zinc-500">
                         {formatDisplayDate(p.data.date)}
                       </div>
                     </li>

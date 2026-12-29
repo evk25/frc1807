@@ -1,22 +1,11 @@
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { assetUrl } from '../lib/assets';
-import {
-  Users,
-  School,
-  Trophy,
-  GraduationCap,
-  Briefcase,
-  Wrench,
-  HeartHandshake,
-  ArrowRight,
-} from 'lucide-react';
 
 const threeCommunityPillars = [
   {
     eyebrow: 'Community Demonstrations',
     title: 'Putting Robots in Kids’ Hands',
-    icon: Users,
     image: '/images/media/media_01.jpg',
     imageAlt: 'Elementary students gathered around the FRC 1807 robot at Science Night Live',
     stat: 'Allentown Fall Festival · Millstone Day · Science Night Live',
@@ -25,7 +14,6 @@ const threeCommunityPillars = [
   {
     eyebrow: 'Youth STEM Pipeline',
     title: 'Mentoring the Next Generation Early',
-    icon: School,
     image: '/images/flickr/photo_00.jpg',
     imageAlt: 'Youth STEM workshop visit inside the Allentown High School robotics lab',
     stat: 'Stone Bridge Middle School · FLL · Girl Scouts',
@@ -34,7 +22,6 @@ const threeCommunityPillars = [
   {
     eyebrow: 'FIRST & Civic Leadership',
     title: 'Hosting FMA & Building for the Nation',
-    icon: Trophy,
     image: '/images/team1807/wp_08.jpg',
     imageAlt: 'Redbird Robotics students celebrating with their robot and FIRST Mid-Atlantic banners',
     stat: '2024 Allentown District Event · Obama Presidential Center',
@@ -64,7 +51,7 @@ const alumniEmployers = [
 
 export default function ImpactPage() {
   return (
-    <div className="bg-white text-zinc-900">
+    <div className="bg-white text-[#1f1f1f]">
       {/* 1. FULL-BLEED PHOTO HERO WITH KIDS INTERACTING WITH OUR ROBOT */}
       <PageHero
         image="/images/media/media_09.jpg"
@@ -74,23 +61,17 @@ export default function ImpactPage() {
         subtitle={
           <>
             Redbird Robotics is about building robots—and even more, about{' '}
-            <strong className="text-white">teaching STEM skills</strong> and{' '}
-            <strong className="text-white">mentoring students</strong> into well-rounded leaders.
+            <strong className="font-semibold text-white">teaching STEM skills</strong> and{' '}
+            <strong className="font-semibold text-white">mentoring students</strong> into
+            well-rounded leaders.
           </>
         }
         actions={
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href="mailto:1807frc@gmail.com"
-              className="inline-flex items-center justify-center gap-2 rounded-sm bg-[#FB0102] px-6 py-3 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#d80102]"
-            >
+            <a href="mailto:1807frc@gmail.com" className="btn-primary w-full sm:w-auto">
               Request a Robot Demo
-              <ArrowRight className="h-4 w-4" />
             </a>
-            <Link
-              to="/donate"
-              className="inline-flex items-center justify-center gap-2 rounded-sm border border-white/35 bg-black/45 px-6 py-3 text-xs font-bold tracking-wider text-white uppercase backdrop-blur-xs hover:border-white hover:bg-black/70"
-            >
+            <Link to="/donate" className="btn-outline-light w-full sm:w-auto">
               Support Our Mission
             </Link>
           </div>
@@ -98,104 +79,98 @@ export default function ImpactPage() {
       />
 
       {/* 2. THREE PILLARS OF COMMUNITY IMPACT & SPREADING FIRST */}
-      <section className="border-b border-zinc-200 bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-b border-[#e4e4e4] bg-white py-16 sm:py-20">
+        <div className="container-editorial">
           <div className="max-w-3xl">
-            <h2 className="font-display text-3xl text-black sm:text-4xl">
-              THREE WAYS WE EXPAND STEM ACCESS
-            </h2>
+            <span className="eyebrow">Community Outreach</span>
+            <h2 className="section-heading mt-1.5">Three Ways We Expand STEM Access</h2>
           </div>
 
-          <div className="mt-10 grid gap-8 lg:grid-cols-3">
-            {threeCommunityPillars.map((pillar) => {
-              const Icon = pillar.icon;
-              return (
-                <article
-                  key={pillar.title}
-                  className="flex flex-col overflow-hidden border border-zinc-200 bg-zinc-50"
-                >
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-black">
-                    <img
-                      src={assetUrl(pillar.image)}
-                      alt={pillar.imageAlt}
-                      className="h-full w-full object-cover"
-                    />
-                  </div>
-                  <div className="flex flex-1 flex-col p-6">
-                    <div className="flex items-center gap-2 font-mono text-[11px] font-semibold text-[#FB0102] uppercase">
-                      <Icon className="h-3.5 w-3.5" />
-                      {pillar.eyebrow}
-                    </div>
-                    <h3 className="mt-2 font-display text-xl text-black">{pillar.title}</h3>
-                    <div className="mt-1 font-mono text-[11px] text-[#B54B4B]">{pillar.stat}</div>
-                    <p className="mt-3 text-sm leading-relaxed text-zinc-600">{pillar.desc}</p>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="mt-10 grid gap-7 lg:grid-cols-3">
+            {threeCommunityPillars.map((pillar) => (
+              <article
+                key={pillar.title}
+                className="flex flex-col border border-[#e4e4e4] bg-[#f7f7f7]"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+                  <img
+                    src={assetUrl(pillar.image)}
+                    alt={pillar.imageAlt}
+                    className="h-full w-full object-cover"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col border-t-4 border-t-[#FB0102] p-6">
+                  <span className="eyebrow">{pillar.eyebrow}</span>
+                  <h3 className="mt-1.5 text-xl font-bold text-[#1f1f1f]">{pillar.title}</h3>
+                  <div className="mt-1.5 text-xs font-medium text-[#525252]">{pillar.stat}</div>
+                  <p className="mt-3 text-sm leading-relaxed text-[#434343]">{pillar.desc}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 3. HARD ENGINEERING + SOFT LEADERSHIP & TEAMWORK (SPRINKLED REAL PHOTOS) */}
-      <section className="border-b border-zinc-200 bg-zinc-50 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid items-center gap-10 lg:grid-cols-12">
+      {/* 3. HARD ENGINEERING + SOFT LEADERSHIP & TEAMWORK */}
+      <section className="border-b border-[#e4e4e4] bg-[#f7f7f7] py-16 sm:py-20">
+        <div className="container-editorial">
+          <div className="grid items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <h2 className="font-display text-3xl text-black">
-                HARD ENGINEERING SKILLS. SOFT LEADERSHIP SKILLS.
+              <span className="eyebrow">Mentorship &amp; Culture</span>
+              <h2 className="section-heading mt-1.5">
+                Hard Engineering Skills. Soft Leadership Skills.
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-700">
+              <p className="mt-4 text-[15px] leading-relaxed text-[#434343]">
                 Inside our Allentown High School workshop, mentors guide students to solve real
                 engineering problems—while giving them the ownership to lead subteams, communicate
                 with sponsors, and collaborate under pressure.
               </p>
 
-              <div className="mt-6 space-y-4">
-                <div className="flex gap-3 border border-zinc-200 bg-white p-4">
-                  <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-[#FB0102]" />
-                  <div>
-                    <div className="text-sm font-bold text-black">Hard Engineering Skills</div>
-                    <p className="mt-0.5 text-xs text-zinc-600">
-                      CAD modeling, CNC machining, electrical integration, Java controls, vision,
-                      and quantitative match analytics.
-                    </p>
-                  </div>
+              <div className="mt-7 space-y-4">
+                <div className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-white p-5">
+                  <div className="text-sm font-bold text-[#1f1f1f]">Hard Engineering Skills</div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#525252]">
+                    CAD modeling, CNC machining, electrical integration, Java controls, vision,
+                    and quantitative match analytics.
+                  </p>
                 </div>
-                <div className="flex gap-3 border border-zinc-200 bg-white p-4">
-                  <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-[#FB0102]" />
-                  <div>
-                    <div className="text-sm font-bold text-black">
-                      Soft Leadership &amp; Teamwork
-                    </div>
-                    <p className="mt-0.5 text-xs text-zinc-600">
-                      Public speaking, project management, peer mentoring, Gracious
-                      Professionalism®, and resilient teamwork.
-                    </p>
+                <div className="border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-white p-5">
+                  <div className="text-sm font-bold text-[#1f1f1f]">
+                    Soft Leadership &amp; Teamwork
                   </div>
+                  <p className="mt-1 text-sm leading-relaxed text-[#525252]">
+                    Public speaking, project management, peer mentoring, Gracious
+                    Professionalism®, and resilient teamwork.
+                  </p>
                 </div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4 lg:col-span-7">
               {[
-                { src: '/images/houston2023/houston-programming.jpg', caption: 'Field-Side Software Debugging' },
+                {
+                  src: '/images/houston2023/houston-programming.jpg',
+                  caption: 'Field-Side Software Debugging',
+                },
                 { src: '/images/media/media_04.jpg', caption: 'Mentor & Student Code Debugging' },
-                { src: '/images/houston2023/houston-alliance.jpg', caption: 'Global Alliance Collaboration at Worlds' },
-                { src: '/images/houston2023/houston-school-sign.jpg', caption: 'Upper Freehold Community Support' },
+                {
+                  src: '/images/houston2023/houston-alliance.jpg',
+                  caption: 'Global Alliance Collaboration at Worlds',
+                },
+                {
+                  src: '/images/houston2023/houston-school-sign.jpg',
+                  caption: 'Upper Freehold Community Support',
+                },
               ].map((img) => (
-                <figure
-                  key={img.src}
-                  className="overflow-hidden border border-zinc-200 bg-white"
-                >
-                  <div className="aspect-[4/3] overflow-hidden bg-black">
+                <figure key={img.src} className="border border-[#e4e4e4] bg-white">
+                  <div className="aspect-[4/3] overflow-hidden bg-[#111111]">
                     <img
                       src={assetUrl(img.src)}
                       alt={img.caption}
                       className="h-full w-full object-cover"
                     />
                   </div>
-                  <figcaption className="px-3 py-2 text-[11px] font-medium text-zinc-700">
+                  <figcaption className="px-3.5 py-2.5 text-xs font-medium text-[#434343]">
                     {img.caption}
                   </figcaption>
                 </figure>
@@ -206,10 +181,10 @@ export default function ImpactPage() {
       </section>
 
       {/* 4. BARACK OBAMA PRESIDENTIAL CENTER FEATURE */}
-      <section className="border-b border-zinc-200 bg-white py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="overflow-hidden border border-zinc-200 bg-zinc-50 lg:grid lg:grid-cols-12">
-            <div className="bg-black lg:col-span-5">
+      <section className="border-b border-[#e4e4e4] bg-white py-16 sm:py-20">
+        <div className="container-editorial">
+          <div className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] lg:grid lg:grid-cols-12">
+            <div className="bg-[#111111] lg:col-span-5">
               <img
                 src={assetUrl('/images/flickr/photo_02.jpg')}
                 alt="Redbird Robotics Workshop & Precision Fabrication"
@@ -217,10 +192,11 @@ export default function ImpactPage() {
               />
             </div>
             <div className="p-6 sm:p-8 lg:col-span-7 lg:p-10">
-              <h2 className="font-display text-2xl text-black sm:text-3xl">
-                BARACK OBAMA PRESIDENTIAL CENTER
+              <span className="eyebrow">2025 Fabrication Showcase</span>
+              <h2 className="mt-1.5 text-2xl font-bold text-[#1f1f1f] sm:text-3xl">
+                Barack Obama Presidential Center
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-zinc-700">
+              <p className="mt-4 text-[15px] leading-relaxed text-[#434343]">
                 Balancing build season and summer breaks over more than a year, our students
                 fabricated replicas of the <strong>1874 John Peer gear-cutting machine</strong> and
                 the <strong>1877 Henry Williams steamship water wheel</strong> patent models for the
@@ -234,14 +210,13 @@ export default function ImpactPage() {
       </section>
 
       {/* 5. WHERE OUR ALUMNI GO — UNIVERSITIES, EMPLOYERS & LINKEDIN NETWORK */}
-      <section className="bg-black py-16 text-white sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="bg-[#111111] py-16 text-white sm:py-20">
+        <div className="container-editorial">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div className="max-w-3xl">
-              <h2 className="font-display text-3xl text-white sm:text-4xl">
-                WHERE OUR ALUMNI GO
-              </h2>
-              <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+              <span className="eyebrow text-zinc-400">Alumni Outcomes</span>
+              <h2 className="section-heading-light mt-1.5">Where Our Alumni Go</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
                 Redbird Robotics graduates carry their engineering and leadership foundation into
                 top universities, technical internships, and careers across engineering, finance,
                 design, and public service.
@@ -252,14 +227,13 @@ export default function ImpactPage() {
               href="https://www.linkedin.com/company/frc1807/home/"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 self-start rounded-sm border border-white/25 bg-zinc-950 px-5 py-3 text-xs font-bold tracking-wider text-white uppercase transition hover:border-[#FB0102] md:self-auto"
+              className="btn-outline-light shrink-0 self-start md:self-auto"
             >
-              Connect on LinkedIn (Alumni Network)
-              <ArrowRight className="h-3.5 w-3.5 text-[#FB0102]" />
+              Connect on LinkedIn
             </a>
           </div>
 
-          <div className="mt-6 border-l-2 border-[#FB0102] bg-zinc-950 px-5 py-3.5 text-xs leading-relaxed text-zinc-300">
+          <div className="mt-6 border-l-4 border-[#FB0102] bg-[#181818] px-5 py-4 text-sm leading-relaxed text-zinc-300">
             <strong className="text-white">Professional Development for Alumni:</strong> Students
             and graduates list Redbird Robotics on{' '}
             <a
@@ -275,33 +249,29 @@ export default function ImpactPage() {
           </div>
 
           <div className="mt-10 grid gap-8 lg:grid-cols-2">
-            {/* Universities */}
-            <div className="border border-white/10 bg-zinc-950 p-6 sm:p-8">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-[#FB0102] uppercase">
-                <GraduationCap className="h-4 w-4" />
+            <div className="border border-white/10 bg-[#161616] p-6 sm:p-8">
+              <div className="text-xs font-bold tracking-[0.14em] text-[#FB0102] uppercase">
                 Universities &amp; Programs
               </div>
               <ul className="mt-5 divide-y divide-white/10">
                 {alumniSchools.map((s) => (
                   <li key={s.name} className="py-3">
                     <div className="text-sm font-bold text-white">{s.name}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-zinc-400">{s.field}</div>
+                    <div className="mt-0.5 text-xs text-zinc-400">{s.field}</div>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Employers & Career Paths */}
-            <div className="border border-white/10 bg-zinc-950 p-6 sm:p-8">
-              <div className="flex items-center gap-2 font-mono text-xs font-semibold tracking-widest text-[#B54B4B] uppercase">
-                <Briefcase className="h-4 w-4" />
+            <div className="border border-white/10 bg-[#161616] p-6 sm:p-8">
+              <div className="text-xs font-bold tracking-[0.14em] text-[#B54B4B] uppercase">
                 Employers, Internships &amp; Careers
               </div>
               <ul className="mt-5 divide-y divide-white/10">
                 {alumniEmployers.map((e) => (
                   <li key={e.name} className="py-3">
                     <div className="text-sm font-bold text-white">{e.name}</div>
-                    <div className="mt-0.5 font-mono text-[11px] text-zinc-400">{e.role}</div>
+                    <div className="mt-0.5 text-xs text-zinc-400">{e.role}</div>
                   </li>
                 ))}
               </ul>
