@@ -16,6 +16,7 @@ import {
 import {
   loadInitialRobots,
   loadAllMemberProfiles,
+  loadAllBlogPosts,
   type AggregatedMemberProfile,
 } from '../lib/markdown';
 import { BlueBanner } from '../components/BlueBanner';
@@ -23,6 +24,7 @@ import { assetUrl } from '../lib/assets';
 
 const robots = loadInitialRobots();
 const allProfiles = loadAllMemberProfiles();
+const allBlogPosts = loadAllBlogPosts();
 
 const robotGalleries: Record<string, string[]> = {
   '2026-rebuilt': [
@@ -62,6 +64,8 @@ export default function RobotDetailPage() {
 
   const gallery =
     robotGalleries[robot.slug] ?? (robot.data.image ? [robot.data.image] : []);
+
+  const linkedPosts = allBlogPosts.filter((p) => p.data.robotSlug === robot.slug);
 
   return (
     <div className="bg-white text-zinc-900">
@@ -306,6 +310,47 @@ export default function RobotDetailPage() {
               </div>
             </div>
           </div>
+
+          {/* Linked Build Season Blog Entries */}
+          {linkedPosts.length > 0 && (
+            <div className="border-t border-zinc-200 pt-12">
+              <div className="flex flex-wrap items-end justify-between gap-4">
+                <h2 className="font-display text-2xl text-black">
+                  {robot.data.year} BUILD SEASON BLOG
+                </h2>
+                <Link
+                  to="/blog"
+                  className="font-mono text-xs font-semibold text-[#FB0102] hover:underline"
+                >
+                  All Blog Entries →
+                </Link>
+              </div>
+              <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {linkedPosts.map((post) => (
+                  <Link
+                    key={post.slug}
+                    to={`/blog/${post.slug}`}
+                    className="group flex flex-col justify-between border border-zinc-200 bg-zinc-50 p-5 transition hover:border-black"
+                  >
+                    <div>
+                      <div className="font-mono text-[11px] text-zinc-500">{post.data.date}</div>
+                      <h3 className="mt-1.5 font-display text-base text-black group-hover:text-[#FB0102]">
+                        {post.data.title}
+                      </h3>
+                      {post.data.summary && (
+                        <p className="mt-2 line-clamp-3 text-xs leading-relaxed text-zinc-600">
+                          {post.data.summary}
+                        </p>
+                      )}
+                    </div>
+                    <span className="mt-4 inline-block font-mono text-[11px] font-semibold text-[#FB0102]">
+                      Read Entry →
+                    </span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
 
           {/* Photo Gallery */}
           {gallery.length > 0 && (

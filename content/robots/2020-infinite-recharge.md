@@ -1,7 +1,7 @@
 ---
 year: 2020
 game: "INFINITE RECHARGE"
-name: "2020 Competitor"
+name: "Droideka"
 tagline: "Ranked #2 in FMA with a 13–4–0 record before the 2020 season pause"
 featured: false
 isPlaceholder: false

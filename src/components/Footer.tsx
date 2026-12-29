@@ -72,6 +72,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link to="/blog" className="transition hover:text-white">
+                  Team Blog
+                </Link>
+              </li>
+              <li>
                 <Link to="/donate" className="font-medium text-[#FB0102] hover:underline">
                   Donate &amp; Sponsors
                 </Link>

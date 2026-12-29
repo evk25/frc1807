@@ -9,6 +9,7 @@ const navLinks = [
   { to: '/robots', label: 'Robots' },
   { to: '/membership', label: 'Membership' },
   { to: '/impact', label: 'Impact' },
+  { to: '/blog', label: 'Blog' },
 ];
 
 export default function Navbar() {

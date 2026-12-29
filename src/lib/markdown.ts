@@ -171,6 +171,26 @@ export interface SponsorsFrontmatter {
   seasons: SponsorSeason[];
 }
 
+export interface BlogPostFrontmatter {
+  title: string;
+  date: string;
+  author: string;
+  categories: string[];
+  robotSlug?: string;
+  coverImage?: string;
+  summary?: string;
+  archiveUrl?: string;
+}
+
+export interface BlogPostDoc {
+  slug: string;
+  filePath: string;
+  raw: string;
+  data: BlogPostFrontmatter;
+  body: string;
+  html: string;
+}
+
 export interface ParsedMarkdown<T> {
   data: T;
   body: string;
@@ -408,4 +428,48 @@ export function loadInitialSponsors(): SponsorSeason[] {
       sponsors: season.sponsors.map((sp) => ({ ...sp, logo: assetUrl(sp.logo) })),
     }))
     .sort((a, b) => b.year - a.year);
+}
+
+export function slugifyCategory(cat: string): string {
+  return cat
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, '')
+    .replace(/\s+/g, '-');
+}
+
+const blogModules = import.meta.glob('/content/blog/*.md', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
+export function loadAllBlogPosts(): BlogPostDoc[] {
+  return Object.entries(blogModules)
+    .map(([path, raw]) => {
+      const slug = path.split('/').pop()?.replace(/\.md$/, '') ?? path;
+      const parsed = parseFrontmatterMarkdown<BlogPostFrontmatter>(raw);
+      return {
+        slug,
+        filePath: path.replace(/^\//, ''),
+        raw,
+        data: {
+          title: parsed.data.title || slug,
+          date: parsed.data.date || '2022-01-01',
+          author: parsed.data.author || 'Redbird Robotics',
+          categories: Array.isArray(parsed.data.categories) ? parsed.data.categories : [],
+          robotSlug: parsed.data.robotSlug || '',
+          coverImage: assetUrl(parsed.data.coverImage || ''),
+          summary: parsed.data.summary || '',
+          archiveUrl: parsed.data.archiveUrl || '',
+        },
+        body: parsed.body,
+        html: parsed.html,
+      };
+    })
+    .sort((a, b) => b.data.date.localeCompare(a.data.date));
+}
+
+export function findBlogPostBySlug(slug: string): BlogPostDoc | undefined {
+  return loadAllBlogPosts().find((p) => p.slug === slug);
 }

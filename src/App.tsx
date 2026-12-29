@@ -9,6 +9,8 @@ import RobotDetailPage from './pages/RobotDetailPage';
 import MembershipPage from './pages/MembershipPage';
 import MemberDetailPage from './pages/MemberDetailPage';
 import ImpactPage from './pages/ImpactPage';
+import BlogPage from './pages/BlogPage';
+import BlogPostPage from './pages/BlogPostPage';
 import DonatePage from './pages/DonatePage';
 import DemoPage from './pages/DemoPage';
 
@@ -35,6 +37,9 @@ export default function App() {
             <Route path="/membership" element={<MembershipPage />} />
             <Route path="/membership/:memberSlug" element={<MemberDetailPage />} />
             <Route path="/impact" element={<ImpactPage />} />
+            <Route path="/blog" element={<BlogPage />} />
+            <Route path="/blog/category/:categorySlug" element={<BlogPage />} />
+            <Route path="/blog/:slug" element={<BlogPostPage />} />
             <Route path="/donate" element={<DonatePage />} />
             <Route path="/demo" element={<DemoPage />} />
           </Routes>
