@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@theme {
+  /* Official FRC 1807 Redbird Robotics Color Palette (2023 Branding Standards) */
+  --color-redbird: #FB0102;
+  --color-faded-red: #B54B4B;
+  --color-brand-black: #000000;
+  --color-brand-white: #FFFFFF;
+  --color-brand-grey: #434343;
+  --color-brand-light-grey: #E4E4E4;
+
+  /* Official Typography */
+  --font-sans: "Roboto", Arial, "Trebuchet MS", sans-serif;
+  --font-display: "Russo One", "Arial Black", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #ffffff;
+    color: #111111;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle architectural grid for dark hero bands */
+.bg-engineering-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Slanted wordmark honoring Girard Sky Slant spirit using Russo One */
+.font-wordmark {
+  font-family: var(--font-display);
+  font-style: italic;
+  letter-spacing: 0.03em;
+}
+
+/* Smooth horizontal sponsor marquee animation */
+@keyframes sponsor-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-sponsor-marquee {
+  display: flex;
+  width: max-content;
+  animation: sponsor-scroll 28s linear infinite;
+}
+
+.animate-sponsor-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Rendered Markdown prose styling (Light surface default — Team 254 / Citrus Circuits clarity) */
+.md-prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  letter-spacing: 0.015em;
+  color: #111111;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid #e4e4e4;
+}
+
+.md-prose h3 {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #434343;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.md-prose p {
+  color: #3f3f46;
+  line-height: 1.75;
+  margin-bottom: 0.9rem;
+}
+
+.md-prose strong {
+  color: #000000;
+  font-weight: 700;
+}
+
+.md-prose ul {
+  list-style: none;
+  padding-left: 0;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.md-prose ul li {
+  position: relative;
+  padding-left: 1.25rem;
+  color: #3f3f46;
+  line-height: 1.65;
+}
+
+.md-prose ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+  width: 6px;
+  height: 6px;
+  background-color: #FB0102;
+}
+
+/* Dark surface override when prose is placed on dark panels */
+.md-prose-dark h2 {
+  color: #ffffff;
+  border-bottom-color: rgba(255, 255, 255, 0.14);
+}
+.md-prose-dark h3 {
+  color: #e4e4e4;
+}
+.md-prose-dark p,
+.md-prose-dark ul li {
+  color: #d4d4d8;
+}
+.md-prose-dark strong {
+  color: #ffffff;
+}
