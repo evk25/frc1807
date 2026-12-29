@@ -16,7 +16,7 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0e0e0e]/95 backdrop-blur-sm">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-black">
       <div className="container-editorial flex h-[72px] items-center justify-between gap-4">
         {/* Official Brand Lockup */}
         <Link
@@ -82,7 +82,7 @@ export default function Navbar() {
 
       {/* Mobile Menu */}
       {open && (
-        <div className="border-t border-white/10 bg-[#0e0e0e] px-4 pt-3 pb-6 md:hidden">
+        <div className="border-t border-white/10 bg-black px-4 pt-3 pb-6 md:hidden">
           <div className="flex flex-col">
             {navLinks.map((item) => (
               <NavLink
