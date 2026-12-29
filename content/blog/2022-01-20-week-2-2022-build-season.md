@@ -1,7 +1,7 @@
 ---
 title: "Week 2 – 2022 Build Season"
 date: "2022-01-20"
-author: "Melissa Domen"
+author: "Melissa Domen & Ryann Keefe"
 categories:
   - "2022 Build Season"
 robotSlug: "2022-rapid-react"

@@ -103,7 +103,8 @@ function SponsorTierCarousel({
   sponsors: SponsorEntry[];
 }) {
   if (sponsors.length === 0) return null;
-  const track = [...sponsors, ...sponsors, ...sponsors, ...sponsors];
+  const shouldScroll = sponsors.length >= 4;
+  const track = shouldScroll ? [...sponsors, ...sponsors, ...sponsors, ...sponsors] : sponsors;
 
   return (
     <div className="space-y-3">
@@ -112,28 +113,53 @@ function SponsorTierCarousel({
         <h3 className="font-display text-sm tracking-widest text-white uppercase">{title}</h3>
       </div>
 
-      <div className="relative overflow-hidden border border-white/10 bg-black py-3.5 sm:py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
-        <div className="animate-sponsor-marquee flex items-center gap-3 px-2 sm:gap-4">
-          {track.map((sp, idx) => (
-            <div
-              key={`${sp.name}-${idx}`}
-              className="flex h-16 w-40 shrink-0 items-center justify-center border border-white/10 bg-zinc-950 px-3 text-center sm:h-20 sm:w-52 sm:px-4"
-            >
-              {sp.logo ? (
-                <img
-                  src={sp.logo}
-                  alt={sp.name}
-                  className="max-h-10 max-w-full object-contain opacity-95 sm:max-h-12"
-                />
-              ) : (
-                <span className="font-display text-[11px] tracking-wide text-zinc-200 sm:text-xs">
-                  {sp.name}
-                </span>
-              )}
-            </div>
-          ))}
+      {shouldScroll ? (
+        <div className="relative overflow-hidden border border-white/10 bg-black py-3.5 sm:py-4 [mask-image:linear-gradient(to_right,transparent,black_6%,black_94%,transparent)]">
+          <div className="animate-sponsor-marquee flex items-center gap-3 px-2 sm:gap-4">
+            {track.map((sp, idx) => (
+              <div
+                key={`${sp.name}-${idx}`}
+                className="flex h-16 w-40 shrink-0 items-center justify-center border border-white/10 bg-zinc-950 px-3 text-center sm:h-20 sm:w-52 sm:px-4"
+              >
+                {sp.logo ? (
+                  <img
+                    src={sp.logo}
+                    alt={sp.name}
+                    className="max-h-10 max-w-full object-contain opacity-95 sm:max-h-12"
+                  />
+                ) : (
+                  <span className="font-display text-[11px] tracking-wide text-zinc-200 sm:text-xs">
+                    {sp.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
+      ) : (
+        <div className="border border-white/10 bg-black p-3.5 sm:p-4">
+          <div className="flex flex-wrap items-center gap-3 sm:gap-4">
+            {sponsors.map((sp) => (
+              <div
+                key={sp.name}
+                className="flex h-16 min-w-44 flex-1 items-center justify-center border border-white/10 bg-zinc-950 px-4 text-center sm:h-20 sm:max-w-xs"
+              >
+                {sp.logo ? (
+                  <img
+                    src={sp.logo}
+                    alt={sp.name}
+                    className="max-h-10 max-w-full object-contain opacity-95 sm:max-h-12"
+                  />
+                ) : (
+                  <span className="font-display text-xs tracking-wide text-zinc-200 sm:text-sm">
+                    {sp.name}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -143,6 +169,8 @@ export default function HomePage() {
   const silverSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Silver') ?? [];
   const bronzeSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Bronze') ?? [];
   const localSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Local') ?? [];
+  const featuredDisplayName =
+    featuredRobot.data.name || `${featuredRobot.data.year} ${featuredRobot.data.game}`;
 
   return (
     <div className="bg-white text-zinc-900">
@@ -187,14 +215,14 @@ export default function HomePage() {
       <section className="border-b border-zinc-200 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <h2 className="mb-8 font-display text-3xl text-black sm:text-4xl">
-            MEET {featuredRobot.data.name.toUpperCase()}
+            MEET {featuredDisplayName.toUpperCase()}
           </h2>
 
           <div className="overflow-hidden border border-zinc-200 bg-zinc-50 lg:grid lg:grid-cols-12">
             <div className="bg-black lg:col-span-6">
               <img
                 src={featuredRobot.data.image || assetUrl('/images/robots/robot-2026.jpeg')}
-                alt={`FRC 1807 ${featuredRobot.data.year} ${featuredRobot.data.name}`}
+                alt={`FRC 1807 ${featuredRobot.data.year} ${featuredDisplayName}`}
                 className="aspect-[16/10] w-full object-cover object-center lg:aspect-auto lg:h-full lg:min-h-[340px]"
               />
             </div>
@@ -244,7 +272,7 @@ export default function HomePage() {
                   to={`/robots/${featuredRobot.slug}`}
                   className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-black uppercase hover:text-[#FB0102]"
                 >
-                  Inspect {featuredRobot.data.name}
+                  Inspect {featuredDisplayName}
                   <ChevronRight className="h-4 w-4" />
                 </Link>
               </div>

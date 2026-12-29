@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { assetUrl } from '../lib/assets';
 import {
-  Landmark,
   Users,
   School,
   Trophy,

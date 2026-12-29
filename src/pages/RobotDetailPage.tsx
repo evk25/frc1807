@@ -462,8 +462,8 @@ export default function RobotDetailPage() {
             </div>
           )}
 
-          {/* Photo Gallery */}
-          {gallery.length > 0 && (
+          {/* Photo Gallery — only render when there are multiple distinct photos */}
+          {gallery.length > 1 && (
             <div className="border-t border-zinc-200 pt-12">
               <h2 className="font-display text-2xl text-black">GALLERY</h2>
               <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

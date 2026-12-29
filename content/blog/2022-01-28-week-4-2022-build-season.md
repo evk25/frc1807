@@ -1,7 +1,7 @@
 ---
 title: "Week 4 – 2022 Build Season"
 date: "2022-01-28"
-author: "Melissa Domen"
+author: "Amelia Tricker"
 categories:
   - "2022 Build Season"
 robotSlug: "2022-rapid-react"

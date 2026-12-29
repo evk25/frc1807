@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { assetUrl } from '../lib/assets';
 import {
-  Target,
   GraduationCap,
   Wrench,
   Users,
@@ -11,8 +10,6 @@ import {
   Trophy,
   School,
   Globe,
-  Clock,
-  Download,
   ArrowRight,
   CheckCircle2,
 } from 'lucide-react';

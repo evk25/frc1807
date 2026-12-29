@@ -51,7 +51,7 @@ export default function RobotsPage() {
                     {latestRobot.data.year} · {latestRobot.data.game}
                   </div>
                   <h2 className="mt-2 font-display text-3xl text-black sm:text-4xl">
-                    {latestRobot.data.name}
+                    {latestRobot.data.name || `${latestRobot.data.year} ${latestRobot.data.game}`}
                   </h2>
                   <p className="mt-3 text-sm leading-relaxed text-zinc-600">
                     {latestRobot.data.tagline}
@@ -84,7 +84,7 @@ export default function RobotsPage() {
                     <ul className="mt-6 space-y-2 border-t border-zinc-200 pt-5 text-xs text-zinc-700">
                       {latestRobot.data.banners.map((b) => (
                         <li
-                          key={b.event}
+                          key={`${b.title}-${b.event}`}
                           className="flex items-start gap-2 font-semibold text-[#0F4BCB]"
                         >
                           <Trophy className="mt-0.5 h-3.5 w-3.5 shrink-0" />
@@ -110,7 +110,7 @@ export default function RobotsPage() {
                     to={`/robots/${latestRobot.slug}`}
                     className="inline-flex w-full items-center justify-center gap-2 rounded-sm bg-[#FB0102] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#d80102]"
                   >
-                    Check Out {latestRobot.data.name}
+                    {latestRobot.data.name ? `Check Out ${latestRobot.data.name}` : 'Check It Out'}
                     <ArrowRight className="h-4 w-4" />
                   </Link>
                 </div>

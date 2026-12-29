@@ -4,10 +4,7 @@ import PageHero from '../components/PageHero';
 import {
   ExternalLink,
   Cpu,
-  Users,
   GraduationCap,
-  Shield,
-  History,
   ChevronDown,
   ArrowUpRight,
 } from 'lucide-react';

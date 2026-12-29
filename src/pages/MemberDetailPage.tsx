@@ -6,9 +6,6 @@ import {
   Github,
   Globe,
   Calendar,
-  Cpu,
-  BookOpen,
-  History,
   ArrowUpRight,
 } from 'lucide-react';
 import { findMemberProfileBySlug, loadInitialRobots } from '../lib/markdown';

@@ -1,21 +1,16 @@
 import { useState } from 'react';
 import {
-  Heart,
   Check,
   Building2,
   User,
-  Sparkles,
   Mail,
   ShieldCheck,
   CheckCircle2,
-  Handshake,
-  Download,
   Landmark,
   Smartphone,
 } from 'lucide-react';
 import { loadInitialSponsors } from '../lib/markdown';
 import PageHero from '../components/PageHero';
-import { assetUrl } from '../lib/assets';
 
 const sponsorSeasons = loadInitialSponsors();
 

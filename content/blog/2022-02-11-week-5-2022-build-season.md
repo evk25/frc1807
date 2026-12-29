@@ -1,7 +1,7 @@
 ---
 title: "Week 5 – 2022 Build Season"
 date: "2022-02-11"
-author: "Melissa Domen"
+author: "Ryann Keefe & Amelia Tricker"
 categories:
   - "2022 Build Season"
 robotSlug: "2022-rapid-react"
