@@ -163,7 +163,7 @@ export interface MembershipSeasonDoc {
 
 export interface SponsorEntry {
   name: string;
-  tier: 'Gold' | 'Silver' | 'Bronze';
+  tier: 'Gold' | 'Silver' | 'Bronze' | 'Local';
   logo?: string;
   url?: string;
 }

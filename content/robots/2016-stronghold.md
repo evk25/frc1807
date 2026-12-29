@@ -25,7 +25,40 @@ events:
   - "MAR District — Montgomery Event"
 banners: []
 awards: []
-sponsors: []
+sponsors:
+  - name: "Bristol Myers Squibb"
+    tier: "Gold"
+    logo: ""
+  - name: "United Technologies Corporation"
+    tier: "Gold"
+    logo: ""
+  - name: "NAVAIR"
+    tier: "Gold"
+    logo: ""
+  - name: "Nordson"
+    tier: "Silver"
+    logo: ""
+  - name: "Delta Contracting Services Inc."
+    tier: "Bronze"
+    logo: ""
+  - name: "Mark Francisco"
+    tier: "Local"
+    logo: ""
+  - name: "New Generation Energy & Environment"
+    tier: "Local"
+    logo: ""
+  - name: "Plumbing Solutions Inc."
+    tier: "Local"
+    logo: ""
+  - name: "Riephoff Saw Mill"
+    tier: "Local"
+    logo: ""
+  - name: "La Piazza"
+    tier: "Local"
+    logo: ""
+  - name: "Village Pharmacy"
+    tier: "Local"
+    logo: ""
 ---
 
 ## Engineering Overview

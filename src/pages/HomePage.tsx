@@ -142,6 +142,7 @@ export default function HomePage() {
   const goldSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Gold') ?? [];
   const silverSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Silver') ?? [];
   const bronzeSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Bronze') ?? [];
+  const localSponsors = currentSponsorSeason?.sponsors.filter((s) => s.tier === 'Local') ?? [];
 
   return (
     <div className="bg-white text-zinc-900">
@@ -292,6 +293,11 @@ export default function HomePage() {
               accentClass="bg-[#B54B4B]"
               sponsors={bronzeSponsors}
             />
+            <SponsorTierCarousel
+              title="Local & Community Sponsors"
+              accentClass="bg-zinc-500"
+              sponsors={localSponsors}
+            />
           </div>
         </div>
       </section>
@@ -383,8 +389,8 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs leading-relaxed text-zinc-500">
                 Recent FIRST Mid-Atlantic finishes include Top 16 district rankings (2022–2025), a
-                2026 FMA District Championship Finals run, and 4 consecutive World Championship
-                qualifications.
+                2026 FMA District Championship Finals run, and 5 consecutive World Championship
+                qualifications (2022–2026).
               </p>
               <div className="flex shrink-0 flex-wrap gap-3">
                 <Link

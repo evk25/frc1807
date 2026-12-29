@@ -432,9 +432,10 @@ export default function DonatePage() {
 
           {activeSponsorSeason && (
             <div className="mt-12 space-y-10">
-              {(['Gold', 'Silver', 'Bronze'] as const).map((tier) => {
+              {(['Gold', 'Silver', 'Bronze', 'Local'] as const).map((tier) => {
                 const items = activeSponsorSeason.sponsors.filter((s) => s.tier === tier);
                 if (items.length === 0) return null;
+                const tierTitle = tier === 'Local' ? 'Local & Community Sponsors' : `${tier} Sponsors`;
                 return (
                   <div key={tier}>
                     <div className="flex items-center gap-3 border-b border-white/10 pb-3">
@@ -444,11 +445,13 @@ export default function DonatePage() {
                             ? 'bg-amber-400'
                             : tier === 'Silver'
                               ? 'bg-zinc-300'
-                              : 'bg-[#B54B4B]'
+                              : tier === 'Bronze'
+                                ? 'bg-[#B54B4B]'
+                                : 'bg-zinc-500'
                         }`}
                       />
                       <h3 className="font-display text-lg tracking-wider text-white uppercase">
-                        {tier} Sponsors · {activeSponsorSeason.label}
+                        {tierTitle} · {activeSponsorSeason.label}
                       </h3>
                     </div>
 

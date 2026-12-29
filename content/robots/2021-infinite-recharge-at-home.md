@@ -28,7 +28,37 @@ events:
 banners: []
 awards:
   - "Industrial Design Award sponsored by General Motors — Copper Group - INFINITE RECHARGE At Home Challenge"
-sponsors: []
+sponsors:
+  - name: "Johnson & Johnson"
+    tier: "Gold"
+    logo: ""
+  - name: "Bristol Myers Squibb"
+    tier: "Gold"
+    logo: ""
+  - name: "Nordson"
+    tier: "Silver"
+    logo: ""
+  - name: "Collins Aerospace"
+    tier: "Silver"
+    logo: ""
+  - name: "Wegmans"
+    tier: "Silver"
+    logo: ""
+  - name: "Comcast / NBCUniversal"
+    tier: "Silver"
+    logo: ""
+  - name: "NAVAIR"
+    tier: "Silver"
+    logo: ""
+  - name: "Church & Dwight"
+    tier: "Bronze"
+    logo: ""
+  - name: "TE Connectivity"
+    tier: "Bronze"
+    logo: ""
+  - name: "NASA"
+    tier: "Local"
+    logo: ""
 ---
 
 ## Engineering Overview
