@@ -31,7 +31,7 @@ export default function Navbar() {
           />
           <div className="flex min-w-0 items-center leading-none">
             <span className="truncate font-display text-base tracking-wide text-white sm:text-xl lg:text-2xl">
-              FRC 1807 REDBIRD <span className="text-[#FB0102]">ROBOTICS</span>
+              FRC 1807 <span className="text-[#FB0102]">REDBIRD ROBOTICS</span>
             </span>
           </div>
         </Link>
