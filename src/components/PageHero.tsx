@@ -28,7 +28,7 @@ export default function PageHero({
     <section
       className={`relative flex w-full items-end overflow-hidden bg-[#111111] text-white ${
         tall
-          ? 'min-h-[460px] sm:min-h-[540px] lg:min-h-[580px]'
+          ? 'min-h-[540px] sm:min-h-[680px] lg:min-h-[calc(100svh-72px)]'
           : 'min-h-[300px] sm:min-h-[360px] lg:min-h-[400px]'
       }`}
     >
@@ -41,11 +41,15 @@ export default function PageHero({
       {/* Clean Editorial Scrim */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20"
+        className={
+          tall
+            ? 'absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent'
+            : 'absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20'
+        }
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 hidden bg-gradient-to-r from-black/75 via-black/35 to-transparent lg:block"
+        className="absolute inset-0 hidden bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:block"
       />
 
       {/* Foreground Copy anchored bottom-left with Team 254–inspired left accent bar */}
