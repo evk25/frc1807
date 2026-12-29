@@ -254,68 +254,34 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. TEAM STRUCTURE & MEETING SCHEDULE */}
+      {/* 4. TEAM STRUCTURE */}
       <section className="bg-[#f7f7f7] py-16 sm:py-20">
         <div className="container-editorial">
-          <div className="grid gap-8 lg:grid-cols-12">
-            <div className="border border-[#e4e4e4] bg-white p-6 sm:p-8 lg:col-span-5">
-              <span className="eyebrow">Organization</span>
-              <h2 className="mt-1.5 text-2xl font-bold text-[#1f1f1f]">Seven Subteams</h2>
-              <p className="mt-2.5 text-sm leading-relaxed text-[#525252]">
-                Students organize like a real engineering company across seven specialized
-                subteams, led by student captains and advised by faculty and industry mentors:
-              </p>
-              <div className="mt-5 flex flex-wrap gap-2">
-                {subteams.map((name) => (
-                  <span
-                    key={name}
-                    className="border border-[#e4e4e4] bg-[#f7f7f7] px-3 py-1.5 text-xs font-medium text-[#1f1f1f]"
-                  >
-                    {name}
-                  </span>
-                ))}
+          <div className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-white p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+              <div className="max-w-2xl">
+                <span className="eyebrow">Organization</span>
+                <h2 className="mt-1.5 text-2xl font-bold text-[#1f1f1f] sm:text-3xl">
+                  Seven Subteams
+                </h2>
+                <p className="mt-2.5 text-[15px] leading-relaxed text-[#525252]">
+                  Students organize like a real engineering company across seven specialized
+                  subteams, led by student captains and advised by faculty and industry mentors:
+                </p>
               </div>
-              <div className="mt-6">
-                <Link to="/membership" className="btn-outline">
-                  View Leadership &amp; Mentors
-                </Link>
-              </div>
+              <Link to="/membership" className="btn-outline shrink-0 self-start lg:self-auto">
+                View Leadership &amp; Mentors
+              </Link>
             </div>
-
-            <div className="border border-[#e4e4e4] bg-white p-6 sm:p-8 lg:col-span-7">
-              <span className="eyebrow">Season Calendar</span>
-              <h2 className="mt-1.5 text-2xl font-bold text-[#1f1f1f]">Meeting Schedule</h2>
-              <div className="mt-6 grid gap-6 sm:grid-cols-3">
-                <div className="border-l-4 border-[#1f1f1f] pl-4">
-                  <div className="text-base font-bold text-[#1f1f1f]">Pre-Season</div>
-                  <div className="mt-0.5 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                    Sep – Dec
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#525252]">
-                    Hands-on training &amp; offseason events. <strong>Tue &amp; Thu</strong>, 2:15 –
-                    4:30 PM.
-                  </p>
-                </div>
-                <div className="border-l-4 border-[#FB0102] pl-4">
-                  <div className="text-base font-bold text-[#1f1f1f]">Build &amp; Compete</div>
-                  <div className="mt-0.5 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                    Jan – May
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#525252]">
-                    <strong>Tue &amp; Thu</strong> 2:30 – 9:00 PM &amp; <strong>Sat</strong> 9:00 AM
-                    – 4:00 PM.
-                  </p>
-                </div>
-                <div className="border-l-4 border-[#B54B4B] pl-4">
-                  <div className="text-base font-bold text-[#1f1f1f]">Post-Season</div>
-                  <div className="mt-0.5 text-xs font-semibold tracking-wider text-zinc-500 uppercase">
-                    Jun – Aug
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#525252]">
-                    Community demos, outreach projects, shop upgrades &amp; next-year planning.
-                  </p>
-                </div>
-              </div>
+            <div className="mt-6 flex flex-wrap gap-2.5">
+              {subteams.map((name) => (
+                <span
+                  key={name}
+                  className="border border-[#e4e4e4] bg-[#f7f7f7] px-3.5 py-2 text-xs font-semibold text-[#1f1f1f]"
+                >
+                  {name}
+                </span>
+              ))}
             </div>
           </div>
         </div>
