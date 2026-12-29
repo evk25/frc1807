@@ -1,57 +1,45 @@
 ---
 year: 2009
 game: "LUNACY"
-name: "2009 NYC Champion"
-tagline: "New York City Regional Winner & UL Industrial Safety Award"
-featured: false
-isPlaceholder: true
+name: ""
+era: "Founding Regional Era"
+tagline: "New York City Regional Winner, UL Safety Award & Atlanta Worlds Qualifier"
+seasonSummary: "Delivered Redbird Robotics' first official blue banner behind a dominant 12–1–0 title run at the New York City Regional, earning a second FIRST World Championship berth in Atlanta."
+featured: true
+isPlaceholder: false
 image: ""
 record: "22-10-0"
-districtRank: "Regional Winner"
-worldDivision: "FIRST Championship"
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+overallRecord: "22-10-0"
+districtRank: "N/A (Regional Era)"
+districtPoints: null
+worldDivision: "Archimedes Division (Atlanta)"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2009"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "New Jersey Regional"
+  - "New York City Regional"
+  - "FIRST Championship — Archimedes Division (Atlanta)"
 banners:
-  - title: "Winner"
-    event: "2009 New York City Regional"
+  - "Regional Winner — New York City Regional"
 awards:
   - "Regional Winner — New York City Regional"
   - "Underwriters Laboratories Industrial Safety Award — New York City Regional"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-Redbird Robotics earned our **first-ever Blue Banner** in 2009 by winning the **New York City Regional** alongside the **Underwriters Laboratories Industrial Safety Award** with a **22–10–0** record!
+The crowning achievement of our Founding Regional Era, our 2009 *LUNACY* robot navigated low-traction Regolith play to earn Team 1807's first Regional Championship victory alongside top pit-safety recognition.
 
-Historical season entry preserved from Team 1807 and The Blue Alliance competition records.
+### Season Highlights
+
+- Compiled a **22–10–0** official record (68.8% win rate) across three events.
+- Opened 6–6–0 at Week 1 **New Jersey Regional** before tearing through Week 2 **New York City Regional** at **12–1–0** (Rank 7) to win **Regional Winner** and the **Underwriters Laboratories Industrial Safety Award**.
+- Advanced to the **FIRST World Championship** in Atlanta, posting a 4–3–0 mark in the **Archimedes Division**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2009) -->

@@ -1,54 +1,46 @@
 ---
 year: 2018
 game: "FIRST POWER UP"
-name: "2018 Archive"
-tagline: "Dean’s List Finalist, Imagery Award & Entrepreneurship honors"
+name: ""
+era: "Breakout Contender Era"
+tagline: "Dean's List Finalist, Imagery & Entrepreneurship Award Winner"
+seasonSummary: "A transitional season between two top-five district runs in which Redbird Robotics showcased strong team culture and leadership, winning Entrepreneurship, Imagery, and a FIRST Dean's List Finalist honor."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "18-22-0"
-districtRank: "52nd in MAR"
+overallRecord: ""
+districtRank: "52nd in MAR/FMA"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2018"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "MAR District Springside Chestnut Hill Academy Event"
+  - "MAR District Hatboro-Horsham Event"
+  - "FIRST Mid-Atlantic District Championship"
+  - "HAVOC (Offseason)"
 banners: []
 awards:
   - "FIRST Dean's List Finalist Award (Elizabeth Olshanetsky) — FIRST Mid-Atlantic District Championship"
   - "Imagery Award in honor of Jack Kamen — MAR District Hatboro-Horsham Event"
-  - "Entrepreneurship Award sponsored by Kleiner Perkins Caufield and Byers — MAR Springside Chestnut Hill"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - "Entrepreneurship Award sponsored by Kleiner Perkins Caufield and Byers — MAR District Springside Chestnut Hill Academy Event"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2018-power-up.md` to add robot name, photos, drivetrain details, and build notes from the 2018 *FIRST POWER UP* season.
+Serving as a bridge between our 2017 District Championship title and our 2019 #3 FMA peak, the 2018 *FIRST POWER UP* season highlighted Redbird Robotics' growing organizational maturity, visual identity, and student leadership.
+
+### Season Highlights
+
+- Finished **52nd in MAR/FMA** with an **18–22–0** match record across district play and competed in the **HAVOC** offseason.
+- Won the **Entrepreneurship Award** at Springside Chestnut Hill Academy and the **Imagery Award in honor of Jack Kamen** at Hatboro-Horsham.
+- Celebrated student leader **Elizabeth Olshanetsky**, named a **FIRST Dean's List Finalist** at the FIRST Mid-Atlantic District Championship.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2018) -->

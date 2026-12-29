@@ -1,51 +1,41 @@
 ---
 year: 2008
 game: "FIRST OVERDRIVE"
-name: "2008 Archive"
-tagline: "2008 FIRST OVERDRIVE season archive"
+name: ""
+era: "Founding Regional Era"
+tagline: "Two-Regional & Monty Madness Offseason Campaign"
+seasonSummary: "Expanded Redbird Robotics' schedule to two regionals plus offseason play at Monty Madness, finishing 10–11–1 in our third season."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "10-11-1"
-districtRank: "Regional Era"
+overallRecord: ""
+districtRank: "N/A (Regional Era)"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2008"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "New Jersey Regional"
+  - "New York City Regional"
+  - "Monty Madness (Offseason)"
 banners: []
 awards: []
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2008-overdrive.md` to add photos and engineering details from 2008.
+In our third competition season, our 2008 *FIRST OVERDRIVE* robot gained valuable multi-event track experience across New Jersey and New York, setting the stage for our 2009 NYC Regional title run.
+
+### Season Highlights
+
+- Posted a **10–11–1** match record across the **New Jersey Regional** and **New York City Regional**.
+- Extended the team's season with offseason competition at **Monty Madness**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2008) -->

@@ -1,51 +1,38 @@
 ---
 year: 2011
 game: "LOGO MOTION"
-name: "2011 Archive"
-tagline: "2011 LOGO MOTION season archive"
+name: ""
+era: "Founding Regional Era"
+tagline: "Final Regional-Format Campaign at the New Jersey Regional"
+seasonSummary: "Concluded Team 1807's six-year Regional era with a 4–5–0 official finish at the 2011 New Jersey Regional in Trenton."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "4-5-0"
-districtRank: "Regional Era"
+overallRecord: "4-5-0"
+districtRank: "N/A (Regional Era)"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2011"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "New Jersey Regional"
 banners: []
 awards: []
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2011-logo-motion.md` to add photos and engineering details from 2011.
+Our 2011 *LOGO MOTION* robot represented Allentown High School in Team 1807's final campaign before Mid-Atlantic teams transitioned to the district competition model.
+
+### Season Highlights
+
+- Competed at the Week 1 **New Jersey Regional** in Trenton, NJ, finishing Rank 42 with a **4–5–0** official record.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2011) -->

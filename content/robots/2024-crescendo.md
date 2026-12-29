@@ -1,57 +1,72 @@
 ---
 year: 2024
 game: "CRESCENDO"
-name: "2024 Competitor"
-tagline: "Low-profile swerve shooter & Allentown Home Event Excellence in Engineering winner"
+name: ""
+era: "Modern Championship Streak"
+tagline: "FMA District Allentown Host, Excellence in Engineering Winner & Galileo Division Qualifier"
+seasonSummary: "Paired top-tier on-field consistency—including a 10–2 qualification run for 4th seed at the FMA District Championship—with hosting the highly praised 2024 FMA District Allentown Event."
 featured: false
 isPlaceholder: false
 image: "/images/robots/robot-2024.webp"
 record: "42-18-1"
+overallRecord: "47-22-1"
 districtRank: "16th in FMA"
+districtPoints: 193
 worldDivision: "Galileo Division"
-drivetrain: "MK4i Swerve Drive"
-weight: "112 lbs"
-dimensions: "28\" × 28\""
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: "https://github.com/AllentownRobotics/2024-1807-RobotCode"
 tbaUrl: "https://www.thebluealliance.com/team/1807/2024"
+videoUrl: "https://www.youtube.com/watch?v=XXC2n2rT214"
+cadUrl: ""
+events:
+  - "FMA District Allentown Event"
+  - "FMA District Montgomery Event"
+  - "FIRST Mid-Atlantic District Championship"
+  - "FIRST Championship — Galileo Division"
+  - "Brunswick Eruption (Offseason)"
 banners: []
 awards:
   - "Excellence in Engineering Award — FMA District Allentown Event"
 sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
+  - name: "Johnson & Johnson"
+    tier: ""
     logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - name: "Bristol Myers Squibb"
+    tier: ""
+    logo: ""
+  - name: "Apple"
+    tier: ""
+    logo: ""
+  - name: "TE Connectivity"
+    tier: ""
+    logo: ""
+  - name: "Microsoft"
+    tier: ""
+    logo: ""
+  - name: "Nordson"
+    tier: ""
+    logo: ""
+  - name: "Arm & Hammer"
+    tier: ""
+    logo: ""
+  - name: "Wegman's"
+    tier: ""
+    logo: ""
+  - name: "Allentown High School"
+    tier: ""
+    logo: ""
 ---
 
 ## Engineering Overview
 
-Built to dart smoothly under the *CRESCENDO* Stage while scoring reliably in both the Speaker and Amp, our 2024 robot posted a **42–18–1** record and ranked **16th in FIRST Mid-Atlantic**.
+Our 2024 *CRESCENDO* robot—profiled by FUN Robotics Network on *Behind the Bumpers* for its distinctive shooter wheel configuration—powered a 68.9% official win rate and a top-four qualification finish at the Mid-Atlantic District Championship.
 
 ### Season Highlights
 
-- Captured the **Excellence in Engineering Award** in front of our home crowd at the **FMA District Allentown Event**.
-- Qualified for the *FIRST* World Championship in the **Galileo Division**.
+- Finished **16th in FIRST Mid-Atlantic** (193 district points) with a **42–18–1** official record (**47–22–1** overall including Brunswick Eruption).
+- Hosted the **2024 FMA District Allentown Event** for 27 New Jersey teams and ~1,500 daily spectators with zero negative FIRST reviews, placing Rank 5 (10–5–1), reaching Double Elimination Round 5 (Alliance 2 w/ Captain 834), and winning the **Excellence in Engineering Award**.
+- Placed Rank 4 (11–5–0) at **FMA District Montgomery** (Alliance 3 w/ Captain 1089 and 1143) and went **10–2–0** in qualifications to seed **4th of 60** at the **FMA District Championship** before competing in Houston's **Galileo Division**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2024), FUN Robotics Network -->

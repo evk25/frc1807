@@ -11,18 +11,25 @@ export interface RobotFrontmatter {
   year: number;
   game: string;
   name: string;
+  era?: string;
   tagline: string;
+  seasonSummary?: string;
   featured?: boolean;
   isPlaceholder?: boolean;
   image?: string;
   record: string;
+  overallRecord?: string;
   districtRank: string;
+  districtPoints?: number | null;
   worldDivision?: string;
   drivetrain: string;
   weight: string;
   dimensions: string;
   codeUrl?: string;
   tbaUrl?: string;
+  videoUrl?: string;
+  cadUrl?: string;
+  events: string[];
   banners: RobotBanner[];
   awards: string[];
   sponsors: SponsorEntry[];
@@ -219,8 +226,31 @@ const robotModules = import.meta.glob('/content/robots/*.md', {
   eager: true,
 }) as Record<string, string>;
 
+function normalizeBanners(rawBanners: unknown): RobotBanner[] {
+  if (!Array.isArray(rawBanners)) return [];
+  return rawBanners
+    .map((item): RobotBanner | null => {
+      if (typeof item === 'string') {
+        const parts = item.split(/\s+[—–-]\s+/);
+        if (parts.length >= 2) {
+          return { title: parts[0].trim(), event: parts.slice(1).join(' — ').trim() };
+        }
+        return { title: 'Award', event: item.trim() };
+      }
+      if (item && typeof item === 'object' && 'title' in item && 'event' in item) {
+        return {
+          title: String((item as RobotBanner).title),
+          event: String((item as RobotBanner).event),
+        };
+      }
+      return null;
+    })
+    .filter((b): b is RobotBanner => b !== null);
+}
+
 export function parseRobotDoc(slug: string, filePath: string, raw: string): RobotDoc {
   const parsed = parseFrontmatterMarkdown<RobotFrontmatter>(raw);
+  const rawPts = parsed.data.districtPoints;
   return {
     slug,
     filePath,
@@ -228,20 +258,27 @@ export function parseRobotDoc(slug: string, filePath: string, raw: string): Robo
     data: {
       year: Number(parsed.data.year) || 2026,
       game: parsed.data.game || 'FRC Season',
-      name: parsed.data.name || 'Unnamed Robot',
+      name: parsed.data.name ?? '',
+      era: parsed.data.era || '',
       tagline: parsed.data.tagline || '',
+      seasonSummary: parsed.data.seasonSummary || '',
       featured: Boolean(parsed.data.featured),
       isPlaceholder: Boolean(parsed.data.isPlaceholder),
       image: assetUrl(parsed.data.image || ''),
       record: parsed.data.record || '—',
+      overallRecord: parsed.data.overallRecord || '',
       districtRank: parsed.data.districtRank || '—',
+      districtPoints: typeof rawPts === 'number' ? rawPts : null,
       worldDivision: parsed.data.worldDivision || '',
-      drivetrain: parsed.data.drivetrain || '—',
-      weight: parsed.data.weight || '—',
-      dimensions: parsed.data.dimensions || '—',
+      drivetrain: parsed.data.drivetrain || '',
+      weight: parsed.data.weight || '',
+      dimensions: parsed.data.dimensions || '',
       codeUrl: parsed.data.codeUrl || '',
       tbaUrl: parsed.data.tbaUrl || '',
-      banners: Array.isArray(parsed.data.banners) ? parsed.data.banners : [],
+      videoUrl: parsed.data.videoUrl || '',
+      cadUrl: parsed.data.cadUrl || '',
+      events: Array.isArray(parsed.data.events) ? parsed.data.events : [],
+      banners: normalizeBanners(parsed.data.banners),
       awards: Array.isArray(parsed.data.awards) ? parsed.data.awards : [],
       sponsors: Array.isArray(parsed.data.sponsors)
         ? parsed.data.sponsors.map((sp) => ({ ...sp, logo: assetUrl(sp.logo) }))

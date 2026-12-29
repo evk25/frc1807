@@ -1,51 +1,40 @@
 ---
 year: 2015
 game: "RECYCLE RUSH"
-name: "2015 Archive"
-tagline: "2015 RECYCLE RUSH season archive"
+name: ""
+era: "Early Mid-Atlantic District Era"
+tagline: "Mid-Atlantic District Competitor in FIRST's Score-Based Season"
+seasonSummary: "Competed across two New Jersey district events in the non-head-to-head RECYCLE RUSH format, finishing 101st in the Mid-Atlantic district."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
-record: "—"
+record: "N/A (Score-based)"
+overallRecord: ""
 districtRank: "101st in MAR"
+districtPoints: 22
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2015"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "MAR District — Seneca Event"
+  - "MAR District — North Brunswick Event"
 banners: []
 awards: []
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2015-recycle-rush.md` to add photos and engineering details from 2015.
+Built for *RECYCLE RUSH*—a unique FRC season ranked strictly by average qualification score rather than head-to-head wins and losses—our 2015 robot represented Allentown High School at two home-state Mid-Atlantic district stops.
+
+### Season Highlights
+
+- Finished **101st in Mid-Atlantic**, earning 22 total district points across Rank 18 and Rank 26 event finishes.
+- Competed at **MAR District Seneca** and **MAR District North Brunswick**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2015) -->

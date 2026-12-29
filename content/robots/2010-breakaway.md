@@ -1,51 +1,38 @@
 ---
 year: 2010
 game: "BREAKAWAY"
-name: "2010 Archive"
-tagline: "2010 BREAKAWAY season archive"
+name: ""
+era: "Founding Regional Era"
+tagline: "7–2–0 Single-Event Run at the New Jersey Regional (77.8% Win Rate)"
+seasonSummary: "Posted the highest single-season win percentage in Redbird Robotics history (77.8%), going 7–2–0 in our lone appearance at the 2010 New Jersey Regional."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "7-2-0"
-districtRank: "Regional Era"
+overallRecord: ""
+districtRank: "N/A (Regional Era)"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2010"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "New Jersey Regional"
 banners: []
 awards: []
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2010-breakaway.md` to add photos and engineering details from 2010.
+Following our 2009 NYC Regional championship run, our 2010 *BREAKAWAY* robot maintained strong match efficiency in a compact single-event schedule.
+
+### Season Highlights
+
+- Posted a **7–2–0** record at the **New Jersey Regional**—a **77.8% win rate** that remains Team 1807's highest single-season mark.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2010) -->

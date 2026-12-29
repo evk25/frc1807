@@ -1,52 +1,41 @@
 ---
 year: 2007
-game: "RACK 'N ROLL"
-name: "2007 Archive"
-tagline: "New York City Regional Motorola Quality Award & Rank 4 finish"
+game: "RACK 'N' ROLL"
+name: ""
+era: "Founding Regional Era"
+tagline: "Motorola Quality Award Winner & Back-to-Back Rank 4 Regional Finishes"
+seasonSummary: "Built immediate momentum in our sophomore season, seeding Rank 4 at both the New Jersey and New York City Regionals, finishing 14–7–2, and winning the Motorola Quality Award."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "14-7-2"
-districtRank: "Rank 4"
+overallRecord: "14-7-2"
+districtRank: "N/A (Regional Era)"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2007"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "New Jersey Regional"
+  - "New York City Regional"
 banners: []
 awards:
   - "Motorola Quality Award — New York City Regional"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2007-rack-n-roll.md` to add photos and engineering details from 2007.
+Our sophomore *RACK 'N' ROLL* robot established an early reputation for clean build quality and consistent qualification play—winning Redbird Robotics' very first machine-judged engineering award.
+
+### Season Highlights
+
+- Compiled a **14–7–2** official record (60.9% win rate) across two regionals.
+- Seeded **Rank 4** at Week 1 **New Jersey Regional** (5–3–1) and repeated **Rank 4** at Week 3 **New York City Regional** (9–4–1), where judges awarded 1807 the **Motorola Quality Award**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2007) -->

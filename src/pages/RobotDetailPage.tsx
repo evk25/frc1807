@@ -9,9 +9,9 @@ import {
   Ruler,
   Layers,
   Award,
-  FileText,
-  Images,
-  Users,
+  Youtube,
+  Box,
+  Calendar,
 } from 'lucide-react';
 import {
   loadInitialRobots,
@@ -54,7 +54,6 @@ export default function RobotDetailPage() {
     return <Navigate to="/robots" replace />;
   }
 
-  // Find contributors who worked on this robot
   const contributors: AggregatedMemberProfile[] = allProfiles.filter((p) =>
     p.projects.some((proj) => proj.robotSlug === robot.slug)
   );
@@ -67,10 +66,18 @@ export default function RobotDetailPage() {
 
   const linkedPosts = allBlogPosts.filter((p) => p.data.robotSlug === robot.slug);
 
+  const hasSpecs = Boolean(
+    robot.data.drivetrain || robot.data.weight || robot.data.dimensions
+  );
+
+  const displayTitle = robot.data.name
+    ? `${robot.data.year} · ${robot.data.name} — ${robot.data.game}`
+    : `${robot.data.year} · ${robot.data.game}`;
+
   return (
     <div className="bg-white text-zinc-900">
       {/* Dark Editorial Header */}
-      <section className="border-b border-white/10 bg-black bg-engineering-grid py-12 text-white md:py-16">
+      <section className="border-b border-white/10 bg-black py-12 text-white md:py-16">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Link
             to="/robots"
@@ -82,20 +89,24 @@ export default function RobotDetailPage() {
 
           <div className="mt-6 flex flex-wrap items-start justify-between gap-6">
             <div>
-              <div className="font-mono text-xs tracking-[0.2em] text-[#FB0102] uppercase">
-                {robot.data.year} FIRST Robotics Competition
-              </div>
-              <h1 className="mt-2 font-display text-4xl text-white sm:text-5xl">
-                {robot.data.year} · {robot.data.game}
+              {robot.data.era && (
+                <div className="font-mono text-xs tracking-[0.18em] text-[#FB0102] uppercase">
+                  {robot.data.era}
+                </div>
+              )}
+              <h1 className="mt-2 font-display text-3xl text-white sm:text-5xl">
+                {displayTitle}
               </h1>
-              <p className="mt-3 max-w-2xl text-base text-zinc-300">{robot.data.tagline}</p>
+              <p className="mt-3 max-w-2xl text-base text-zinc-300">
+                {robot.data.seasonSummary || robot.data.tagline}
+              </p>
             </div>
 
             {robot.data.banners.length > 0 && (
-              <div className="flex gap-3">
+              <div className="flex flex-wrap gap-3">
                 {robot.data.banners.map((b) => (
                   <BlueBanner
-                    key={`${robot.data.year}-${b.event}`}
+                    key={`${robot.data.year}-${b.title}-${b.event}`}
                     compact
                     banner={{
                       year: robot.data.year,
@@ -114,7 +125,7 @@ export default function RobotDetailPage() {
       <section className="py-14">
         <div className="mx-auto max-w-7xl space-y-14 px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-12">
-            {/* Left: Main Photo + Specs */}
+            {/* Left: Main Photo, Record/Ranking/Awards, Season Sponsors, Optional Specs & Events */}
             <div className="space-y-6 lg:col-span-5">
               <div className="overflow-hidden border border-zinc-200 bg-zinc-50">
                 {robot.data.image ? (
@@ -126,7 +137,7 @@ export default function RobotDetailPage() {
                     />
                   </div>
                 ) : (
-                  <div className="flex aspect-[4/3] flex-col items-center justify-center bg-black bg-engineering-grid p-8 text-center">
+                  <div className="flex aspect-[4/3] flex-col items-center justify-center bg-black p-8 text-center">
                     <img
                       src={assetUrl('/brand/logo-dark-bg.png')}
                       alt="FRC 1807"
@@ -140,25 +151,50 @@ export default function RobotDetailPage() {
                 )}
 
                 <div className="grid grid-cols-3 divide-x divide-zinc-200 border-t border-zinc-200 bg-white py-3.5 text-center">
-                  <div>
+                  <div className="px-1.5">
                     <div className="font-display text-sm text-black sm:text-base">
                       {robot.data.record}
                     </div>
                     <div className="font-mono text-[10px] text-zinc-500 uppercase">Record</div>
                   </div>
-                  <div>
+                  <div className="px-1.5">
                     <div className="font-display text-sm text-black sm:text-base">
                       {robot.data.districtRank}
                     </div>
                     <div className="font-mono text-[10px] text-zinc-500 uppercase">Ranking</div>
                   </div>
-                  <div>
+                  <div className="px-1.5">
                     <div className="font-display text-sm text-[#FB0102] sm:text-base">
                       {robot.data.awards.length}
                     </div>
                     <div className="font-mono text-[10px] text-zinc-500 uppercase">Awards</div>
                   </div>
                 </div>
+
+                {/* Optional verified season metadata: Overall Record, District Points, World Division */}
+                {(robot.data.worldDivision ||
+                  robot.data.districtPoints !== null ||
+                  (robot.data.overallRecord && robot.data.overallRecord !== robot.data.record)) && (
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200 bg-zinc-50 px-4 py-2.5 font-mono text-[11px] text-zinc-600">
+                    {robot.data.worldDivision && (
+                      <span>
+                        Worlds: <strong className="text-black">{robot.data.worldDivision}</strong>
+                      </span>
+                    )}
+                    {robot.data.districtPoints !== null &&
+                      robot.data.districtPoints !== undefined && (
+                        <span>
+                          District Pts:{' '}
+                          <strong className="text-black">{robot.data.districtPoints}</strong>
+                        </span>
+                      )}
+                    {robot.data.overallRecord && robot.data.overallRecord !== robot.data.record && (
+                      <span>
+                        Overall: <strong className="text-black">{robot.data.overallRecord}</strong>
+                      </span>
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Season Sponsors — directly below Record / Ranking / Awards */}
@@ -181,7 +217,7 @@ export default function RobotDetailPage() {
                       <div
                         key={sp.name}
                         className="flex h-16 flex-col items-center justify-center border border-white/10 bg-zinc-950 px-3 py-2 text-center"
-                        title={`${sp.name} (${sp.tier} Sponsor)`}
+                        title={sp.tier ? `${sp.name} (${sp.tier} Sponsor)` : sp.name}
                       >
                         {sp.logo ? (
                           <img
@@ -200,39 +236,67 @@ export default function RobotDetailPage() {
                 </div>
               )}
 
-              {/* Specifications */}
-              <div className="border border-zinc-200 bg-zinc-50 p-6">
-                <h2 className="flex items-center gap-2 font-display text-sm tracking-widest text-black uppercase">
-                  <Layers className="h-4 w-4 text-[#FB0102]" />
-                  Technical Specifications
-                </h2>
-                <dl className="mt-4 space-y-3 text-sm">
-                  <div className="flex items-center justify-between border-b border-zinc-200 pb-2.5">
-                    <dt className="flex items-center gap-2 text-zinc-500">
-                      <Cpu className="h-4 w-4 text-[#B54B4B]" />
-                      Drivetrain
-                    </dt>
-                    <dd className="text-right font-semibold text-black">{robot.data.drivetrain}</dd>
-                  </div>
-                  <div className="flex items-center justify-between border-b border-zinc-200 pb-2.5">
-                    <dt className="flex items-center gap-2 text-zinc-500">
-                      <Scale className="h-4 w-4 text-[#B54B4B]" />
-                      Weight
-                    </dt>
-                    <dd className="font-semibold text-black">{robot.data.weight}</dd>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <dt className="flex items-center gap-2 text-zinc-500">
-                      <Ruler className="h-4 w-4 text-[#B54B4B]" />
-                      Footprint
-                    </dt>
-                    <dd className="font-semibold text-black">{robot.data.dimensions}</dd>
-                  </div>
-                </dl>
-              </div>
+              {/* Conditionally render Technical Specifications only when verified specs exist */}
+              {hasSpecs && (
+                <div className="border border-zinc-200 bg-zinc-50 p-6">
+                  <h2 className="flex items-center gap-2 font-display text-sm tracking-widest text-black uppercase">
+                    <Layers className="h-4 w-4 text-[#FB0102]" />
+                    Technical Specifications
+                  </h2>
+                  <dl className="mt-4 space-y-3 text-sm">
+                    {robot.data.drivetrain && (
+                      <div className="flex items-center justify-between border-b border-zinc-200 pb-2.5 last:border-b-0 last:pb-0">
+                        <dt className="flex items-center gap-2 text-zinc-500">
+                          <Cpu className="h-4 w-4 text-[#B54B4B]" />
+                          Drivetrain
+                        </dt>
+                        <dd className="text-right font-semibold text-black">
+                          {robot.data.drivetrain}
+                        </dd>
+                      </div>
+                    )}
+                    {robot.data.weight && (
+                      <div className="flex items-center justify-between border-b border-zinc-200 pb-2.5 last:border-b-0 last:pb-0">
+                        <dt className="flex items-center gap-2 text-zinc-500">
+                          <Scale className="h-4 w-4 text-[#B54B4B]" />
+                          Weight
+                        </dt>
+                        <dd className="font-semibold text-black">{robot.data.weight}</dd>
+                      </div>
+                    )}
+                    {robot.data.dimensions && (
+                      <div className="flex items-center justify-between">
+                        <dt className="flex items-center gap-2 text-zinc-500">
+                          <Ruler className="h-4 w-4 text-[#B54B4B]" />
+                          Footprint
+                        </dt>
+                        <dd className="font-semibold text-black">{robot.data.dimensions}</dd>
+                      </div>
+                    )}
+                  </dl>
+                </div>
+              )}
+
+              {/* Events Attended */}
+              {robot.data.events.length > 0 && (
+                <div className="border border-zinc-200 bg-zinc-50 p-6">
+                  <h2 className="flex items-center gap-2 font-display text-sm tracking-widest text-black uppercase">
+                    <Calendar className="h-4 w-4 text-[#FB0102]" />
+                    Events Attended
+                  </h2>
+                  <ul className="mt-4 space-y-2 text-xs text-zinc-700">
+                    {robot.data.events.map((ev) => (
+                      <li key={ev} className="flex items-start gap-2">
+                        <span className="mt-1.5 h-1.5 w-1.5 shrink-0 bg-[#FB0102]" />
+                        <span>{ev}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
             </div>
 
-            {/* Right: Awards, Engineering Overview, & Yearly Robot Documentation */}
+            {/* Right: Awards, Engineering Overview, & Robot Documentation */}
             <div className="space-y-8 lg:col-span-7">
               {robot.data.awards.length > 0 && (
                 <div>
@@ -256,10 +320,10 @@ export default function RobotDetailPage() {
 
               <div className="md-prose" dangerouslySetInnerHTML={{ __html: robot.html }} />
 
-              {/* Yearly Robot Documentation (Tech Binder, CAD, Code, TBA) */}
+              {/* Robot Documentation (Tech Binder, GitHub, TBA, Video, CAD) */}
               <div className="border border-zinc-200 bg-zinc-50 p-6">
                 <h3 className="font-display text-xl text-black">ROBOT DOCUMENTATION</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   <div className="border border-zinc-200 bg-white p-4">
                     <div className="text-xs font-bold text-black">Engineering Tech Binder</div>
                     <p className="mt-1 text-[11px] text-zinc-500">
@@ -270,42 +334,88 @@ export default function RobotDetailPage() {
                     </span>
                   </div>
 
-                  <a
-                    href={robot.data.codeUrl || 'https://github.com/AllentownRobotics'}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group border border-zinc-200 bg-white p-4 transition hover:border-black"
-                  >
-                    <div className="flex items-center justify-between text-xs font-bold text-black">
-                      <span>Robot Code (GitHub)</span>
-                      <Github className="h-4 w-4 text-zinc-400 group-hover:text-black" />
-                    </div>
-                    <p className="mt-1 text-[11px] text-zinc-500">
-                      Java WPILib source repository for {robot.data.year} {robot.data.game}.
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#FB0102] uppercase">
-                      View Repository
-                      <ExternalLink className="h-3 w-3" />
-                    </span>
-                  </a>
+                  {robot.data.codeUrl && (
+                    <a
+                      href={robot.data.codeUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group border border-zinc-200 bg-white p-4 transition hover:border-black"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-black">
+                        <span>Robot Code (GitHub)</span>
+                        <Github className="h-4 w-4 text-zinc-400 group-hover:text-black" />
+                      </div>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Open-source source repository for {robot.data.year} {robot.data.game}.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#FB0102] uppercase">
+                        View Repository
+                        <ExternalLink className="h-3 w-3" />
+                      </span>
+                    </a>
+                  )}
 
-                  <a
-                    href={robot.data.tbaUrl || `https://www.thebluealliance.com/team/1807/${robot.data.year}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="group border border-zinc-200 bg-white p-4 transition hover:border-blue-600"
-                  >
-                    <div className="flex items-center justify-between text-xs font-bold text-black">
-                      <span>The Blue Alliance</span>
-                      <ExternalLink className="h-4 w-4 text-blue-600" />
-                    </div>
-                    <p className="mt-1 text-[11px] text-zinc-500">
-                      Full {robot.data.year} match results, videos, and event rankings.
-                    </p>
-                    <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-blue-600 uppercase">
-                      TBA {robot.data.year} Archive
-                    </span>
-                  </a>
+                  {robot.data.tbaUrl && (
+                    <a
+                      href={robot.data.tbaUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group border border-zinc-200 bg-white p-4 transition hover:border-blue-600"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-black">
+                        <span>The Blue Alliance</span>
+                        <ExternalLink className="h-4 w-4 text-blue-600" />
+                      </div>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Full {robot.data.year} match results, videos, and event rankings.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-blue-600 uppercase">
+                        TBA {robot.data.year} Archive
+                      </span>
+                    </a>
+                  )}
+
+                  {robot.data.videoUrl && (
+                    <a
+                      href={robot.data.videoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group border border-zinc-200 bg-white p-4 transition hover:border-[#FB0102]"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-black">
+                        <span>Video Reveal / Feature</span>
+                        <Youtube className="h-4 w-4 text-[#FB0102]" />
+                      </div>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        Watch {robot.data.year} robot reveal, recap, or Behind the Bumpers feature.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#FB0102] uppercase">
+                        Watch Video
+                        <ExternalLink className="h-3 w-3" />
+                      </span>
+                    </a>
+                  )}
+
+                  {robot.data.cadUrl && (
+                    <a
+                      href={robot.data.cadUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="group border border-zinc-200 bg-white p-4 transition hover:border-black"
+                    >
+                      <div className="flex items-center justify-between text-xs font-bold text-black">
+                        <span>Public CAD Archive</span>
+                        <Box className="h-4 w-4 text-zinc-500 group-hover:text-black" />
+                      </div>
+                      <p className="mt-1 text-[11px] text-zinc-500">
+                        3D CAD release for {robot.data.year} {robot.data.game}.
+                      </p>
+                      <span className="mt-3 inline-flex items-center gap-1 font-mono text-[10px] font-semibold text-[#FB0102] uppercase">
+                        Open CAD
+                        <ExternalLink className="h-3 w-3" />
+                      </span>
+                    </a>
+                  )}
                 </div>
               </div>
             </div>

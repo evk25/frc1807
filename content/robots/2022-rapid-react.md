@@ -1,62 +1,51 @@
 ---
 year: 2022
 game: "RAPID REACT"
-name: "2022 Competitor"
-tagline: "Top-10 FMA powerhouse with 54 wins and three straight District Event Finals"
-featured: false
+name: "Jitterbug"
+era: "Modern Championship Streak"
+tagline: "3x Regular-Season District Finalist & 9th in FIRST Mid-Atlantic"
+seasonSummary: "Jitterbug launched Redbird Robotics' current World Championship streak by reaching the Finals at all three regular-season district events, finishing 9th in FMA with six official awards."
+featured: true
 isPlaceholder: false
 image: "/images/robots/robot-2022.jpg"
 record: "54-25-1"
+overallRecord: "58-27-1"
 districtRank: "9th in FMA"
+districtPoints: 221
 worldDivision: "Hopper Division"
-drivetrain: "Competition Chassis"
-weight: "116 lbs"
-dimensions: "28\" × 32\""
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: "https://github.com/AllentownRobotics/2022-1807-RobotCode"
 tbaUrl: "https://www.thebluealliance.com/team/1807/2022"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "FMA District Hatboro-Horsham Event"
+  - "FMA District Seneca Event"
+  - "FMA District Bensalem Event"
+  - "FIRST Mid-Atlantic District Championship"
+  - "FIRST Championship — Hopper Division"
+  - "Duel on the Delaware (Offseason)"
 banners: []
 awards:
-  - "District Event Finalist — FMA District Bensalem Event"
-  - "Quality Award — FMA District Bensalem Event"
-  - "District Event Finalist — FMA District Seneca Event"
-  - "Excellence in Engineering Award — FMA District Seneca Event"
   - "District Event Finalist — FMA District Hatboro-Horsham Event"
   - "Entrepreneurship Award — FMA District Hatboro-Horsham Event"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - "District Event Finalist — FMA District Seneca Event"
+  - "Excellence in Engineering Award — FMA District Seneca Event"
+  - "District Event Finalist — FMA District Bensalem Event"
+  - "Quality Award — FMA District Bensalem Event"
+sponsors: []
 ---
 
 ## Engineering Overview
 
-Returning to full in-person competition for *RAPID REACT*, Team 1807 reached the **Event Finals at all three district events**, finishing **9th in FIRST Mid-Atlantic** with a **54–25–1** record.
+Returning to full in-person competition in 2022, **Jitterbug** was programmed in Java with WPILib and built around a **closed-loop controlled flywheel shooter**, **camera-based target detection**, **ultrasonic sensors** for internal cargo indexing, and pneumatic subsystems. Known across the field as a fast cargo cycler with consistent Traversal Rung climbs, Jitterbug swept Finals appearances across all three regular-season district events.
 
 ### Season Highlights
 
-- Won **Quality**, **Excellence in Engineering**, and **Entrepreneurship** across Bensalem, Seneca, and Hatboro-Horsham.
-- Competed at the *FIRST* World Championship in the **Hopper Division**.
+- Finished **9th in FIRST Mid-Atlantic** (221 district points) with a **54–25–1** official record (**58–27–1** overall including Duel on the Delaware).
+- Reached the Finals at **Hatboro-Horsham** (Rank 4, 12–6–0, Alliance 2 w/ 1640 & 2180; **Entrepreneurship Award**), **Seneca** (Rank 7, 13–6–0, Alliance 2 w/ 2539; **Excellence in Engineering Award**), and **Bensalem** (**Quality Award**).
+- Qualified for the **FIRST Mid-Atlantic District Championship** and Houston's **Hopper Division**, where scouting observers singled out 1807 as an under-the-radar standout.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2022), GitHub AllentownRobotics -->

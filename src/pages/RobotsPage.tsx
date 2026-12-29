@@ -162,10 +162,12 @@ export default function RobotsPage() {
                         <span>{robot.data.districtRank}</span>
                       </div>
                       <h3 className="mt-1.5 font-display text-xl text-black">
-                        {robot.data.year} {robot.data.game}
+                        {robot.data.name
+                          ? `${robot.data.year} ${robot.data.name} — ${robot.data.game}`
+                          : `${robot.data.year} ${robot.data.game}`}
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-600">
-                        {robot.data.tagline}
+                      <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-zinc-600">
+                        {robot.data.seasonSummary || robot.data.tagline}
                       </p>
 
                       {(robot.data.banners.length > 0 || robot.data.awards.length > 0) && (

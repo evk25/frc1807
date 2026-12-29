@@ -1,52 +1,41 @@
 ---
 year: 2013
 game: "ULTIMATE ASCENT"
-name: "2013 Archive"
-tagline: "TCNJ District Judges’ Award recipient"
+name: ""
+era: "Early Mid-Atlantic District Era"
+tagline: "TCNJ District Judges' Award Winner & First Winning MAR Season"
+seasonSummary: "Posted Redbird Robotics' first winning record in the Mid-Atlantic District format (14–12–1), reaching the Quarterfinals and winning the Judges' Award at TCNJ."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
 record: "14-12-1"
+overallRecord: ""
 districtRank: "65th in MAR"
+districtPoints: null
 worldDivision: ""
-drivetrain: "—"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2013"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "Hatboro-Horsham FIRST Robotics District Competition"
+  - "TCNJ FIRST Robotics District Competition"
 banners: []
 awards:
   - "Judges' Award — TCNJ FIRST Robotics District Competition"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-*Blank archive entry ready for student & alumni contributions.* Edit `content/robots/2013-ultimate-ascent.md` to add photos and engineering details from 2013.
+Built for the frisbee-shooting and pyramid-climbing challenges of *ULTIMATE ASCENT*, our 2013 robot marked a strong step forward in our second year under the Mid-Atlantic District system.
+
+### Season Highlights
+
+- Improved 24 spots year-over-year to **65th in Mid-Atlantic** with a **14–12–1** record (51.9% win rate).
+- Reached the Quarterfinals (playing alongside 1302 and 223) and earned the **Judges' Award** at the **TCNJ District Competition** after opening the season at Hatboro-Horsham.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2013) -->

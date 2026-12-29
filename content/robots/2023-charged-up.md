@@ -1,64 +1,53 @@
 ---
 year: 2023
 game: "CHARGED UP"
-name: "2023 Competitor"
-tagline: "Seneca District Event Winner, Engineering Inspiration & 2× Creativity Award robot"
-featured: false
+name: ""
+era: "Modern Championship Streak"
+tagline: "FMA Seneca Winner, Engineering Inspiration Winner & 6-Award Season"
+seasonSummary: "Achieved Team 1807's strongest full-season win rate of the modern era (55–20–0, 73.3%), capturing six official awards including the Seneca District title and District Engineering Inspiration."
+featured: true
 isPlaceholder: false
 image: "/images/robots/robot-2023.jpeg"
 record: "55-20-0"
+overallRecord: "55-20-0"
 districtRank: "12th in FMA"
+districtPoints: 216
 worldDivision: "Hopper Division"
-drivetrain: "Swerve Drive"
-weight: "118 lbs"
-dimensions: "28\" × 30\""
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: "https://github.com/AllentownRobotics/2023-1812-RobotCode"
 tbaUrl: "https://www.thebluealliance.com/team/1807/2023"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "FMA District Hatboro-Horsham Event"
+  - "FMA District Robbinsville Event"
+  - "FMA District Seneca Event"
+  - "FIRST Mid-Atlantic District Championship"
+  - "FIRST Championship — Hopper Division"
 banners:
-  - title: "Winner"
-    event: "2023 Seneca District"
+  - "District Event Winner — FMA District Seneca Event"
+  - "District Engineering Inspiration Award — FMA District Seneca Event"
 awards:
   - "District Event Winner — FMA District Seneca Event"
   - "District Engineering Inspiration Award — FMA District Seneca Event"
-  - "Creativity Award sponsored by Rockwell Automation — FIRST Mid-Atlantic District Championship"
-  - "Creativity Award sponsored by Rockwell Automation — FMA District Hatboro-Horsham Event"
-  - "Excellence in Engineering Award — FMA District Robbinsville Event"
   - "District Event Finalist — FMA District Robbinsville Event"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - "Excellence in Engineering Award — FMA District Robbinsville Event"
+  - "Creativity Award sponsored by Rockwell Automation — FMA District Hatboro-Horsham Event"
+  - "Creativity Award sponsored by Rockwell Automation — FIRST Mid-Atlantic District Championship"
+sponsors: []
 ---
 
 ## Engineering Overview
 
-One of the most decorated robots in Redbird Robotics history, our 2023 *CHARGED UP* machine delivered a **55–20–0** record, **12th in FMA**, a **Seneca District Blue Banner**, and **Engineering Inspiration** honors.
+Our 2023 *CHARGED UP* competitor dominated regular-season qualification play across Mid-Atlantic events, winning six official FIRST awards—including dual Rockwell Automation Creativity honors and a blue banner double at Seneca.
 
 ### Season Highlights
 
-- Earned **back-to-back Creativity Awards** at Hatboro-Horsham and the FIRST Mid-Atlantic District Championship.
-- Advanced to the *FIRST* World Championship in the **Hopper Division**.
+- Finished **12th in FIRST Mid-Atlantic** (216 district points) with a **55–20–0** official record (73.3% win rate).
+- Seeded **Rank 1** (13–4–0) at **FMA District Robbinsville**, captaining Alliance 1 (with 316 and 5666) to **District Event Finalist** and winning the **Excellence in Engineering Award**.
+- Won both **District Event Winner** (allied with 5895 and 5457) and the **District Engineering Inspiration Award** at **FMA District Seneca**.
+- Earned **Creativity Awards** at both **Hatboro-Horsham** (Rank 4, Alliance 3 Captain) and the **FMA District Championship** before competing in Houston's **Hopper Division**.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2023), GitHub AllentownRobotics -->

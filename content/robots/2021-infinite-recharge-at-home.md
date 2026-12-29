@@ -1,54 +1,43 @@
 ---
 year: 2021
-game: "INFINITE RECHARGE At Home"
-name: "2021 At Home"
-tagline: "Copper Group Industrial Design Award winner during the 2021 At Home Challenge"
+game: "INFINITE RECHARGE (At Home)"
+name: ""
+era: "Pandemic Era"
+tagline: "General Motors Industrial Design Award Winner — At Home Challenge"
+seasonSummary: "During the pandemic-adapted remote season, Redbird Robotics earned the GM Industrial Design Award in the INFINITE RECHARGE At Home Challenge and returned to in-person play at Duel on the Delaware."
 featured: false
-isPlaceholder: true
+isPlaceholder: false
 image: ""
-record: "At Home"
-districtRank: "Copper Group"
+record: "N/A (At Home)"
+overallRecord: ""
+districtRank: "N/A"
+districtPoints: null
 worldDivision: ""
-drivetrain: "Competition Drivetrain"
-weight: "—"
-dimensions: "—"
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: ""
 tbaUrl: "https://www.thebluealliance.com/team/1807/2021"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "Copper Group — INFINITE RECHARGE At Home Challenge"
+  - "INFINITE RECHARGE At Home Challenge Event"
+  - "FIRST Mid-Atlantic District Awards Event"
+  - "Duel on the Delaware (Offseason)"
 banners: []
 awards:
-  - "Industrial Design Award sponsored by General Motors — Copper Group (INFINITE RECHARGE At Home Challenge)"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - "Industrial Design Award sponsored by General Motors — Copper Group - INFINITE RECHARGE At Home Challenge"
+sponsors: []
 ---
 
-## Season Archive Entry
+## Engineering Overview
 
-During the remote *INFINITE RECHARGE At Home Challenge*, Redbird Robotics earned the **Industrial Design Award sponsored by General Motors** in the Copper Group.
+With traditional head-to-head FRC events suspended in 2021 due to COVID-19, Redbird Robotics competed in FIRST's remote **INFINITE RECHARGE At Home Challenge**, maintaining the team's multi-year streak of machine-judged engineering recognition.
 
-Historical season entry preserved from Team 1807 and The Blue Alliance competition records.
+### Season Highlights
+
+- Won the **Industrial Design Award sponsored by General Motors** in the **Copper Group** of the INFINITE RECHARGE At Home Challenge.
+- Participated in the **FIRST Mid-Atlantic District Awards Event** and returned to the competition field at the 2021 **Duel on the Delaware** offseason.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2021) -->

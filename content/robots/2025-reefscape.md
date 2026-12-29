@@ -1,63 +1,51 @@
 ---
 year: 2025
 game: "REEFSCAPE"
-name: "2025 Competitor"
-tagline: "Seneca District Event Winner & Newton Division Judges’ Award recipient"
-featured: false
+name: ""
+era: "Modern Championship Streak"
+tagline: "FMA Seneca Winner, Centennial Finalist & World Championship Judges' Award winner"
+seasonSummary: "One of the most decorated seasons in Redbird Robotics history, capturing the Seneca District Event title, a Centennial Finalist finish, and the team's first-ever World Championship division award."
+featured: true
 isPlaceholder: false
 image: "/images/robots/robot-2025.jpg"
-record: "45-28-0"
+record: "39-22-0"
+overallRecord: "45-28-0"
 districtRank: "12th in FMA"
+districtPoints: 213
 worldDivision: "Newton Division"
-drivetrain: "MK4i Swerve Drive"
-weight: "114 lbs"
-dimensions: "27\" × 27\""
-codeUrl: "https://github.com/AllentownRobotics"
+drivetrain: ""
+weight: ""
+dimensions: ""
+codeUrl: "https://github.com/AllentownRobotics/2025-1807-RobotCode"
 tbaUrl: "https://www.thebluealliance.com/team/1807/2025"
+videoUrl: ""
+cadUrl: ""
+events:
+  - "FMA District Seneca Event"
+  - "FMA District Centennial Event"
+  - "FIRST Mid-Atlantic District Championship"
+  - "FIRST Championship — Newton Division"
+  - "NYC Robo Replay (Offseason)"
 banners:
-  - title: "Winner"
-    event: "2025 Seneca District"
-awards:
   - "District Event Winner — FMA District Seneca Event"
-  - "Judges' Award — FIRST Championship (Newton Division)"
+awards:
+  - "Judges' Award — FIRST Championship - Newton Division"
+  - "District Event Winner — FMA District Seneca Event"
   - "Creativity Award sponsored by Rockwell Automation — FMA District Seneca Event"
-  - "Excellence in Engineering Award — FMA District Centennial Event"
   - "District Event Finalist — FMA District Centennial Event"
-sponsors:
-  - name: "Gene Haas Foundation"
-    tier: "Gold"
-    logo: "/images/sponsors/sponsor-1.png"
-  - name: "UFRSD Booster Club"
-    tier: "Gold"
-    logo: ""
-  - name: "Weltner Realty Group — Berkshire Hathaway"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-3.png"
-  - name: "Admiral Water"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-6.png"
-  - name: "Deck Crafters"
-    tier: "Silver"
-    logo: "/images/sponsors/sponsor-4.png"
-  - name: "Stonebridge Bagels & Deli"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-2.png"
-  - name: "Gambler Ridge Golf Club"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-7.png"
-  - name: "Off The Grill"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-8.png"
-  - name: "Nick's Place"
-    tier: "Bronze"
-    logo: "/images/sponsors/sponsor-5.png"
+  - "Excellence in Engineering Award — FMA District Centennial Event"
+sponsors: []
 ---
 
 ## Engineering Overview
 
-Engineered for rapid, repeatable Reef cycles during *REEFSCAPE*, our 2025 robot captured a **Blue Banner** at the FMA District Seneca Event and a Finalist finish at Centennial before representing Allentown High School in the **Newton Division** at the *FIRST* World Championship.
+Our 2025 *REEFSCAPE* competitor delivered Redbird Robotics' fifth official competition title and a historic breakthrough on the world stage, earning five official awards across district and championship play.
 
 ### Season Highlights
 
-- Posted a **45–28–0** season record and ranked **12th in FIRST Mid-Atlantic**.
-- Honored with the **Judges' Award** on the Newton Division field in Houston alongside **Creativity** and **Excellence in Engineering** awards in district play.
+- Finished **12th in FIRST Mid-Atlantic** (213 district points) with a **39–22–0** official match record (**45–28–0** overall including offseason).
+- Won **FMA District Seneca** as 1st Pick of Alliance 1 (Rank 6, 13–4–0, allied with Captain 5895) alongside the **Creativity Award sponsored by Rockwell Automation**.
+- Seeded 3rd (13–5–0) and captained Alliance 2 to **District Event Finalist** at **FMA District Centennial**, earning the **Excellence in Engineering Award**.
+- Honored with the **Judges' Award** in the **Newton Division** at the FIRST World Championship in Houston, where students also collaborated with international teams using 1807's custom digital scouting app.
+
+<!-- Sources: FIRST Events, The Blue Alliance (team/1807/2025), GitHub AllentownRobotics -->
