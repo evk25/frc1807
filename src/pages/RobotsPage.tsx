@@ -8,6 +8,19 @@ const robots = loadInitialRobots();
 const latestRobot = robots[0];
 const pastRobots = robots.slice(1);
 
+function nonBannerAwards(
+  banners: Array<{ title: string; event: string }>,
+  awards: string[]
+): string[] {
+  const bannerPrefixes = banners.map((b) =>
+    `${b.title} — ${b.event}`.toLowerCase().trim()
+  );
+  return awards.filter((aw) => {
+    const norm = aw.toLowerCase().trim();
+    return !bannerPrefixes.some((bp) => norm === bp || norm.startsWith(bp));
+  });
+}
+
 export default function RobotsPage() {
   return (
     <div className="bg-white text-zinc-900">
@@ -80,12 +93,14 @@ export default function RobotsPage() {
                           </span>
                         </li>
                       ))}
-                      {latestRobot.data.awards.map((aw, i) => (
-                        <li key={`${aw}-${i}`} className="flex items-start gap-2">
-                          <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FB0102]" />
-                          <span>{aw}</span>
-                        </li>
-                      ))}
+                      {nonBannerAwards(latestRobot.data.banners, latestRobot.data.awards).map(
+                        (aw, i) => (
+                          <li key={`${aw}-${i}`} className="flex items-start gap-2">
+                            <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FB0102]" />
+                            <span>{aw}</span>
+                          </li>
+                        )
+                      )}
                     </ul>
                   )}
                 </div>
@@ -170,32 +185,39 @@ export default function RobotsPage() {
                         {robot.data.seasonSummary || robot.data.tagline}
                       </p>
 
-                      {(robot.data.banners.length > 0 || robot.data.awards.length > 0) && (
-                        <ul className="mt-4 space-y-1.5 border-t border-zinc-200 pt-3 text-xs text-zinc-700">
-                          {robot.data.banners.map((b) => (
-                            <li
-                              key={b.event}
-                              className="flex items-start gap-2 font-semibold text-[#0F4BCB]"
-                            >
-                              <Trophy className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                              <span>
-                                {b.title} — {b.event}
-                              </span>
-                            </li>
-                          ))}
-                          {robot.data.awards.slice(0, 3).map((aw, i) => (
-                            <li key={`${aw}-${i}`} className="flex items-start gap-2">
-                              <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FB0102]" />
-                              <span className="line-clamp-2">{aw}</span>
-                            </li>
-                          ))}
-                          {robot.data.awards.length > 3 && (
-                            <li className="pl-5 font-mono text-[10px] text-zinc-500">
-                              +{robot.data.awards.length - 3} more honors
-                            </li>
-                          )}
-                        </ul>
-                      )}
+                      {(() => {
+                        const otherAwards = nonBannerAwards(robot.data.banners, robot.data.awards);
+                        const maxOther = Math.max(0, 3 - robot.data.banners.length);
+                        const shownOther = otherAwards.slice(0, maxOther);
+                        const remaining = otherAwards.length - shownOther.length;
+                        if (robot.data.banners.length === 0 && otherAwards.length === 0) return null;
+                        return (
+                          <ul className="mt-4 space-y-1.5 border-t border-zinc-200 pt-3 text-xs text-zinc-700">
+                            {robot.data.banners.map((b) => (
+                              <li
+                                key={`${b.title}-${b.event}`}
+                                className="flex items-start gap-2 font-semibold text-[#0F4BCB]"
+                              >
+                                <Trophy className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                                <span>
+                                  {b.title} — {b.event}
+                                </span>
+                              </li>
+                            ))}
+                            {shownOther.map((aw, i) => (
+                              <li key={`${aw}-${i}`} className="flex items-start gap-2">
+                                <Award className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#FB0102]" />
+                                <span className="line-clamp-2">{aw}</span>
+                              </li>
+                            ))}
+                            {remaining > 0 && (
+                              <li className="pl-5 font-mono text-[10px] text-zinc-500">
+                                +{remaining} more {remaining === 1 ? 'honor' : 'honors'}
+                              </li>
+                            )}
+                          </ul>
+                        );
+                      })()}
                     </div>
 
                     <div className="mt-6 pt-2">
