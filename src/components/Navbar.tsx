@@ -30,9 +30,8 @@ export default function Navbar() {
             className="h-9 w-auto shrink-0 object-contain transition-opacity group-hover:opacity-85 sm:h-10"
           />
           <div className="flex min-w-0 items-center leading-none">
-            <span className="truncate font-wordmark text-sm tracking-wider text-white sm:text-base lg:text-lg">
-              FRC 1807 <span className="text-white">REDBIRD</span>{' '}
-              <span className="text-[#FB0102]">ROBOTICS</span>
+            <span className="truncate font-display text-base tracking-wide text-white sm:text-xl lg:text-2xl">
+              FRC 1807 REDBIRD <span className="text-[#FB0102]">ROBOTICS</span>
             </span>
           </div>
         </Link>
