@@ -1,5 +1,6 @@
+import { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
-import { ArrowLeft, ExternalLink, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ExternalLink, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { findMemberProfileBySlug, loadInitialRobots } from '../lib/markdown';
 
 const robots = loadInitialRobots();
@@ -18,16 +19,29 @@ export default function MemberDetailPage() {
   const { memberSlug } = useParams<{ memberSlug: string }>();
   const profile = memberSlug ? findMemberProfileBySlug(memberSlug) : undefined;
 
+  const [seasonsOpen, setSeasonsOpen] = useState(true);
+  const [projectsOpen, setProjectsOpen] = useState(false);
+  const [blogOpen, setBlogOpen] = useState(false);
+
   if (!profile) {
     return <Navigate to="/membership" replace />;
   }
 
   const categoryLabel =
-    profile.latestCategory === 'mentor'
-      ? 'Mentor'
-      : profile.latestCategory === 'leadership'
-        ? 'Student Leadership'
-        : 'Team Member';
+    profile.latestCategory === 'active-head-mentor' || profile.latestCategory === 'head-mentor'
+      ? 'Head Mentor'
+      : profile.latestCategory === 'active-mentor' || profile.latestCategory === 'mentor'
+        ? 'Mentor'
+        : profile.latestCategory === 'leadership'
+          ? 'Student Leadership'
+          : profile.latestCategory === 'drive-team'
+            ? 'Drive Team'
+            : 'Team Member';
+
+  const seasonRobotSlugs = new Set(profile.seasons.map((s) => s.robotSlug).filter(Boolean));
+  const extraProjects = profile.projects.filter(
+    (p) => !p.robotSlug || !seasonRobotSlugs.has(p.robotSlug)
+  );
 
   return (
     <div className="bg-white text-[#1f1f1f]">
@@ -98,177 +112,243 @@ export default function MemberDetailPage() {
         </div>
       </section>
 
-      {/* Main Profile Body */}
-      <div className="container-editorial space-y-16 py-14 sm:py-16">
-        {/* Unified Seasons, Roles & Participated Robots */}
-        {profile.seasons.length > 0 && (
-          <section>
-            <span className="eyebrow">Tenure &amp; Robots</span>
-            <h2 className="section-heading mt-1.5">Seasons &amp; Participated Robots</h2>
+      {/* Main Profile Body — Collapsible Dropdown Sections */}
+      <div className="container-editorial space-y-5 py-12 sm:py-16">
+        {/* 1. SEASONS & PARTICIPATED ROBOTS DROPDOWN */}
+        <section className="border border-[#e4e4e4] bg-white">
+          <button
+            type="button"
+            onClick={() => setSeasonsOpen((v) => !v)}
+            aria-expanded={seasonsOpen}
+            className="flex w-full items-center justify-between gap-4 bg-[#f7f7f7] px-5 py-4 text-left transition hover:bg-[#efefef] sm:px-6"
+          >
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-lg font-bold text-[#1f1f1f] sm:text-xl">
+                Seasons &amp; Participated Robots
+              </h2>
+              <span className="text-xs font-medium text-[#525252]">
+                {profile.seasons.length} {profile.seasons.length === 1 ? 'Season' : 'Seasons'}
+              </span>
+            </div>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[#525252] transition-transform duration-200 ${
+                seasonsOpen ? 'rotate-180 text-[#FB0102]' : ''
+              }`}
+            />
+          </button>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {profile.seasons.map((s) => {
-                const matchedRobot = s.robotSlug ? robotsBySlug.get(s.robotSlug) : undefined;
-                const cardTitle = matchedRobot
-                  ? matchedRobot.data.name
-                    ? `${matchedRobot.data.name} — ${matchedRobot.data.game}`
-                    : matchedRobot.data.game
-                  : s.game || s.seasonLabel;
+          {seasonsOpen && (
+            <div className="border-t border-[#e4e4e4] p-5 sm:p-6">
+              {profile.seasons.length > 0 ? (
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {profile.seasons.map((s) => {
+                    const matchedRobot = s.robotSlug ? robotsBySlug.get(s.robotSlug) : undefined;
 
-                const cardInner = (
-                  <>
-                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
-                      {matchedRobot?.data.image ? (
-                        <img
-                          src={matchedRobot.data.image}
-                          alt={`${matchedRobot.data.year} ${matchedRobot.data.game}`}
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                        />
-                      ) : (
-                        <div className="flex h-full w-full flex-col items-center justify-center bg-engineering-grid p-4 text-center">
-                          <span className="font-display text-3xl text-white">{s.year}</span>
-                          <span className="mt-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
-                            {matchedRobot?.data.game || s.seasonLabel}
-                          </span>
-                        </div>
-                      )}
+                    const cardInner = (
+                      <>
+                        <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+                          {matchedRobot?.data.image ? (
+                            <img
+                              src={matchedRobot.data.image}
+                              alt={`${matchedRobot.data.year} ${matchedRobot.data.game}`}
+                              className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                            />
+                          ) : (
+                            <div className="flex h-full w-full flex-col items-center justify-center bg-engineering-grid p-4 text-center">
+                              <span className="font-display text-3xl text-white">{s.year}</span>
+                              <span className="mt-1 text-[11px] font-semibold tracking-wider text-zinc-400 uppercase">
+                                {matchedRobot?.data.game || s.seasonLabel}
+                              </span>
+                            </div>
+                          )}
 
-                      <div className="absolute top-0 left-0 bg-[#111111]/90 px-3 py-1 font-display text-xs tracking-wider text-white">
-                        {s.year}
-                      </div>
-                    </div>
+                          <div className="absolute top-0 left-0 bg-[#111111]/90 px-3 py-1 font-display text-xs tracking-wider text-white">
+                            {s.year}
+                          </div>
 
-                    <div className="flex flex-1 flex-col justify-between p-5">
-                      <div>
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold tracking-wider text-[#FB0102] uppercase">
-                            {s.seasonLabel}
-                          </span>
                           {matchedRobot && (
-                            <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
+                            <div className="absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center bg-[#111111]/80 text-white transition group-hover:bg-[#FB0102]">
+                              <ArrowUpRight className="h-4 w-4" />
+                            </div>
                           )}
                         </div>
 
-                        <h3 className="mt-1 text-base font-bold text-[#1f1f1f]">{cardTitle}</h3>
+                        <div className="flex flex-1 flex-col divide-y divide-[#e4e4e4] px-5 py-4 text-xs">
+                          <div className="flex items-start justify-between gap-4 pb-3">
+                            <span className="shrink-0 font-semibold tracking-wider text-zinc-500 uppercase">
+                              Role
+                            </span>
+                            <span className="text-right font-semibold text-[#1f1f1f]">
+                              {s.role || '—'}
+                            </span>
+                          </div>
 
-                        <p className="mt-2.5 text-sm font-semibold text-[#1f1f1f]">{s.role}</p>
-                      </div>
+                          <div className="flex items-start justify-between gap-4 py-3">
+                            <span className="shrink-0 font-semibold tracking-wider text-zinc-500 uppercase">
+                              Subteam
+                            </span>
+                            <span className="text-right font-semibold text-[#1f1f1f]">
+                              {s.subteam || '—'}
+                            </span>
+                          </div>
 
-                      <div className="mt-4 flex items-center justify-between border-t border-[#e4e4e4] pt-3 text-xs">
-                        <span className="font-semibold tracking-wider text-zinc-500 uppercase">
-                          Subteam
-                        </span>
-                        <span className="font-semibold text-[#1f1f1f]">{s.subteam}</span>
-                      </div>
-                    </div>
-                  </>
-                );
+                          {s.contributions && (
+                            <p className="pt-3 text-xs leading-relaxed text-[#434343]">
+                              {s.contributions}
+                            </p>
+                          )}
+                        </div>
+                      </>
+                    );
 
-                if (matchedRobot) {
-                  return (
-                    <Link
-                      key={`${s.year}-${s.role}-${s.subteam}`}
-                      to={`/robots/${encodeURIComponent(matchedRobot.slug)}`}
-                      className="group flex flex-col border border-[#e4e4e4] bg-white transition hover:border-[#1f1f1f]"
-                    >
-                      {cardInner}
-                    </Link>
-                  );
-                }
+                    if (matchedRobot) {
+                      return (
+                        <Link
+                          key={`${s.year}-${s.role}-${s.subteam}`}
+                          to={`/robots/${encodeURIComponent(matchedRobot.slug)}`}
+                          className="group flex flex-col border border-[#e4e4e4] bg-white transition hover:border-[#1f1f1f]"
+                        >
+                          {cardInner}
+                        </Link>
+                      );
+                    }
 
-                return (
-                  <article
-                    key={`${s.year}-${s.role}-${s.subteam}`}
-                    className="flex flex-col border border-[#e4e4e4] bg-white"
-                  >
-                    {cardInner}
-                  </article>
-                );
-              })}
+                    return (
+                      <article
+                        key={`${s.year}-${s.role}-${s.subteam}`}
+                        className="flex flex-col border border-[#e4e4e4] bg-white"
+                      >
+                        {cardInner}
+                      </article>
+                    );
+                  })}
+                </div>
+              ) : (
+                <p className="text-sm text-[#525252]">No seasons listed yet.</p>
+              )}
             </div>
-          </section>
-        )}
+          )}
+        </section>
 
-        {/* Optional Additional / Non-Season Projects */}
-        {(() => {
-          const seasonRobotSlugs = new Set(
-            profile.seasons.map((s) => s.robotSlug).filter(Boolean)
-          );
-          const extraProjects = profile.projects.filter(
-            (p) => !p.robotSlug || !seasonRobotSlugs.has(p.robotSlug)
-          );
-          if (extraProjects.length === 0) return null;
+        {/* 2. PROJECTS DROPDOWN (ALWAYS SHOWN, EVEN IF EMPTY) */}
+        <section className="border border-[#e4e4e4] bg-white">
+          <button
+            type="button"
+            onClick={() => setProjectsOpen((v) => !v)}
+            aria-expanded={projectsOpen}
+            className="flex w-full items-center justify-between gap-4 bg-[#f7f7f7] px-5 py-4 text-left transition hover:bg-[#efefef] sm:px-6"
+          >
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-lg font-bold text-[#1f1f1f] sm:text-xl">Projects</h2>
+              <span className="text-xs font-medium text-[#525252]">
+                {extraProjects.length} {extraProjects.length === 1 ? 'Project' : 'Projects'}
+              </span>
+            </div>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[#525252] transition-transform duration-200 ${
+                projectsOpen ? 'rotate-180 text-[#FB0102]' : ''
+              }`}
+            />
+          </button>
 
-          return (
-            <section>
-              <span className="eyebrow">Additional Work</span>
-              <h2 className="section-heading mt-1.5">Other Projects</h2>
-
-              <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                {extraProjects.map((proj) =>
-                  proj.robotSlug ? (
-                    <Link
-                      key={proj.robotSlug}
-                      to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
-                      className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
-                    >
-                      <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
-                    </Link>
-                  ) : (
-                    <a
-                      key={proj.label}
-                      href={proj.url || '#'}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
-                    >
-                      <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
-                      <ExternalLink className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
-                    </a>
-                  )
-                )}
-              </div>
-            </section>
-          );
-        })()}
-
-        {/* Blog Entries & Technical Notes */}
-        {profile.blogEntries.length > 0 && (
-          <section>
-            <span className="eyebrow">Writing</span>
-            <h2 className="section-heading mt-1.5">Blog Entries &amp; Technical Notes</h2>
-
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
-              {profile.blogEntries.map((entry) => (
-                <article
-                  key={`${entry.title}-${entry.date}`}
-                  className="flex flex-col justify-between border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-6"
-                >
-                  <div>
-                    <div className="text-xs font-medium text-[#525252]">{entry.date}</div>
-                    <h3 className="mt-2 text-lg font-bold text-[#1f1f1f]">{entry.title}</h3>
-                    <p className="mt-2 text-sm leading-relaxed text-[#434343]">{entry.summary}</p>
-                  </div>
-
-                  {entry.url && (
-                    <div className="mt-5 border-t border-[#e4e4e4] pt-3">
+          {projectsOpen && (
+            <div className="border-t border-[#e4e4e4] p-5 sm:p-6">
+              {extraProjects.length > 0 ? (
+                <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {extraProjects.map((proj) =>
+                    proj.robotSlug ? (
+                      <Link
+                        key={proj.robotSlug}
+                        to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
+                        className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
+                      >
+                        <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
+                        <ArrowUpRight className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
+                      </Link>
+                    ) : (
                       <a
-                        href={entry.url}
+                        key={proj.label}
+                        href={proj.url || '#'}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#FB0102] uppercase hover:underline"
+                        className="group flex items-center justify-between border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-[#f7f7f7] p-5 transition hover:border-[#1f1f1f]"
                       >
-                        Read full note
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <span className="text-sm font-bold text-[#1f1f1f]">{proj.label}</span>
+                        <ExternalLink className="h-4 w-4 text-zinc-400 transition group-hover:text-[#1f1f1f]" />
                       </a>
-                    </div>
+                    )
                   )}
-                </article>
-              ))}
+                </div>
+              ) : (
+                <p className="text-sm text-[#525252]">No additional projects listed yet.</p>
+              )}
             </div>
-          </section>
-        )}
+          )}
+        </section>
+
+        {/* 3. BLOG ENTRIES DROPDOWN (ALWAYS SHOWN, EVEN IF EMPTY) */}
+        <section className="border border-[#e4e4e4] bg-white">
+          <button
+            type="button"
+            onClick={() => setBlogOpen((v) => !v)}
+            aria-expanded={blogOpen}
+            className="flex w-full items-center justify-between gap-4 bg-[#f7f7f7] px-5 py-4 text-left transition hover:bg-[#efefef] sm:px-6"
+          >
+            <div className="flex flex-wrap items-baseline gap-3">
+              <h2 className="text-lg font-bold text-[#1f1f1f] sm:text-xl">
+                Blog Entries &amp; Technical Notes
+              </h2>
+              <span className="text-xs font-medium text-[#525252]">
+                {profile.blogEntries.length}{' '}
+                {profile.blogEntries.length === 1 ? 'Entry' : 'Entries'}
+              </span>
+            </div>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[#525252] transition-transform duration-200 ${
+                blogOpen ? 'rotate-180 text-[#FB0102]' : ''
+              }`}
+            />
+          </button>
+
+          {blogOpen && (
+            <div className="border-t border-[#e4e4e4] p-5 sm:p-6">
+              {profile.blogEntries.length > 0 ? (
+                <div className="grid gap-5 md:grid-cols-2">
+                  {profile.blogEntries.map((entry) => (
+                    <article
+                      key={`${entry.title}-${entry.date}`}
+                      className="flex flex-col justify-between border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-[#f7f7f7] p-6"
+                    >
+                      <div>
+                        <div className="text-xs font-medium text-[#525252]">{entry.date}</div>
+                        <h3 className="mt-2 text-lg font-bold text-[#1f1f1f]">{entry.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-[#434343]">
+                          {entry.summary}
+                        </p>
+                      </div>
+
+                      {entry.url && (
+                        <div className="mt-5 border-t border-[#e4e4e4] pt-3">
+                          <a
+                            href={entry.url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider text-[#FB0102] uppercase hover:underline"
+                          >
+                            Read full note
+                            <ExternalLink className="h-3.5 w-3.5" />
+                          </a>
+                        </div>
+                      )}
+                    </article>
+                  ))}
+                </div>
+              ) : (
+                <p className="text-sm text-[#525252]">No blog entries or technical notes yet.</p>
+              )}
+            </div>
+          )}
+        </section>
       </div>
     </div>
   );

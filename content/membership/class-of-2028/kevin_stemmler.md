@@ -1,9 +1,10 @@
 ---
 name: Kevin Stemmler
-bio: Community events & media.
+profile-bio: Community events & media.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Business
+  contributions: ''
 ---

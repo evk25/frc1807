@@ -125,8 +125,7 @@ export default function RobotsPage() {
       <section className="bg-[#f7f7f7] py-16 sm:py-20">
         <div className="container-editorial">
           <div className="mb-10">
-            <span className="eyebrow">2006 – 2025 Archive</span>
-            <h2 className="section-heading mt-1.5">Previous Robots</h2>
+            <h2 className="section-heading">Previous Robots</h2>
           </div>
 
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

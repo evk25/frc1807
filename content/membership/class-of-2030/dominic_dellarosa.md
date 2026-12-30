@@ -1,9 +1,10 @@
 ---
 name: Dominic Dellarosa
-bio: Rookie build engineer.
+profile-bio: Rookie build engineer.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Build
+  contributions: ''
 ---

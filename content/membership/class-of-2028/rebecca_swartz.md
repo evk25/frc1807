@@ -1,9 +1,10 @@
 ---
 name: Rebecca Swartz
-bio: Outreach & sponsor relations.
+profile-bio: Outreach & sponsor relations.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Business
+  contributions: ''
 ---

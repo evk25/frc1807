@@ -1,9 +1,10 @@
 ---
 name: Landon Carr
-bio: Electrical subteam member.
+profile-bio: Electrical subteam member.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Electrical
+  contributions: ''
 ---

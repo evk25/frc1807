@@ -1,12 +1,11 @@
-import { useState, useMemo } from 'react';
+import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
-import { ChevronDown, ArrowUpRight, ExternalLink } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   loadInitialMembershipSeasons,
   slugifyMemberName,
   type MemberRecord,
-  type MembershipSeasonDoc,
 } from '../lib/markdown';
 
 const seasons = loadInitialMembershipSeasons();
@@ -20,37 +19,189 @@ function getInitials(name: string) {
     .join('');
 }
 
-function RichPersonCard({
+/**
+ * Large-portrait card inspired by FRC 5895 (Peddie Robotics)
+ * Used for Mentors, Head Mentors, Student Leadership, and Drive Team.
+ */
+function PortraitPersonCard({
   person,
-  accent,
+  variant,
 }: {
   person: MemberRecord;
-  accent: 'mentor' | 'leadership';
+  variant: 'head-mentor' | 'mentor' | 'leadership' | 'drive-team';
 }) {
   const profileUrl = `/membership/${slugifyMemberName(person.name)}`;
-  const leftBar = accent === 'mentor' ? 'border-l-[#1f1f1f]' : 'border-l-[#FB0102]';
+  const isHeadMentor = variant === 'head-mentor';
+  const isMentor = isHeadMentor || variant === 'mentor';
+
+  const cardSurface = isHeadMentor
+    ? 'border-[#9e3f3f] bg-[#B54B4B] text-white hover:border-black'
+    : 'border-[#e4e4e4] bg-white text-[#1f1f1f] hover:border-[#1f1f1f]';
 
   return (
     <article
-      className={`group relative flex flex-col justify-between border border-[#e4e4e4] border-l-4 ${leftBar} bg-white p-5 transition hover:border-[#1f1f1f]`}
+      className={`group relative flex flex-col overflow-hidden border transition ${cardSurface}`}
     >
+      {/* Large Top Portrait Photo */}
+      <div
+        className={`relative aspect-square w-full overflow-hidden ${
+          isHeadMentor ? 'bg-[#8f3838]' : 'bg-[#f2f2f2]'
+        }`}
+      >
+        {person.headshot ? (
+          <img
+            src={person.headshot}
+            alt={person.name}
+            className="h-full w-full object-cover object-top transition duration-500 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center bg-engineering-grid">
+            <span
+              className={`font-display text-5xl tracking-wider ${
+                isHeadMentor ? 'text-white/75' : 'text-zinc-400'
+              }`}
+            >
+              {getInitials(person.name)}
+            </span>
+          </div>
+        )}
+
+        <div
+          className={`absolute top-2.5 right-2.5 flex h-7 w-7 items-center justify-center transition ${
+            isHeadMentor
+              ? 'bg-black/45 text-white group-hover:bg-black'
+              : 'bg-black/65 text-white group-hover:bg-[#FB0102]'
+          }`}
+        >
+          <ArrowUpRight className="h-4 w-4" />
+        </div>
+      </div>
+
+      {/* Card Body */}
+      <div className="flex flex-1 flex-col justify-between p-5">
+        <div>
+          <h3
+            className={`text-lg font-bold leading-snug ${
+              isHeadMentor ? 'text-white' : 'text-[#1f1f1f]'
+            }`}
+          >
+            <Link
+              to={profileUrl}
+              className={`transition after:absolute after:inset-0 focus:outline-none ${
+                isHeadMentor ? 'group-hover:underline' : 'group-hover:text-[#FB0102]'
+              }`}
+            >
+              {person.name}
+            </Link>
+          </h3>
+
+          {person.role && (
+            <div
+              className={`mt-1 text-xs font-semibold ${
+                isHeadMentor ? 'text-white/95' : 'text-[#FB0102]'
+              }`}
+            >
+              {person.role}
+            </div>
+          )}
+
+          {isMentor ? (
+            /* Mentor fields: mentor since, subteams */
+            <div
+              className={`mt-2.5 space-y-1 text-xs ${
+                isHeadMentor ? 'text-white/85' : 'text-[#525252]'
+              }`}
+            >
+              {person.since && <div>{person.since}</div>}
+              {person.subteam && (
+                <div className={`font-medium ${isHeadMentor ? 'text-white' : 'text-[#1f1f1f]'}`}>
+                  {person.subteam}
+                </div>
+              )}
+            </div>
+          ) : (
+            /* Student Leadership & Drive Team fields: subteam · class year, then profile-bio */
+            <>
+              <div className="mt-1.5 flex flex-wrap items-center gap-x-2 text-xs text-[#525252]">
+                <span>{person.subteam}</span>
+                {person.gradYear && (
+                  <>
+                    <span className="text-zinc-300">·</span>
+                    <span>{person.gradYear}</span>
+                  </>
+                )}
+              </div>
+              {person.bio && (
+                <p className="mt-3 text-xs leading-relaxed text-[#525252]">{person.bio}</p>
+              )}
+            </>
+          )}
+        </div>
+
+        {/* Footer: Experience for Mentors, Season/Robot blocks for Leadership & Drive Team */}
+        {isMentor ? (
+          (person.seasonCount ?? 0) > 0 && (
+            <div
+              className={`relative z-10 mt-4 border-t pt-3 text-xs ${
+                isHeadMentor ? 'border-white/20' : 'border-[#e4e4e4]'
+              }`}
+            >
+              <span className={isHeadMentor ? 'text-white/85' : 'text-[#525252]'}>
+                Experience:{' '}
+                <strong className={isHeadMentor ? 'text-white' : 'text-[#1f1f1f]'}>
+                  {person.seasonCount} {person.seasonCount === 1 ? 'season' : 'seasons'}
+                </strong>
+              </span>
+            </div>
+          )
+        ) : (
+          person.projects &&
+          person.projects.length > 0 && (
+            <div className="relative z-10 mt-4 flex flex-wrap items-center gap-1.5 border-t border-[#e4e4e4] pt-3">
+              {person.projects.map((proj) =>
+                proj.robotSlug ? (
+                  <Link
+                    key={proj.label}
+                    to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
+                    className="border border-[#e4e4e4] bg-[#f7f7f7] px-2 py-0.5 text-[11px] font-medium text-[#1f1f1f] transition hover:border-[#FB0102] hover:text-[#FB0102]"
+                  >
+                    {proj.label}
+                  </Link>
+                ) : null
+              )}
+            </div>
+          )
+        )}
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Compact horizontal card with smaller headshot/initials — used for General Members.
+ */
+function CompactMemberCard({ person }: { person: MemberRecord }) {
+  const profileUrl = `/membership/${slugifyMemberName(person.name)}`;
+
+  return (
+    <article className="group relative flex flex-col justify-between border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-white p-4 transition hover:border-[#1f1f1f]">
       <div>
-        <div className="flex items-start gap-4">
+        <div className="flex items-start gap-3.5">
           {person.headshot ? (
             <img
               src={person.headshot}
               alt={person.name}
-              className="h-16 w-16 shrink-0 border border-[#e4e4e4] object-cover object-top"
+              className="h-14 w-14 shrink-0 border border-[#e4e4e4] object-cover object-top"
             />
           ) : (
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center border border-[#e4e4e4] bg-[#f7f7f7] font-display text-base text-[#525252]">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center border border-[#e4e4e4] bg-[#f7f7f7] font-display text-sm text-[#525252]">
               {getInitials(person.name)}
             </div>
           )}
 
           <div className="min-w-0 flex-1">
             <div className="flex items-start justify-between gap-2">
-              <h3 className="truncate text-base font-bold text-[#1f1f1f]">
+              <h3 className="truncate text-sm font-bold text-[#1f1f1f]">
                 <Link
                   to={profileUrl}
                   className="transition group-hover:text-[#FB0102] after:absolute after:inset-0 focus:outline-none"
@@ -58,15 +209,15 @@ function RichPersonCard({
                   {person.name}
                 </Link>
               </h3>
-              <ArrowUpRight className="h-4 w-4 shrink-0 text-zinc-400 transition group-hover:text-[#FB0102]" />
+              <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-zinc-400 transition group-hover:text-[#FB0102]" />
             </div>
             <div className="mt-0.5 text-xs font-semibold text-[#FB0102]">{person.role}</div>
-            <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#525252]">
+            <div className="mt-1 flex flex-wrap items-center gap-x-1.5 text-[11px] text-[#525252]">
               <span>{person.subteam}</span>
-              {(person.gradYear || person.since) && (
+              {person.gradYear && (
                 <>
                   <span className="text-zinc-300">·</span>
-                  <span>{person.gradYear || person.since}</span>
+                  <span>{person.gradYear}</span>
                 </>
               )}
             </div>
@@ -74,330 +225,278 @@ function RichPersonCard({
         </div>
 
         {person.bio && (
-          <p className="mt-4 text-sm leading-relaxed text-[#525252]">{person.bio}</p>
+          <p className="mt-3 text-xs leading-relaxed text-[#525252]">{person.bio}</p>
         )}
       </div>
-
-      {((person.links && person.links.length > 0) ||
-        (person.projects && person.projects.length > 0)) && (
-        <div className="relative z-10 mt-4 flex flex-wrap items-center gap-2 border-t border-[#e4e4e4] pt-3">
-          {person.projects?.map((proj) =>
-            proj.robotSlug ? (
-              <Link
-                key={proj.label}
-                to={`/robots/${encodeURIComponent(proj.robotSlug)}`}
-                className="border border-[#e4e4e4] bg-[#f7f7f7] px-2.5 py-0.5 text-[11px] font-medium text-[#1f1f1f] transition hover:border-[#FB0102] hover:text-[#FB0102]"
-              >
-                {proj.label}
-              </Link>
-            ) : null
-          )}
-          {person.links?.map((lnk) => (
-            <a
-              key={lnk.label}
-              href={lnk.url}
-              target={lnk.url.startsWith('mailto:') ? undefined : '_blank'}
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 text-[11px] font-medium text-[#525252] hover:text-[#1f1f1f]"
-            >
-              <ExternalLink className="h-3 w-3 text-[#B54B4B]" />
-              {lnk.label}
-            </a>
-          ))}
-        </div>
-      )}
     </article>
   );
 }
 
-interface ArchiveSeasonEntry {
-  year: number;
-  seasonLabel: string;
-  slug: string;
-  doc?: MembershipSeasonDoc;
-}
-
 export default function MembershipPage() {
-  const [mentorsOpen, setMentorsOpen] = useState(false);
-  const [openPastSeasons, setOpenPastSeasons] = useState<Record<string, boolean>>({});
-
   const sortedSeasons = useMemo(
     () => [...seasons].sort((a, b) => b.data.year - a.data.year),
     []
   );
 
   const latestSeason = sortedSeasons[0];
-
-  const allPastArchiveSeasons: ArchiveSeasonEntry[] = useMemo(() => {
-    const startYear = (latestSeason?.data.year ?? 2027) - 1;
-    const byYear = new Map(sortedSeasons.map((s) => [s.data.year, s]));
-    const list: ArchiveSeasonEntry[] = [];
-    for (let yr = startYear; yr >= 2006; yr--) {
-      const existing = byYear.get(yr);
-      list.push({
-        year: yr,
-        seasonLabel: existing?.data.seasonLabel || `${yr - 1}–${yr} Season`,
-        slug: existing?.slug || `${yr - 1}-${yr}`,
-        doc: existing,
-      });
-    }
-    return list;
-  }, [sortedSeasons, latestSeason]);
+  const pastSeasons = sortedSeasons.slice(1);
 
   if (!latestSeason) return null;
 
-  const latestMentors = latestSeason.data.members.filter((m) => m.category === 'mentor');
+  const headMentors = latestSeason.data.members
+    .filter((m) => m.category === 'active-head-mentor')
+    .sort(
+      (a, b) =>
+        (b.activeMentorSeasonCount ?? 0) - (a.activeMentorSeasonCount ?? 0) ||
+        (b.seasonCount ?? 0) - (a.seasonCount ?? 0) ||
+        a.name.localeCompare(b.name)
+    );
+
+  const otherMentors = latestSeason.data.members
+    .filter((m) => m.category === 'active-mentor')
+    .sort(
+      (a, b) =>
+        (b.activeMentorSeasonCount ?? 0) - (a.activeMentorSeasonCount ?? 0) ||
+        (b.seasonCount ?? 0) - (a.seasonCount ?? 0) ||
+        a.name.localeCompare(b.name)
+    );
+
   const latestLeads = latestSeason.data.members.filter((m) => m.category === 'leadership');
+  const latestDriveTeam = latestSeason.data.members.filter((m) => m.category === 'drive-team');
   const latestGeneral = [...latestSeason.data.members.filter((m) => m.category === 'member')].sort(
     (a, b) => a.name.localeCompare(b.name)
   );
-
-  function togglePastSeason(slug: string) {
-    setOpenPastSeasons((prev) => ({
-      ...prev,
-      [slug]: !prev[slug],
-    }));
-  }
 
   return (
     <div className="bg-white text-[#1f1f1f]">
       <PageHero
         image="/images/team1807/membership-hero.jpg"
         imageAlt="Redbird Robotics Team 1807 students and mentors cheering in the stands at Allentown High School"
-        imagePosition="object-[center_68%]"
+        imagePosition="object-bottom"
         title="MEMBERSHIP"
-        subtitle="Student captains, general members, and mentors representing Allentown High School in the FIRST Robotics Competition. Select any member to view their profile."
+        subtitle="Student captains, drive team, general members, and mentors representing Allentown High School in the FIRST Robotics Competition. Select any member to view their profile."
       />
 
-      {/* 1. DEFAULT CONDENSED DROPDOWN TO VIEW MENTORS */}
-      <section className="border-b border-[#e4e4e4] bg-[#f7f7f7] py-8">
+      {/* 1. CURRENT MENTORS (HEAD MENTORS SEPARATED, SORTED BY ACTIVE MENTOR SEASONS) */}
+      <section className="border-b border-[#e4e4e4] bg-[#f7f7f7] py-16">
         <div className="container-editorial">
-          <div className="border border-[#e4e4e4] bg-white">
-            <button
-              type="button"
-              onClick={() => setMentorsOpen((v) => !v)}
-              aria-expanded={mentorsOpen}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-[#f7f7f7] sm:px-6"
-            >
-              <div className="flex min-w-0 flex-col sm:flex-row sm:items-baseline sm:gap-3">
-                <span className="text-base font-bold text-[#1f1f1f] sm:text-lg">
-                  Mentors &amp; Advisors
-                </span>
-                <span className="text-xs font-medium text-[#525252]">
-                  {latestMentors.length} Active Mentors
-                </span>
-              </div>
-              <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-[#525252] uppercase">
-                <span className="hidden sm:inline">{mentorsOpen ? 'Hide' : 'View Mentors'}</span>
-                <ChevronDown
-                  className={`h-4 w-4 transition-transform duration-200 ${
-                    mentorsOpen ? 'rotate-180 text-[#FB0102]' : ''
-                  }`}
-                />
-              </div>
-            </button>
+          <h2 className="section-heading">Current Mentors</h2>
 
-            {mentorsOpen && (
-              <div className="border-t border-[#e4e4e4] bg-[#f7f7f7] p-6">
-                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-                  {latestMentors.map((mentor) => (
-                    <RichPersonCard key={mentor.name} person={mentor} accent="mentor" />
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
+          {/* Head Mentor(s) */}
+          {headMentors.length > 0 && (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {headMentors.map((mentor) => (
+                <PortraitPersonCard key={mentor.name} person={mentor} variant="head-mentor" />
+              ))}
+            </div>
+          )}
+
+          {/* Other Mentors sorted by active mentor seasons descending */}
+          {otherMentors.length > 0 && (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {otherMentors.map((mentor) => (
+                <PortraitPersonCard key={mentor.name} person={mentor} variant="mentor" />
+              ))}
+            </div>
+          )}
         </div>
       </section>
 
       {/* 2. STUDENT LEADERSHIP */}
       <section className="border-b border-[#e4e4e4] bg-white py-16">
         <div className="container-editorial">
-          <span className="eyebrow">{latestSeason.data.seasonLabel}</span>
-          <h2 className="section-heading mt-1.5">Student Leadership</h2>
+          <h2 className="section-heading">Student Leadership</h2>
 
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {latestLeads.map((lead) => (
-              <RichPersonCard key={lead.name} person={lead} accent="leadership" />
+              <PortraitPersonCard key={lead.name} person={lead} variant="leadership" />
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. GENERAL MEMBERS */}
+      {/* 3. DRIVE TEAM (BELOW LEADERSHIP, ABOVE GENERAL MEMBERS) */}
       <section className="border-b border-[#e4e4e4] bg-[#f7f7f7] py-16">
         <div className="container-editorial">
-          <span className="eyebrow">Active Roster</span>
-          <h2 className="section-heading mt-1.5">General Members ({latestGeneral.length})</h2>
+          <h2 className="section-heading">Drive Team</h2>
 
-          <div className="mt-8 overflow-hidden border border-[#e4e4e4] bg-[#e4e4e4]">
-            <ol className="grid grid-cols-1 gap-px sm:grid-cols-2 lg:grid-cols-3">
-              {latestGeneral.map((member, index) => (
-                <li
-                  key={`${member.name}-${member.subteam}`}
-                  className="flex items-center justify-between gap-3 bg-white px-4 py-3.5 transition hover:bg-[#f7f7f7] sm:px-5"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="w-6 shrink-0 text-xs font-medium text-zinc-400">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                    <Link
-                      to={`/membership/${slugifyMemberName(member.name)}`}
-                      className="truncate text-sm font-semibold text-[#1f1f1f] transition hover:text-[#FB0102] hover:underline"
-                    >
-                      {member.name}
-                    </Link>
-                  </div>
-                  <div className="flex shrink-0 items-center gap-1.5 text-xs text-[#525252]">
-                    <span>{member.subteam}</span>
-                    {member.gradYear && (
-                      <span className="text-zinc-400">
-                        · {member.gradYear.replace('Class of ', "'")}
-                      </span>
-                    )}
-                  </div>
-                </li>
+          {latestDriveTeam.length > 0 ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {latestDriveTeam.map((member) => (
+                <PortraitPersonCard key={member.name} person={member} variant="drive-team" />
               ))}
-            </ol>
+            </div>
+          ) : (
+            <p className="mt-4 text-sm text-[#525252]">
+              Drive Team assignments for this season will be posted here.
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 4. GENERAL MEMBERS (COMPACT HORIZONTAL CARDS WITH SMALLER HEADSHOTS) */}
+      <section className="border-b border-[#e4e4e4] bg-white py-16">
+        <div className="container-editorial">
+          <h2 className="section-heading">General Members ({latestGeneral.length})</h2>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {latestGeneral.map((member) => (
+              <CompactMemberCard key={`${member.name}-${member.subteam}`} person={member} />
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 4. PAST LEADERSHIP & MEMBERSHIP ARCHIVE */}
-      <section className="bg-white py-16">
-        <div className="container-editorial">
-          <div className="max-w-3xl">
-            <span className="eyebrow">Historical Directory</span>
-            <h2 className="section-heading mt-1.5">Past Leadership &amp; Membership</h2>
-          </div>
+      {/* 5. PAST SEASONS (NO DROPDOWNS; LEADERSHIP, DRIVE TEAM, MEMBERS, MENTORS) */}
+      {pastSeasons.length > 0 && (
+        <section className="bg-[#f7f7f7] py-16">
+          <div className="container-editorial">
+            <h2 className="section-heading">Past Seasons</h2>
 
-          <div className="mt-8 space-y-2">
-            {allPastArchiveSeasons.map((entry) => {
-              const isOpen = Boolean(openPastSeasons[entry.slug]);
-              const doc = entry.doc;
-              const leads = doc?.data.members.filter((m) => m.category === 'leadership') ?? [];
-              const members = doc?.data.members.filter((m) => m.category === 'member') ?? [];
-              const mentors = doc?.data.members.filter((m) => m.category === 'mentor') ?? [];
+            <div className="mt-10 space-y-8">
+              {pastSeasons.map((doc) => {
+                const leads = doc.data.members.filter((m) => m.category === 'leadership');
+                const driveTeam = doc.data.members.filter((m) => m.category === 'drive-team');
+                const members = doc.data.members
+                  .filter((m) => m.category === 'member')
+                  .sort((a, b) => a.name.localeCompare(b.name));
+                const mentors = doc.data.members
+                  .filter(
+                    (m) =>
+                      m.category === 'active-head-mentor' ||
+                      m.category === 'active-mentor' ||
+                      m.category === 'head-mentor' ||
+                      m.category === 'mentor'
+                  )
+                  .sort((a, b) => {
+                    const aHead =
+                      a.category === 'active-head-mentor' || a.category === 'head-mentor' ? 0 : 1;
+                    const bHead =
+                      b.category === 'active-head-mentor' || b.category === 'head-mentor' ? 0 : 1;
+                    if (aHead !== bHead) return aHead - bHead;
+                    return a.name.localeCompare(b.name);
+                  });
 
-              return (
-                <div
-                  key={entry.slug}
-                  className="border border-[#e4e4e4] bg-[#f7f7f7] transition hover:border-[#1f1f1f]"
-                >
-                  <button
-                    type="button"
-                    onClick={() => togglePastSeason(entry.slug)}
-                    aria-expanded={isOpen}
-                    className="flex w-full items-center justify-between gap-4 px-5 py-3.5 text-left"
+                return (
+                  <div
+                    key={doc.slug}
+                    className="border border-[#e4e4e4] border-t-4 border-t-[#1f1f1f] bg-white p-6 sm:p-8"
                   >
-                    <div className="flex flex-wrap items-center gap-3">
-                      <span className="text-base font-bold text-[#1f1f1f]">
-                        {entry.seasonLabel}
-                      </span>
-                      {doc?.data.game && (
-                        <span className="border border-[#e4e4e4] bg-white px-2 py-0.5 text-[11px] font-semibold tracking-wider text-[#525252] uppercase">
+                    <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[#e4e4e4] pb-4">
+                      <h3 className="text-xl font-bold text-[#1f1f1f]">{doc.data.seasonLabel}</h3>
+                      {doc.data.game && (
+                        <span className="text-xs font-bold tracking-[0.12em] text-[#B54B4B] uppercase">
                           {doc.data.game}
                         </span>
                       )}
-                      {doc ? (
-                        <span className="text-xs text-[#525252]">
-                          {leads.length} Leadership · {members.length} Members
-                        </span>
-                      ) : (
-                        <span className="text-xs text-zinc-400">Archive pending</span>
-                      )}
                     </div>
-                    <ChevronDown
-                      className={`h-4 w-4 shrink-0 text-[#525252] transition-transform duration-200 ${
-                        isOpen ? 'rotate-180 text-[#FB0102]' : ''
-                      }`}
-                    />
-                  </button>
 
-                  {isOpen && (
-                    <div className="border-t border-[#e4e4e4] bg-white px-5 py-5">
-                      {doc ? (
-                        <div className="grid gap-8 lg:grid-cols-12">
-                          <div className="lg:col-span-6">
-                            <h4 className="text-xs font-bold tracking-[0.12em] text-[#FB0102] uppercase">
-                              Leadership ({leads.length})
-                            </h4>
-                            <ul className="mt-3 divide-y divide-[#e4e4e4] text-sm">
-                              {leads.map((l) => (
-                                <li
-                                  key={`${entry.slug}-${l.name}`}
-                                  className="flex flex-wrap items-center justify-between gap-2 py-2.5"
+                    <div className="mt-6 grid gap-8 md:grid-cols-3">
+                      <div>
+                        <h4 className="text-xs font-bold tracking-[0.12em] text-[#FB0102] uppercase">
+                          Leadership ({leads.length})
+                        </h4>
+                        {leads.length > 0 ? (
+                          <ul className="mt-3 space-y-2 text-sm">
+                            {leads.map((l) => (
+                              <li key={`${doc.slug}-lead-${l.name}`}>
+                                <Link
+                                  to={`/membership/${slugifyMemberName(l.name)}`}
+                                  className="font-semibold text-[#1f1f1f] hover:text-[#FB0102] hover:underline"
                                 >
-                                  <div>
-                                    <Link
-                                      to={`/membership/${slugifyMemberName(l.name)}`}
-                                      className="font-semibold text-[#1f1f1f] hover:text-[#FB0102] hover:underline"
-                                    >
-                                      {l.name}
-                                    </Link>
-                                    <span className="ml-2 text-xs text-[#525252]">— {l.role}</span>
-                                  </div>
-                                  <span className="text-xs text-zinc-500">
-                                    {l.subteam}
-                                    {l.gradYear ? ` · ${l.gradYear}` : ''}
-                                  </span>
+                                  {l.name}
+                                </Link>
+                                {l.role && (
+                                  <span className="ml-1.5 text-xs text-[#525252]">— {l.role}</span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="mt-2 text-xs text-zinc-400">—</p>
+                        )}
+
+                        {driveTeam.length > 0 && (
+                          <div className="mt-5">
+                            <h4 className="text-xs font-bold tracking-[0.12em] text-[#1f1f1f] uppercase">
+                              Drive Team ({driveTeam.length})
+                            </h4>
+                            <ul className="mt-2 space-y-1.5 text-sm">
+                              {driveTeam.map((d) => (
+                                <li key={`${doc.slug}-dt-${d.name}`}>
+                                  <Link
+                                    to={`/membership/${slugifyMemberName(d.name)}`}
+                                    className="font-semibold text-[#1f1f1f] hover:text-[#FB0102] hover:underline"
+                                  >
+                                    {d.name}
+                                  </Link>
+                                  {d.role && (
+                                    <span className="ml-1.5 text-xs text-[#525252]">
+                                      — {d.role}
+                                    </span>
+                                  )}
                                 </li>
                               ))}
                             </ul>
                           </div>
+                        )}
+                      </div>
 
-                          <div className="space-y-5 lg:col-span-6">
-                            <div>
-                              <h4 className="text-xs font-bold tracking-[0.12em] text-[#525252] uppercase">
-                                Members ({members.length})
-                              </h4>
-                              <div className="mt-3 flex flex-wrap gap-2">
-                                {members.map((m) => (
-                                  <Link
-                                    key={`${entry.slug}-${m.name}`}
-                                    to={`/membership/${slugifyMemberName(m.name)}`}
-                                    className="border border-[#e4e4e4] bg-[#f7f7f7] px-2.5 py-1 text-xs font-medium text-[#1f1f1f] transition hover:border-[#FB0102] hover:text-[#FB0102]"
-                                  >
-                                    {m.name}
-                                  </Link>
-                                ))}
-                              </div>
-                            </div>
-
-                            {mentors.length > 0 && (
-                              <div>
-                                <h4 className="text-xs font-bold tracking-[0.12em] text-[#B54B4B] uppercase">
-                                  Mentors ({mentors.length})
-                                </h4>
-                                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#525252]">
-                                  {mentors.map((mt) => (
-                                    <Link
-                                      key={`${entry.slug}-mentor-${mt.name}`}
-                                      to={`/membership/${slugifyMemberName(mt.name)}`}
-                                      className="hover:text-[#FB0102] hover:underline"
-                                    >
-                                      {mt.name} ({mt.role})
-                                    </Link>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
+                      <div>
+                        <h4 className="text-xs font-bold tracking-[0.12em] text-[#525252] uppercase">
+                          Members ({members.length})
+                        </h4>
+                        {members.length > 0 ? (
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            {members.map((m) => (
+                              <Link
+                                key={`${doc.slug}-mem-${m.name}`}
+                                to={`/membership/${slugifyMemberName(m.name)}`}
+                                className="border border-[#e4e4e4] bg-[#f7f7f7] px-2.5 py-1 text-xs font-medium text-[#1f1f1f] transition hover:border-[#FB0102] hover:text-[#FB0102]"
+                              >
+                                {m.name}
+                              </Link>
+                            ))}
                           </div>
-                        </div>
-                      ) : (
-                        <p className="text-sm text-[#525252]">
-                          Past leadership and member records for the {entry.seasonLabel} will be
-                          added to this archive in a future update.
-                        </p>
-                      )}
+                        ) : (
+                          <p className="mt-2 text-xs text-zinc-400">—</p>
+                        )}
+                      </div>
+
+                      <div>
+                        <h4 className="text-xs font-bold tracking-[0.12em] text-[#B54B4B] uppercase">
+                          Mentors ({mentors.length})
+                        </h4>
+                        {mentors.length > 0 ? (
+                          <ul className="mt-3 space-y-1.5 text-sm">
+                            {mentors.map((mt) => (
+                              <li key={`${doc.slug}-mentor-${mt.name}`}>
+                                <Link
+                                  to={`/membership/${slugifyMemberName(mt.name)}`}
+                                  className="font-medium text-[#1f1f1f] hover:text-[#FB0102] hover:underline"
+                                >
+                                  {mt.name}
+                                </Link>
+                                {mt.role && (
+                                  <span className="ml-1.5 text-xs text-[#525252]">
+                                    ({mt.role})
+                                  </span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        ) : (
+                          <p className="mt-2 text-xs text-zinc-400">—</p>
+                        )}
+                      </div>
                     </div>
-                  )}
-                </div>
-              );
-            })}
+                  </div>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
     </div>
   );
 }

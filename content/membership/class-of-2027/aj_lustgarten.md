@@ -1,18 +1,21 @@
 ---
 name: AJ Lustgarten
 headshot: /images/people/aj-lustgarten.jpg
-bio: Directs CNC fabrication, manual milling, and rapid aluminum part turnaround from CAD to robot.
+profile-bio: Directs CNC fabrication, manual milling, and rapid aluminum part turnaround from CAD to robot.
 seasons:
 - year: 2027
   category: leadership
-  role: Machining Captain
+  season-role: Machining Captain
   subteam: Machining
+  contributions: ''
 - year: 2026
   category: leadership
-  role: Machining Lead
+  season-role: Machining Lead
   subteam: Machining
+  contributions: ''
 - year: 2025
   category: member
-  role: Member
+  season-role: Member
   subteam: Machining
+  contributions: ''
 ---

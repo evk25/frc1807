@@ -1,7 +1,7 @@
 ---
 name: Zarif Ahmed
 headshot: /images/people/zarif-ahmed.jpg
-bio: Leads Java WPILib robot software architecture, swerve odometry, and autonomous routines.
+profile-bio: Leads Java WPILib robot software architecture, swerve odometry, and autonomous routines.
 links:
 - label: GitHub
   url: https://github.com/AllentownRobotics
@@ -12,14 +12,17 @@ blogEntries:
 seasons:
 - year: 2027
   category: leadership
-  role: Programming Captain
+  season-role: Programming Captain
   subteam: Programming
+  contributions: ''
 - year: 2026
   category: leadership
-  role: Programming Lead
+  season-role: Programming Lead
   subteam: Programming
+  contributions: ''
 - year: 2025
   category: member
-  role: Member
+  season-role: Member
   subteam: Programming
+  contributions: ''
 ---

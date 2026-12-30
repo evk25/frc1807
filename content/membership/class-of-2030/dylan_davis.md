@@ -1,9 +1,10 @@
 ---
 name: Dylan Davis
-bio: Outreach & fundraising.
+profile-bio: Outreach & fundraising.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Business
+  contributions: ''
 ---

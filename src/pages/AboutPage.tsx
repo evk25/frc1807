@@ -2,6 +2,26 @@ import { Link } from 'react-router-dom';
 import PageHero from '../components/PageHero';
 import { assetUrl } from '../lib/assets';
 
+const alumniSchools = [
+  { name: 'The Wharton School, Univ. of Pennsylvania', field: 'Accounting & Finance' },
+  { name: 'Worcester Polytechnic Institute (WPI)', field: 'Robotics Engineering (B.S. & M.S.)' },
+  { name: 'Northeastern University', field: 'Mechanical Engineering' },
+  { name: 'Cal Poly San Luis Obispo', field: 'Aerospace Engineering' },
+  { name: 'Purdue University', field: 'Engineering & STEM' },
+  { name: 'Rutgers University', field: 'Industrial & Systems Eng. · Pre-Med · Army ROTC' },
+  { name: 'Auburn University', field: 'Mechanical Engineering' },
+  { name: 'University of Tennessee – Knoxville', field: 'Nuclear Engineering' },
+];
+
+const alumniEmployers = [
+  { name: 'Jane Street', role: 'IT Operations & Systems Engineering' },
+  { name: 'Kubik-Maltbie', role: 'Exhibit & Industrial Design (3 Team 1807 Alumni)' },
+  { name: 'U.S. Army ROTC', role: 'Leadership & Officer Development' },
+  { name: 'Cal Poly Aerospace Labs', role: 'Undergraduate Research & Flight Systems' },
+  { name: 'Ericsson', role: 'Telecommunications & Data Engineering' },
+  { name: 'Returning 1807 Mentors', role: 'Controls, CAD, Fabrication & Business' },
+];
+
 const teamGoals = [
   {
     title: 'Student-Owned Engineering',
@@ -79,22 +99,12 @@ const recentImpacts = [
   },
 ];
 
-const subteams = [
-  'Design & CAD',
-  'Build & Mechanical',
-  'Machining & CNC',
-  'Electrical',
-  'Programming',
-  'Strategy & Scouting',
-  'Business & Outreach',
-];
-
 export default function AboutPage() {
   return (
     <div className="bg-white text-[#1f1f1f]">
       <PageHero
-        image="/images/media/media_00.jpg"
-        imageAlt="Redbird Robotics students collaborating around the 1807 robot in the competition pit"
+        image="/images/media/media_06.jpg"
+        imageAlt="Redbird Robotics Team 1807 students and supporters cheering in the stands"
         imagePosition="object-[center_35%]"
         title="ABOUT US"
         subtitle={
@@ -254,34 +264,120 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* 4. TEAM STRUCTURE */}
+      {/* 4. WHERE OUR ALUMNI GO — UNIVERSITIES, EMPLOYERS & LINKEDIN NETWORK */}
+      <section className="bg-[#111111] py-16 text-white sm:py-20">
+        <div className="container-editorial">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div className="max-w-3xl">
+              <span className="eyebrow text-zinc-400">Alumni Outcomes</span>
+              <h2 className="section-heading-light mt-1.5">Where Our Alumni Go</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-zinc-400">
+                Redbird Robotics graduates carry their engineering and leadership foundation into
+                top universities, technical internships, and careers across engineering, finance,
+                design, and public service.
+              </p>
+            </div>
+
+            <a
+              href="https://www.linkedin.com/company/frc1807/home/"
+              target="_blank"
+              rel="noreferrer"
+              className="btn-outline-light shrink-0 self-start md:self-auto"
+            >
+              Connect on LinkedIn
+            </a>
+          </div>
+
+          <div className="mt-6 border-l-4 border-[#FB0102] bg-[#181818] px-5 py-4 text-sm leading-relaxed text-zinc-300">
+            <strong className="text-white">Professional Development for Alumni:</strong> Students
+            and graduates list Redbird Robotics on{' '}
+            <a
+              href="https://www.linkedin.com/company/frc1807/home/"
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-white underline decoration-[#FB0102] underline-offset-4 hover:text-[#FB0102]"
+            >
+              our official LinkedIn page
+            </a>{' '}
+            to connect with fellow alumni, industry mentors, and corporate sponsors for internships
+            and career mentorship.
+          </div>
+
+          <div className="mt-10 grid gap-8 lg:grid-cols-2">
+            <div className="border border-white/10 bg-[#161616] p-6 sm:p-8">
+              <div className="text-xs font-bold tracking-[0.14em] text-[#FB0102] uppercase">
+                Universities &amp; Programs
+              </div>
+              <ul className="mt-5 divide-y divide-white/10">
+                {alumniSchools.map((s) => (
+                  <li key={s.name} className="py-3">
+                    <div className="text-sm font-bold text-white">{s.name}</div>
+                    <div className="mt-0.5 text-xs text-zinc-400">{s.field}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="border border-white/10 bg-[#161616] p-6 sm:p-8">
+              <div className="text-xs font-bold tracking-[0.14em] text-[#B54B4B] uppercase">
+                Employers, Internships &amp; Careers
+              </div>
+              <ul className="mt-5 divide-y divide-white/10">
+                {alumniEmployers.map((e) => (
+                  <li key={e.name} className="py-3">
+                    <div className="text-sm font-bold text-white">{e.name}</div>
+                    <div className="mt-0.5 text-xs text-zinc-400">{e.role}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. INTERESTED IN JOINING */}
       <section className="bg-[#f7f7f7] py-16 sm:py-20">
         <div className="container-editorial">
-          <div className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-white p-6 sm:p-8 lg:p-10">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-              <div className="max-w-2xl">
-                <span className="eyebrow">Organization</span>
-                <h2 className="mt-1.5 text-2xl font-bold text-[#1f1f1f] sm:text-3xl">
-                  Seven Subteams
-                </h2>
-                <p className="mt-2.5 text-[15px] leading-relaxed text-[#525252]">
-                  Students organize like a real engineering company across seven specialized
-                  subteams, led by student captains and advised by faculty and industry mentors:
-                </p>
-              </div>
-              <Link to="/membership" className="btn-outline shrink-0 self-start lg:self-auto">
-                View Leadership &amp; Mentors
-              </Link>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {subteams.map((name) => (
-                <span
-                  key={name}
-                  className="border border-[#e4e4e4] bg-[#f7f7f7] px-3.5 py-2 text-xs font-semibold text-[#1f1f1f]"
+          <div className="max-w-3xl">
+            <span className="eyebrow">Get Involved</span>
+            <h2 className="section-heading mt-1.5">Interested in Joining?</h2>
+            <p className="mt-3 text-[15px] leading-relaxed text-[#434343]">
+              No prior robotics, machining, or programming experience is required—we train every
+              incoming member from the ground up. Interest meetings are held at the start of the
+              school year in early September.
+            </p>
+          </div>
+
+          <div className="mt-8 grid gap-6 md:grid-cols-2">
+            <div className="border border-[#e4e4e4] border-l-4 border-l-[#FB0102] bg-white p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-[#1f1f1f]">For Students</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#434343]">
+                Interested in joining Redbird Robotics? Email{' '}
+                <a
+                  href="mailto:kohler.edward@ufrsd.net?subject=Interest%20in%20Joining%20FRC%201807"
+                  className="font-semibold text-[#1f1f1f] underline decoration-[#FB0102] underline-offset-4 hover:text-[#FB0102]"
                 >
-                  {name}
-                </span>
-              ))}
+                  Ed Kohler
+                </a>{' '}
+                and <strong>Mr. R</strong>, or stop by the robotics shop in{' '}
+                <strong>Room W2</strong> (Engineering Room, Agricultural Building) during{' '}
+                <strong>homeroom</strong> to meet the team and see what we build.
+              </p>
+            </div>
+
+            <div className="border border-[#e4e4e4] border-l-4 border-l-[#1f1f1f] bg-white p-6 sm:p-8">
+              <h3 className="text-lg font-bold text-[#1f1f1f]">For Parents</h3>
+              <p className="mt-2.5 text-sm leading-relaxed text-[#434343]">
+                Have questions about the robotics program, student expectations, or getting
+                involved? Email{' '}
+                <a
+                  href="mailto:kohler.edward@ufrsd.net?subject=Parent%20Inquiry%20—%20FRC%201807"
+                  className="font-semibold text-[#1f1f1f] underline decoration-[#FB0102] underline-offset-4 hover:text-[#FB0102]"
+                >
+                  Ed Kohler
+                </a>{' '}
+                or <strong>Mr. R</strong>—we&rsquo;re always happy to connect with families.
+              </p>
             </div>
           </div>
         </div>

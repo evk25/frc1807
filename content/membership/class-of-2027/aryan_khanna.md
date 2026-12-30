@@ -1,7 +1,7 @@
 ---
 name: Aryan Khanna
 headshot: /images/people/aryan-khanna.jpg
-bio: Co-leads robot mechanical assembly, subsystem integration, and pit maintenance during FMA district events.
+profile-bio: Co-leads robot mechanical assembly, subsystem integration, and pit maintenance during FMA district events.
 blogEntries:
 - title: Rapid Prototyping Our 2026 Intake Geometry
   date: '2026-01-25'
@@ -9,14 +9,17 @@ blogEntries:
 seasons:
 - year: 2027
   category: leadership
-  role: Build Co-Captain
+  season-role: Build Co-Captain
   subteam: Build
+  contributions: ''
 - year: 2026
   category: leadership
-  role: Build Lead
+  season-role: Build Lead
   subteam: Build
+  contributions: ''
 - year: 2025
   category: member
-  role: Member
+  season-role: Member
   subteam: Build
+  contributions: ''
 ---

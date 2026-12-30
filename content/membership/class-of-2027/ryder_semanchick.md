@@ -1,18 +1,21 @@
 ---
 name: Ryder Semanchick
 headshot: /images/people/ryder-semanchick.jpg
-bio: Leads bellypan power distribution, CAN bus reliability, and competition electrical diagnostics.
+profile-bio: Leads bellypan power distribution, CAN bus reliability, and competition electrical diagnostics.
 seasons:
 - year: 2027
   category: leadership
-  role: Electrical Captain
+  season-role: Electrical Captain
   subteam: Electrical
+  contributions: ''
 - year: 2026
   category: leadership
-  role: Electrical Lead
+  season-role: Electrical Lead
   subteam: Electrical
+  contributions: ''
 - year: 2025
   category: member
-  role: Member
+  season-role: Member
   subteam: Electrical
+  contributions: ''
 ---

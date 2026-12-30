@@ -58,9 +58,17 @@ export default function RobotDetailPage() {
   const contributors: AggregatedMemberProfile[] = allProfiles.filter((p) =>
     p.projects.some((proj) => proj.robotSlug === robot.slug)
   );
-  const leadContributors = contributors.filter((c) => c.latestCategory === 'leadership');
+  const leadContributors = contributors.filter(
+    (c) => c.latestCategory === 'leadership' || c.latestCategory === 'drive-team'
+  );
   const memberContributors = contributors.filter((c) => c.latestCategory === 'member');
-  const mentorContributors = contributors.filter((c) => c.latestCategory === 'mentor');
+  const mentorContributors = contributors.filter(
+    (c) =>
+      c.latestCategory === 'active-head-mentor' ||
+      c.latestCategory === 'active-mentor' ||
+      c.latestCategory === 'head-mentor' ||
+      c.latestCategory === 'mentor'
+  );
 
   const gallery =
     robotGalleries[robot.slug] ?? (robot.data.image ? [robot.data.image] : []);

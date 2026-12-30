@@ -100,9 +100,18 @@ export interface MemberBlogEntry {
   url?: string;
 }
 
+export type MemberCategory =
+  | 'active-head-mentor'
+  | 'active-mentor'
+  | 'head-mentor'
+  | 'mentor'
+  | 'leadership'
+  | 'drive-team'
+  | 'member';
+
 export interface MemberRecord {
   name: string;
-  category: 'mentor' | 'leadership' | 'member';
+  category: MemberCategory;
   role: string;
   subteam: string;
   gradYear?: string;
@@ -112,15 +121,30 @@ export interface MemberRecord {
   links?: MemberLink[];
   projects?: MemberProject[];
   blogEntries?: MemberBlogEntry[];
+  seasonCount?: number;
+  activeMentorSeasonCount?: number;
 }
 
 export interface MemberSeasonEntry {
   year: number;
   seasonLabel: string;
   game: string;
-  category: 'mentor' | 'leadership' | 'member';
+  category: MemberCategory;
   role: string;
   subteam: string;
+  contributions?: string;
+  robotSlug?: string;
+}
+
+export interface RawMemberSeasonFrontmatter {
+  year: number;
+  seasonLabel?: string;
+  game?: string;
+  category?: string;
+  role?: string;
+  'season-role'?: string;
+  subteam?: string;
+  contributions?: string;
   robotSlug?: string;
 }
 
@@ -131,17 +155,18 @@ export interface MemberFileFrontmatter {
   since?: string;
   headshot?: string;
   bio?: string;
+  'profile-bio'?: string;
   links?: MemberLink[];
   projects?: MemberProject[];
   blogEntries?: MemberBlogEntry[];
-  seasons: MemberSeasonEntry[];
+  seasons: RawMemberSeasonFrontmatter[];
 }
 
 export interface MemberFileDoc {
   slug: string;
   filePath: string;
   raw: string;
-  data: MemberFileFrontmatter;
+  data: Omit<MemberFileFrontmatter, 'seasons'> & { seasons: MemberSeasonEntry[] };
   body: string;
   html: string;
 }
@@ -150,7 +175,7 @@ export interface AggregatedMemberProfile {
   slug: string;
   filePath?: string;
   name: string;
-  latestCategory: 'mentor' | 'leadership' | 'member';
+  latestCategory: MemberCategory;
   latestRole: string;
   latestSubteam: string;
   gradYear?: string;
@@ -358,9 +383,19 @@ function normalizeMemberCategory(
   rawCategory: string | undefined,
   role: string,
   isMentor: boolean
-): 'mentor' | 'leadership' | 'member' {
+): MemberCategory {
   const c = (rawCategory ?? '').trim().toLowerCase();
+  if (c === 'active-head-mentor' || c === 'active head mentor' || c === 'active_head_mentor') {
+    return 'active-head-mentor';
+  }
+  if (c === 'active-mentor' || c === 'active mentor' || c === 'active_mentor') {
+    return 'active-mentor';
+  }
+  if (c === 'head-mentor' || c === 'head mentor' || c === 'head_mentor') return 'head-mentor';
   if (c === 'mentor' || c.includes('mentor')) return 'mentor';
+  if (c === 'drive-team' || c === 'drive team' || c === 'drive_team' || c === 'driveteam') {
+    return 'drive-team';
+  }
   if (c === 'leadership' || c === 'lead' || c === 'captain') return 'leadership';
   if (c === 'member') return 'member';
   if (c === 'student') {
@@ -403,7 +438,8 @@ export function parseMemberFileDoc(
         .map((s) => {
           const year = Number(s.year) || 2027;
           const matchedRobot = robotsByYear.get(year);
-          const role = s.role || (isMentor ? 'Mentor' : 'Member');
+          const rawRole = s['season-role'] !== undefined ? s['season-role'] : s.role;
+          const role = rawRole !== undefined ? rawRole : isMentor ? 'Mentor' : 'Member';
           const category = normalizeMemberCategory(s.category, role, isMentor);
           return {
             year,
@@ -411,7 +447,8 @@ export function parseMemberFileDoc(
             game: s.game || matchedRobot?.data.game || '',
             category,
             role,
-            subteam: s.subteam || 'Team 1807',
+            subteam: s.subteam !== undefined ? s.subteam : 'Team 1807',
+            contributions: s.contributions || '',
             robotSlug: s.robotSlug || matchedRobot?.slug,
           };
         })
@@ -450,7 +487,7 @@ export function parseMemberFileDoc(
       gradYear: parsed.data.gradYear || inferredGradYear,
       since: parsed.data.since || '',
       headshot: assetUrl(parsed.data.headshot || ''),
-      bio: parsed.data.bio || '',
+      bio: parsed.data['profile-bio'] || parsed.data.bio || '',
       links: Array.isArray(parsed.data.links) ? parsed.data.links : [],
       projects: mergedProjects,
       blogEntries: Array.isArray(parsed.data.blogEntries) ? parsed.data.blogEntries : [],
@@ -516,6 +553,10 @@ export function buildMembershipSeasonsFromDocs(docs: MemberFileDoc[]): Membershi
         if (!bucket.game && s.game) bucket.game = s.game;
       }
 
+      const activeMentorSeasonCount = doc.data.seasons.filter(
+        (se) => se.category === 'active-head-mentor' || se.category === 'active-mentor'
+      ).length;
+
       bucket.members.push({
         name: doc.data.name,
         category: s.category,
@@ -528,6 +569,8 @@ export function buildMembershipSeasonsFromDocs(docs: MemberFileDoc[]): Membershi
         links: doc.data.links ?? [],
         projects: doc.data.projects ?? [],
         blogEntries: doc.data.blogEntries ?? [],
+        seasonCount: doc.data.seasons.length,
+        activeMentorSeasonCount,
       });
     }
   }

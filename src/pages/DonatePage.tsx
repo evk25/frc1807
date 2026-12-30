@@ -110,7 +110,7 @@ export default function DonatePage() {
           </>
         }
         actions={
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <div className="grid w-full max-w-sm grid-cols-2 border border-white/30 bg-black/70 p-1 sm:inline-flex sm:w-auto sm:max-w-none">
               <button
                 type="button"
@@ -147,6 +147,13 @@ export default function DonatePage() {
               className="btn-outline-light w-full sm:w-auto"
             >
               Request Sponsor Packet
+            </a>
+
+            <a
+              href="mailto:kohler.edward@ufrsd.net?subject=FRC%201807%20Donation%20Receipt%20Request"
+              className="btn-outline-light w-full sm:w-auto"
+            >
+              Request Donation Receipt
             </a>
           </div>
         }

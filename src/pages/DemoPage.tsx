@@ -18,16 +18,18 @@ const defaultDemoMember =
 const newStudentDemoRaw = `---
 name: Jordan Rivera
 headshot: ""
-bio: Incoming freshman joining the Programming and Build subteams for the 2027–2028 season.
+profile-bio: Incoming freshman joining the Programming and Build subteams for the 2027–2028 season.
 seasons:
 - year: 2028
   category: leadership
-  role: Rookie Programming Lead
+  season-role: Rookie Programming Lead
   subteam: Programming
+  contributions: Built autonomous drive routines and vision telemetry dashboard.
 - year: 2026
   category: member
-  role: Member
+  season-role: Member
   subteam: Programming
+  contributions: Assisted with sensor wiring and subsystem testing.
 ---
 `;
 

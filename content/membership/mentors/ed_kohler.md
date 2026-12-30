@@ -2,7 +2,7 @@
 name: Ed Kohler
 since: Mentor since 2013
 headshot: /images/people/ed-kohler.jpg
-bio: Fourteenth season with Redbird Robotics and third season as Lead Advisor, bringing a background in materials and fabrication to the shop.
+profile-bio: Fourteenth season with Redbird Robotics and third season as Lead Advisor, bringing a background in materials and fabrication to the shop.
 links:
 - label: Email
   url: mailto:kohler.edward@ufrsd.net
@@ -15,15 +15,73 @@ blogEntries:
   summary: How we structure fall onboarding so rookie students progress from basic hand tools to supervised CNC and manual mill operation before Kickoff.
 seasons:
 - year: 2027
-  category: mentor
-  role: Lead Advisor & Co-Lead Mentor
+  category: active-head-mentor
+  season-role: Lead Advisor & Co-Lead Mentor
   subteam: All Subteams
+  contributions: ''
 - year: 2026
-  category: mentor
-  role: Lead Advisor
+  category: active-head-mentor
+  season-role: Lead Advisor
   subteam: All Subteams
+  contributions: ''
 - year: 2025
-  category: mentor
-  role: Lead Advisor
+  category: active-head-mentor
+  season-role: Lead Advisor
   subteam: All Subteams
+  contributions: ''
+- year: 2024
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2023
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2022
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2021
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2020
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2019
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2018
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2017
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2016
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2015
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
+- year: 2014
+  category: active-mentor
+  season-role: ''
+  subteam: ''
+  contributions: ''
 ---

@@ -1,9 +1,10 @@
 ---
 name: Laim Bauzyk
-bio: Shop fabrication & CNC routing.
+profile-bio: Shop fabrication & CNC routing.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Machining
+  contributions: ''
 ---

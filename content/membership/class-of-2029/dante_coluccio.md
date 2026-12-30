@@ -1,9 +1,10 @@
 ---
 name: Dante Coluccio
-bio: CAD modeling & prototyping.
+profile-bio: CAD modeling & prototyping.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Design
+  contributions: ''
 ---

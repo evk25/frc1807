@@ -1,9 +1,10 @@
 ---
 name: Mihir Khanna
-bio: Match scouting & data collection.
+profile-bio: Match scouting & data collection.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Strategy
+  contributions: ''
 ---

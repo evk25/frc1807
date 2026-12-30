@@ -205,14 +205,10 @@ export default function HomePage() {
         ]}
         title={
           <>
-            SIMPLE. ROBUST. <span className="text-[#FB0102]">RELIABLE.</span>
-          </>
-        }
-        subtitle={
-          <>
-            <strong className="font-semibold text-white">Redbird Robotics Team 1807</strong> is a
-            student-led FIRST Robotics Competition team at Allentown High School in Allentown, New
-            Jersey.
+            <span className="block text-[#FB0102]">SIMPLE. ROBUST. RELIABLE.</span>
+            <span className="mt-1.5 block text-4xl leading-[1.04] tracking-tight text-white sm:text-6xl lg:text-[4.25rem]">
+              Redbird Robotics
+            </span>
           </>
         }
         actions={
@@ -221,14 +217,101 @@ export default function HomePage() {
               About Team 1807
             </Link>
             <Link to="/donate" className="btn-outline-light w-full sm:w-auto">
-              Sponsor Us
+              Sponsorship Opportunities
             </Link>
           </div>
         }
       />
 
-      {/* 2. MEET <ROBOT NAME> */}
-      <section className="border-b border-[#e4e4e4] bg-white py-16 sm:py-20">
+      {/* 2. PREPARING STUDENT ENGINEERS & LEADERS + CONDENSED AWARDS */}
+      <section className="border-b border-[#e4e4e4] bg-white py-14 sm:py-18">
+        <div className="container-editorial">
+          {/* Mission & FIRST Core Values */}
+          <div className="grid gap-12 lg:grid-cols-12">
+            <div className="lg:col-span-5">
+              <span className="eyebrow">Mission &amp; FIRST</span>
+              <h2 className="section-heading mt-1.5">Preparing Student Engineers &amp; Leaders</h2>
+
+              <blockquote className="mt-6 border-l-4 border-[#FB0102] bg-[#f7f7f7] p-5 text-sm leading-relaxed text-[#2e2e2e]">
+                &ldquo;Our mission is to inspire students with a passion for exploring STEAM and
+                other aspects of <em>FIRST</em> by encouraging them to be innovative thinkers. We
+                aspire to instill confidence, leadership, and communication skills in our members,
+                essential for success in <em>FIRST</em> and in their future careers. We accomplish
+                this all while following our motto: <strong>Simple. Robust. Reliable.</strong>&rdquo;
+              </blockquote>
+
+              <p className="mt-5 text-[15px] leading-relaxed text-[#434343]">
+                Guided by <strong>FIRST®</strong>, <strong>Gracious Professionalism®</strong>, and{' '}
+                <strong>Coopertition®</strong>, our goal is to prepare Allentown High School
+                students for college and careers—pairing hands-on engineering, machining, and
+                software rigor with the leadership, communication, and teamwork skills they will
+                carry long after graduation.
+              </p>
+            </div>
+
+            <div className="lg:col-span-7">
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {coreValues.map((cv) => (
+                  <div
+                    key={cv.name}
+                    className="border border-[#e4e4e4] border-t-2 border-t-[#1f1f1f] bg-[#f7f7f7] p-5 transition hover:border-t-[#FB0102]"
+                  >
+                    <h3 className="text-base font-bold text-[#1f1f1f]">{cv.name}</h3>
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#525252]">{cv.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Condensed Awards Strip */}
+          <div className="mt-12 border-t border-[#e4e4e4] pt-10">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div className="max-w-2xl">
+                <span className="eyebrow">Ten Years of Consistent Excellence</span>
+                <h3 className="mt-1 text-2xl font-bold text-[#1f1f1f]">
+                  Results of Student-Driven Engineering
+                </h3>
+              </div>
+              <Link to="/about" className="btn-outline shrink-0 self-start sm:self-auto">
+                Learn More About Us
+              </Link>
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {awardHighlights.map((award) => (
+                <div
+                  key={award.id}
+                  className="flex items-center gap-3 border border-[#e4e4e4] bg-[#f7f7f7] px-3.5 py-3 transition hover:border-[#1f1f1f]"
+                >
+                  <div className="shrink-0">
+                    {award.type === 'banner' ? (
+                      <MiniBlueBannerIcon className="h-10 w-8" />
+                    ) : (
+                      <FirstPlaqueIcon variant={award.type} className="h-10 w-9" />
+                    )}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="text-xs font-bold leading-snug text-[#1f1f1f] sm:text-[13px]">
+                      {award.title}
+                    </h4>
+                    <p className="mt-0.5 text-[11px] leading-snug text-[#525252]">{award.years}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <p className="mt-5 text-xs leading-relaxed text-[#525252]">
+              Recent FIRST Mid-Atlantic finishes include Top 16 district rankings (2022–2025), a
+              2026 FMA District Championship Finals run, and 5 consecutive World Championship
+              qualifications (2022–2026).
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. MEET <ROBOT NAME> */}
+      <section className="border-b border-[#e4e4e4] bg-[#f7f7f7] py-16 sm:py-20">
         <div className="container-editorial">
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
@@ -265,7 +348,6 @@ export default function HomePage() {
                   {featuredRobot.data.seasonSummary || featuredRobot.data.tagline}
                 </p>
 
-                {/* Clean Team 254–style Left-Rule Stat Strip */}
                 <div className="mt-7 grid grid-cols-3 gap-4 border-y border-[#e4e4e4] py-5">
                   <div className="border-l-2 border-[#FB0102] pl-3">
                     <div className="text-lg font-bold text-[#1f1f1f] sm:text-xl">
@@ -316,7 +398,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. THANKS TO OUR SPONSORS */}
+      {/* 4. THANKS TO OUR SPONSORS */}
       <section className="border-b border-white/10 bg-[#111111] py-16 text-white sm:py-20">
         <div className="container-editorial">
           <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
@@ -352,98 +434,6 @@ export default function HomePage() {
               accentClass="bg-zinc-500"
               sponsors={localSponsors}
             />
-          </div>
-        </div>
-      </section>
-
-      {/* 4. UNIFIED NARRATIVE: OUR MISSION, STUDENT PREPARATION, FIRST & AWARDS */}
-      <section className="border-b border-[#e4e4e4] bg-white py-16 sm:py-20">
-        <div className="container-editorial">
-          {/* Part A: Mission & FIRST Core Values */}
-          <div className="grid gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <span className="eyebrow">Mission &amp; FIRST</span>
-              <h2 className="section-heading mt-1.5">Preparing Student Engineers &amp; Leaders</h2>
-
-              <blockquote className="mt-6 border-l-4 border-[#FB0102] bg-[#f7f7f7] p-5 text-sm leading-relaxed text-[#2e2e2e]">
-                &ldquo;Our mission is to inspire students with a passion for exploring STEAM and
-                other aspects of <em>FIRST</em> by encouraging them to be innovative thinkers. We
-                aspire to instill confidence, leadership, and communication skills in our members,
-                essential for success in <em>FIRST</em> and in their future careers. We accomplish
-                this all while following our motto: <strong>Simple. Robust. Reliable.</strong>&rdquo;
-              </blockquote>
-
-              <p className="mt-5 text-[15px] leading-relaxed text-[#434343]">
-                Guided by <strong>FIRST®</strong>, <strong>Gracious Professionalism®</strong>, and{' '}
-                <strong>Coopertition®</strong>, our goal is to prepare Allentown High School
-                students for college and careers—pairing hands-on engineering, machining, and
-                software rigor with the leadership, communication, and teamwork skills they will
-                carry long after graduation.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7">
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                {coreValues.map((cv) => (
-                  <div
-                    key={cv.name}
-                    className="border border-[#e4e4e4] border-t-2 border-t-[#1f1f1f] bg-[#f7f7f7] p-5 transition hover:border-t-[#FB0102]"
-                  >
-                    <h3 className="text-base font-bold text-[#1f1f1f]">{cv.name}</h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#525252]">{cv.desc}</p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Part B: Narrative Bridge -> Awards & FMA Positioning */}
-          <div className="mt-16 border-t border-[#e4e4e4] pt-14">
-            <div className="max-w-3xl">
-              <span className="eyebrow">Ten Years of Consistent Excellence</span>
-              <h3 className="section-heading mt-1.5">Results of Student-Driven Engineering</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-[#434343]">
-                When students take full ownership of design, fabrication, and strategy, the results
-                speak for themselves. Over the past decade, that commitment has earned Redbird
-                Robotics consistent top-tier positioning across the{' '}
-                <strong className="text-[#1f1f1f]">FIRST Mid-Atlantic District</strong>, multiple
-                World Championship appearances, and recognition from judges and peers alike:
-              </p>
-            </div>
-
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {awardHighlights.map((award) => (
-                <div
-                  key={award.id}
-                  className="flex items-center gap-4 border border-[#e4e4e4] bg-[#f7f7f7] p-4 transition hover:border-[#1f1f1f] sm:p-5"
-                >
-                  <div className="shrink-0">
-                    {award.type === 'banner' ? (
-                      <MiniBlueBannerIcon className="h-14 w-11" />
-                    ) : (
-                      <FirstPlaqueIcon variant={award.type} className="h-14 w-12" />
-                    )}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <h4 className="text-sm font-bold leading-snug text-[#1f1f1f]">
-                      {award.title}
-                    </h4>
-                    <p className="mt-1 text-xs leading-relaxed text-[#525252]">{award.years}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-8 flex flex-col gap-4 border-t border-[#e4e4e4] pt-6 sm:flex-row sm:items-center sm:justify-between">
-              <p className="max-w-2xl text-sm leading-relaxed text-[#525252]">
-                Recent FIRST Mid-Atlantic finishes include Top 16 district rankings (2022–2025), a
-                2026 FMA District Championship Finals run, and 5 consecutive World Championship
-                qualifications (2022–2026).
-              </p>
-              <Link to="/about" className="btn-outline shrink-0 self-start sm:self-auto">
-                Learn More About Us
-              </Link>
-            </div>
           </div>
         </div>
       </section>

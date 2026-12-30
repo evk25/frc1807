@@ -1,9 +1,10 @@
 ---
 name: John Riley
-bio: Machining apprentice.
+profile-bio: Machining apprentice.
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Machining
+  contributions: ''
 ---

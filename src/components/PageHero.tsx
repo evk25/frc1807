@@ -74,22 +74,31 @@ export default function PageHero({
         />
       ))}
 
-      {/* Clean Editorial Scrim */}
-      <div
-        aria-hidden="true"
-        className={
-          tall
-            ? 'absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent'
-            : 'absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20'
-        }
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 hidden bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:block"
-      />
+      {/* Clean Editorial Scrim — tall Home hero keeps upper photo bright & darkens sharply where the text starts */}
+      {tall ? (
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-[linear-gradient(to_bottom,transparent_0%,transparent_44%,rgba(0,0,0,0.58)_62%,rgba(0,0,0,0.88)_78%,rgba(0,0,0,0.94)_100%)]"
+        />
+      ) : (
+        <>
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/55 to-black/20"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 hidden bg-gradient-to-r from-black/70 via-black/25 to-transparent lg:block"
+          />
+        </>
+      )}
 
       {/* Foreground Copy anchored bottom-left with Team 254–inspired left accent bar */}
-      <div className="container-editorial relative z-10 flex flex-col justify-between gap-6 pt-24 pb-10 sm:pb-14 lg:flex-row lg:items-end lg:pb-16">
+      <div
+        className={`container-editorial relative z-10 flex flex-col justify-between gap-6 pt-24 lg:flex-row lg:items-end ${
+          tall ? 'pb-5 sm:pb-7 lg:pb-8' : 'pb-10 sm:pb-14 lg:pb-16'
+        }`}
+      >
         <div className="max-w-3xl border-l-4 border-[#FB0102] pl-5 sm:pl-6">
           <h1 className="font-display text-3xl leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[3.35rem]">
             {title}

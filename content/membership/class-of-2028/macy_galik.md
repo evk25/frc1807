@@ -1,12 +1,13 @@
 ---
 name: Macy Galik
-bio: Build subteam & pit support.
+profile-bio: Build subteam & pit support.
 projects:
 - label: 2026 REBUILT
   robotSlug: 2026-rebuilt
 seasons:
 - year: 2027
   category: member
-  role: Member
+  season-role: Member
   subteam: Build
+  contributions: ''
 ---
